@@ -3,6 +3,9 @@
 @import './theme.css';
 @source "../../";
 :root {
+  --topbar-inner-height: 76px;
+  --topbar-offset: calc(var(--topbar-inner-height) + 1px + 0.5rem);
+  scroll-padding-top: var(--topbar-offset);
   font:
     16px/1.55 'Inter Variable',
     Inter,
@@ -51,6 +54,9 @@ input:focus-visible {
   z-index: 10;
 }
 .topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
   background: var(--surface);
   border-bottom: 1px solid var(--line);
 }
@@ -61,7 +67,7 @@ input:focus-visible {
   align-items: center;
 }
 .top-inner {
-  height: 76px;
+  height: var(--topbar-inner-height);
   gap: 52px;
 }
 .brand {
@@ -208,11 +214,13 @@ footer a {
   }
 }
 @media (max-width: 650px) {
+  :root {
+    --topbar-inner-height: 60px;
+  }
   .wrap {
     width: calc(100% - 2rem);
   }
   .top-inner {
-    height: 60px;
     gap: 14px;
   }
   .top-nav {

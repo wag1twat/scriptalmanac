@@ -13,5 +13,6 @@ export const articleSchema = summary.extend({
   source: z.url({ protocol: /^https$/ }),
   syntax: z.string(),
   details: z.string(),
+  specNote: z.string().min(1).optional(),
   examples: z.array(z.object({ title: z.string(), code: z.string(), output: z.string() })),
 }) satisfies z.ZodType<Article>

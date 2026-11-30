@@ -7,6 +7,13 @@ test('У каждой статьи уникальный адрес', () => {
   assert.equal(new Set(articles.map((article) => article.slug)).size, articles.length)
 })
 
+test('Каждая статья дополняет описание пояснением из спецификации', () => {
+  for (const article of articles) {
+    assert.ok(article.specNote?.trim(), article.slug)
+    assert.notEqual(article.specNote, article.details, article.slug)
+  }
+})
+
 for (const article of articles) {
   for (const example of article.examples) {
     test(`${article.title} — ${example.title}`, () => {

@@ -34,6 +34,6 @@ export default defineConfig(({ mode }) => {
         ]),
       ),
     },
-    server: { port: 5173, proxy: { '/api': 'http://127.0.0.1:' + (env.API_PORT || 4310) } },
+    server: { port: 5173, strictPort: true, proxy: { '/api': 'http://127.0.0.1:' + (env.API_PORT || 4310) } },
   }
 })

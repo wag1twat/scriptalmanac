@@ -10,6 +10,8 @@ export const articles: Article[] = [
     syntax: 'array.map(callback)\narray.map(callback, thisArg)',
     details:
       'Функция получает значение, индекс и исходный массив. Обход сохраняет порядок и пропускает отсутствующие индексы. В результирующем массиве эти позиции остаются пустыми.',
+    specNote:
+      'До первого вызова функции map запоминает длину массива. Если функция добавит элемент в конец через push, он останется за границей обхода. Значение по индексу внутри этой границы читается, когда до него доходит очередь.',
     source: 'https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.map',
     examples: [
       {
@@ -33,6 +35,8 @@ export const articles: Article[] = [
     syntax: 'array.filter(callback)\narray.filter(callback, thisArg)',
     details:
       'Метод проходит по существующим индексам в порядке возрастания. Подходящие значения записываются подряд. Если проверку не прошло ни одно значение, результатом будет пустой массив.',
+    specNote:
+      'filter считывает элемент перед вызовом функции проверки. Если функция заменит элемент в исходном массиве и вернёт true, в результат попадёт значение, которое было передано на проверку.',
     source: 'https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.filter',
     examples: [
       {
@@ -51,6 +55,8 @@ export const articles: Article[] = [
     syntax: 'array.reduce(callback)\narray.reduce(callback, initialValue)',
     details:
       'Каждый вызов передаёт возвращённое значение в следующий шаг как аккумулятор. Если начальное значение опущено, первым аккумулятором становится первый существующий элемент. Для пустого массива в этом случае возникает TypeError.',
+    specNote:
+      'Вызов reduce(fn, undefined) передаёт начальное значение явно. Поэтому для пустого массива результатом будет undefined, а для массива из одного элемента функция получит этот элемент уже на первом шаге.',
     source: 'https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.reduce',
     examples: [
       {
@@ -69,6 +75,8 @@ export const articles: Article[] = [
     syntax: 'array.find(predicate)\narray.find(predicate, thisArg)',
     details:
       'Проверка завершается при первом совпадении. При отсутствии совпадений метод возвращает undefined. Он посещает и пустые позиции обычного разреженного массива, передавая для них undefined.',
+    specNote:
+      'При проверке очередного индекса find ищет свойство также в цепочке прототипов. Если в массиве на этом месте пропуск, а в прототипе по тому же индексу есть значение, функция получит унаследованное значение.',
     source: 'https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.find',
     examples: [
       {
@@ -87,6 +95,8 @@ export const articles: Article[] = [
     syntax: 'string.includes(searchString)\nstring.includes(searchString, position)',
     details:
       'Поиск чувствителен к регистру. Второй аргумент задаёт начальную позицию в кодовых единицах UTF-16. Для пустой искомой строки метод возвращает true.',
+    specNote:
+      'Перед поиском includes проверяет, считается ли аргумент регулярным выражением. Например, includes(/js/) выбросит TypeError. Число или другое допустимое значение преобразуется в строку, поэтому выражение "2025".includes(25) ищет последовательность «25».',
     source: 'https://tc39.es/ecma262/2025/multipage/text-processing.html#sec-string.prototype.includes',
     examples: [
       {
@@ -105,6 +115,8 @@ export const articles: Article[] = [
     syntax: 'string.trim()',
     details:
       'Учитываются пробельные символы и переводы строк, определённые ECMAScript. Пробелы между словами сохраняются.',
+    specNote:
+      'Символ U+00A0 (неразрывный пробел) входит в набор пробельных символов ECMAScript и удаляется с краёв строки. Символ U+200B (пробел нулевой ширины) в этот набор не входит и сохраняется.',
     source: 'https://tc39.es/ecma262/2025/multipage/text-processing.html#sec-string.prototype.trim',
     examples: [
       {
@@ -123,6 +135,8 @@ export const articles: Article[] = [
     syntax: 'map.get(key)',
     details:
       'Если ключ отсутствует, результат равен undefined. Такое значение можно и явно сохранить в коллекции. Вызов has позволяет различить эти два случая.',
+    specNote:
+      'При поиске ключа Map считает +0 и −0 одним ключом. Значение NaN тоже пригодно для поиска: если запись создана с ключом NaN, вызов get(NaN) вернёт сохранённое значение.',
     source: 'https://tc39.es/ecma262/2025/multipage/keyed-collections.html#sec-map.prototype.get',
     examples: [
       {
@@ -141,6 +155,8 @@ export const articles: Article[] = [
     syntax: 'set.add(value)',
     details:
       'Повторное добавление того же значения сохраняет размер множества. Объекты сравниваются по ссылке, поэтому два отдельно созданных объекта могут входить в одно множество.',
+    specNote:
+      'Set сохраняет порядок добавления. Если значение уже есть, add сразу возвращает множество. Например, после добавления A, B и снова A перебор по-прежнему даст A, затем B.',
     source: 'https://tc39.es/ecma262/2025/multipage/keyed-collections.html#sec-set.prototype.add',
     examples: [
       {

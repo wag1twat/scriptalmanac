@@ -7,7 +7,10 @@ export const makeRouter = () =>
     routes: catalogRoutes,
     scrollBehavior(to, from, saved) {
       if (saved) return saved
-      if (to.hash) return { el: to.hash }
+      if (to.hash) {
+        const top = Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)
+        return { el: to.hash, top }
+      }
       if (to.path !== from.path) return { top: 0 }
     },
   })

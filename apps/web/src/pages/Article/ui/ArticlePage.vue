@@ -38,6 +38,13 @@
         <pre class="syntax"><code>{{ data.syntax }}</code></pre>
         <h2 id="behavior">{{ t('behavior') }}</h2>
         <p>{{ data.details }}</p>
+        <p
+          v-if="data.specNote"
+          class="spec-note"
+        >
+          {{ data.specNote }}
+          <a :href="data.source">{{ t('edition') }} · § {{ data.clause }}</a>
+        </p>
         <h2 id="examples">{{ t('example') }}</h2>
         <div
           v-if="data.examples.length > 1"

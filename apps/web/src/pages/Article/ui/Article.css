@@ -28,6 +28,14 @@
   font-size: 20px;
   color: var(--muted);
 }
+.spec-note {
+  color: var(--muted);
+  font-style: italic;
+}
+.spec-note a {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
 .syntax,
 .codebox pre {
   overflow: auto;
@@ -79,7 +87,7 @@
   padding: 12px 0 16px 23px;
   align-self: start;
   position: sticky;
-  top: 20px;
+  top: var(--topbar-offset);
 }
 .article-grid aside h3 {
   font-size: 16px;
