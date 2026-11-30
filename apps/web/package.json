@@ -20,6 +20,8 @@
     "primevue": "5.0.2",
     "@primevue/core": "5.0.2",
     "@primeuix/themes": "3.0.1",
+    "@jitl/quickjs-singlefile-browser-release-sync": "0.32.0",
+    "quickjs-emscripten-core": "0.32.0",
     "primeicons": "8.0.2"
   },
   "devDependencies": {

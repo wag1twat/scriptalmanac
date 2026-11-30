@@ -100,40 +100,15 @@
             {{ item.title }}
           </Button>
         </div>
-        <div
-          v-if="example"
-          class="codebox"
-        >
-          <div class="codebar tw:flex tw:items-center">
-            <span
-              ><i
-                aria-hidden="true"
-                class="pi pi-file"
-              />{{ t('language') }}</span
-            ><Button
-              @click="copy"
-              unstyled
-            >
-              <i
-                :class="copyState === t('copied') ? 'pi-check' : 'pi-copy'"
-                aria-hidden="true"
-                class="pi"
-              /><span aria-live="polite">{{ copyState || t('copy') }}</span>
-            </Button>
-          </div>
-          <pre><code>{{ example.code }}</code></pre>
-          <div class="output">
-            <span
-              ><i
-                aria-hidden="true"
-                class="pi pi-chevron-right"
-              />{{ t('result') }}</span
-            >
-            <pre data-testid="example-output">{{ example.output }}</pre>
-          </div>
-        </div>
+        <KeepAlive :max="8">
+          <ExamplePlayground
+            v-if="example && data"
+            :key="data.slug + '/' + exampleId"
+            :example="example"
+          />
+        </KeepAlive>
         <Skeleton
-          v-else-if="isPending"
+          v-if="isPending && !example"
           height="12rem"
         />
       </article>
@@ -165,11 +140,11 @@
 
 <script setup lang="ts">
   import { refDebounced } from '@vueuse/core'
-  import { computed, watch } from 'vue'
+  import { computed, ref, watch } from 'vue'
   import { useRoute } from 'vue-router'
   import { useArticle, useCatalog } from '@infrastructure/repositories/articles/composables'
   import { useTranslation } from '@process/i18next/useTranslation'
-  import { useArticleExample } from '../model/useArticleExample'
+  import ExamplePlayground from './ExamplePlayground.vue'
   const { t } = useTranslation('pages_article')
   const route = useRoute()
   const slug = computed(() => String(route.params.slug))
@@ -181,7 +156,14 @@
   )
   const catalog = useCatalog()
   const summary = computed(() => data.value ?? catalog.data.value?.find((item) => item.slug === slug.value))
-  const { copyState, exampleId, example, copy } = useArticleExample(data)
+  const exampleId = ref(0)
+  const example = computed(() => data.value?.examples[exampleId.value])
+  watch(
+    () => data.value?.slug,
+    () => {
+      exampleId.value = 0
+    },
+  )
   watch(
     summary,
     (article) => {

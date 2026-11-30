@@ -14,5 +14,18 @@
   "missing": "Article not found",
   "retry": "Retry",
   "language": "JavaScript",
-  "edition": "ECMAScript 2025"
+  "edition": "ECMAScript 2025",
+  "edit": "Edit",
+  "editor": "Example code",
+  "run": "Run",
+  "reset": "Reset",
+  "stop": "Stop",
+  "running": "Running…",
+  "stopped": "Execution stopped.",
+  "changed": "Code changed. Run the example to see its output.",
+  "noOutput": "Finished with no output.",
+  "timeout": "Execution timed out.",
+  "outputLimit": "Output limit reached.",
+  "sourceLimit": "Source code is too long.",
+  "runnerError": "Could not run this example."
 }

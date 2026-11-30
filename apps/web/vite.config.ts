@@ -17,7 +17,7 @@ export default defineConfig(({ mode }) => {
       svgLoader(),
       ...(mode === 'analyze' ? [visualizer({ filename: 'dist/stats.html', gzipSize: true, brotliSize: true })] : []),
       swc.vite({
-        include: /\.ts$/,
+        include: /\.ts(?:$|\?worker_file\b)/,
         jsc: {
           parser: { syntax: 'typescript', decorators: true },
           transform: { legacyDecorator: true, decoratorMetadata: false },

@@ -21,6 +21,7 @@ declare module 'vue' {
     RouterView: typeof import('vue-router')['RouterView']
     Select: typeof import('primevue/select')['default']
     Skeleton: typeof import('primevue/skeleton')['default']
+    Textarea: typeof import('primevue/textarea')['default']
   }
 }
 
@@ -35,4 +36,5 @@ declare global {
   const RouterView: typeof import('vue-router')['RouterView']
   const Select: typeof import('primevue/select')['default']
   const Skeleton: typeof import('primevue/skeleton')['default']
+  const Textarea: typeof import('primevue/textarea')['default']
 }
