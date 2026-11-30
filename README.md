@@ -36,4 +36,4 @@ pnpm dev
 
 [GitHub Actions](.github/workflows/delivery.yml) проверяет релизную сборку с PostgreSQL. После успешной проверки основной ветки публикуется контейнерный образ для Linux ARM64.
 
-Для предпросмотра версии и описания релиза по Conventional Commits используйте `pnpm release --dry-run`. При выпуске версии `pnpm release` создаёт тег и GitHub Release.
+Для предпросмотра версии и описания релиза по Conventional Commits используйте `pnpm release --dry-run`. После успешной проверки `main` GitHub Actions запускает semantic-release. При наличии изменений для новой версии он создаёт тег и GitHub Release с описанием изменений.
