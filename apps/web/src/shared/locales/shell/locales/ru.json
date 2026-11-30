@@ -8,7 +8,8 @@
   "brand": "Script Almanac",
   "mark": "JS",
   "standardName": "ECMA-262 ↗",
-  "menu": "Каталог методов",
+  "menu": "Меню",
   "close": "Закрыть меню",
-  "environments": "Среды выполнения"
+  "environments": "Среды выполнения",
+  "sections": "Разделы справочника"
 }

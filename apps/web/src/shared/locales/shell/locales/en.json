@@ -8,7 +8,8 @@
   "brand": "Script Almanac",
   "mark": "JS",
   "standardName": "ECMA-262 ↗",
-  "menu": "Method catalog",
+  "menu": "Menu",
   "close": "Close menu",
-  "environments": "Runtime environments"
+  "environments": "Runtime environments",
+  "sections": "Reference sections"
 }

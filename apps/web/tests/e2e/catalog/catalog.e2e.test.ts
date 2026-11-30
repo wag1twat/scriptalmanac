@@ -16,9 +16,9 @@ test('Поиск по методу открывает статью и сохра
 test('Боковое меню открывается на телефоне и отмечает текущую статью', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/articles/array-map')
-  const trigger = page.getByRole('button', { name: 'Каталог методов', exact: true })
+  const trigger = page.getByRole('button', { name: 'Меню', exact: true })
   await trigger.click()
-  const drawer = page.getByRole('dialog', { name: 'Каталог методов' })
+  const drawer = page.getByRole('dialog', { name: 'Меню' })
   await expect(drawer.getByRole('link', { name: 'Array.prototype.map()' })).toHaveAttribute('aria-current', 'page')
   await drawer.getByRole('combobox', { name: 'Раздел каталога' }).click()
   await drawer.getByRole('option', { name: 'Строки' }).click()
@@ -31,4 +31,21 @@ test('Боковое меню открывается на телефоне и о
   await expect(drawer.getByRole('link', { name: 'String.prototype.trim()' })).toHaveAttribute('aria-current', 'page')
   await page.keyboard.press('Escape')
   await expect(trigger).toBeFocused()
+})
+
+test('раздел сред выполнения доступен в боковом меню на компьютере и телефоне', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.goto('/')
+  const section = page
+    .getByRole('navigation', { name: 'Разделы справочника' })
+    .getByRole('link', { name: 'Среды выполнения' })
+  await section.click()
+  await expect(section).toHaveAttribute('aria-current', 'page')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Среды выполнения JavaScript')
+  await page.setViewportSize({ width: 390, height: 800 })
+  await page.goto('/articles/array-map')
+  await page.getByRole('button', { name: 'Меню', exact: true }).click()
+  await section.click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Среды выполнения JavaScript')
+  await expect(page.getByRole('dialog')).toBeHidden()
 })

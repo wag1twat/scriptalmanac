@@ -17,7 +17,6 @@
         :aria-label="t('contents')"
         class="top-nav"
       >
-        <RouterLink to="/environments">{{ t('environments') }}</RouterLink>
         <a
           :href="spec"
           rel="noreferrer"
@@ -69,14 +68,22 @@
           class="pi pi-times"
         />
       </Button>
-      <MethodCatalog @select="selectMethod" />
-      <RouterLink
-        v-if="compact"
-        @click="selectMethod"
-        class="drawer-section"
-        to="/environments"
-        >{{ t('environments') }}</RouterLink
+      <nav
+        :aria-label="t('sections')"
+        class="section-nav"
       >
+        <RouterLink
+          @click="selectSection"
+          to="/environments"
+        >
+          <i
+            aria-hidden="true"
+            class="pi pi-desktop"
+          />
+          {{ t('environments') }}
+        </RouterLink>
+      </nav>
+      <MethodCatalog @select="selectSection" />
     </component>
     <main
       tabindex="-1"
@@ -117,7 +124,7 @@
     if (panel.value instanceof HTMLDialogElement && panel.value.open) panel.value.close()
     menuOpen.value = false
   }
-  function selectMethod() {
+  function selectSection() {
     if (menuOpen.value) {
       closeCatalog()
       document.getElementById('main')?.focus({ preventScroll: true })
