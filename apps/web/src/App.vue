@@ -109,6 +109,7 @@
       menuOpen.value = true
     }
     if (!compact.value || focusSearch) navigation.value?.focusMethodSearch()
+    else navigation.value?.revealCurrentLink()
   }
   function closeMenu() {
     if (panel.value instanceof HTMLDialogElement && panel.value.open) panel.value.close()

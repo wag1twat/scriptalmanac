@@ -112,3 +112,22 @@ test('пункт спецификации находится по имени и 
   await search.fill('13.15')
   await expect(page.getByRole('link', { name: /13\.15 · Присваивание и деструктуризация/ })).toBeVisible()
 })
+
+test('переход к теме учитывает раскрытое оглавление и обе закреплённые панели', async ({ page }) => {
+  await page.setViewportSize({ width: 820, height: 720 })
+  await page.goto('/articles/expressions#clause-13.13')
+  const contents = page.locator('.compact-contents')
+  await contents.locator('summary').click()
+  const menu = page.getByRole('navigation', { name: 'Разделы справочника' })
+  const item = menu.getByRole('link', { name: 'Присваивание и деструктуризация', exact: true })
+  await item.click()
+  await expect(page).toHaveURL(/#clause-13\.15$/)
+  const heading = page.locator('[id="clause-13.15"] h3')
+  await expect
+    .poll(async () => {
+      const [target, overlay] = await Promise.all([heading.boundingBox(), contents.boundingBox()])
+      return target!.y >= overlay!.y + overlay!.height && target!.y < 720
+    })
+    .toBe(true)
+  await expect(item).toBeInViewport()
+})

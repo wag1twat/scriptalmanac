@@ -207,8 +207,8 @@
 </template>
 
 <script setup lang="ts">
-  import { refDebounced } from '@vueuse/core'
-  import { computed, ref, useTemplateRef, watch } from 'vue'
+  import { refDebounced, useResizeObserver } from '@vueuse/core'
+  import { computed, onScopeDispose, ref, useTemplateRef, watch } from 'vue'
   import { useRoute } from 'vue-router'
   import { useArticle, useCatalog } from '@infrastructure/repositories/articles/composables'
   import { useTranslation } from '@process/i18next/useTranslation'
@@ -227,8 +227,17 @@
     (previous) => response.value ?? (isPending.value && slug.value !== settledSlug.value ? previous : undefined),
   )
   const compactContents = useTemplateRef<HTMLDetailsElement>('compactContents')
+  function syncContentsHeight() {
+    const height = compactContents.value?.offsetHeight ?? 0
+    document.documentElement.style.setProperty('--contents-height', height + 'px')
+  }
+  useResizeObserver(compactContents, syncContentsHeight)
+  onScopeDispose(() => {
+    if (!import.meta.env.SSR) document.documentElement.style.removeProperty('--contents-height')
+  })
   function closeContents() {
     if (compactContents.value) compactContents.value.open = false
+    syncContentsHeight()
   }
   const articleElement = useTemplateRef<HTMLElement>('articleElement')
   const ready = computed(() => !isPending.value && data.value?.slug === slug.value)

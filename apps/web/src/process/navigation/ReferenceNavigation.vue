@@ -1,5 +1,6 @@
 <template>
   <nav
+    ref="nav"
     :aria-label="t('sections')"
     class="reference-nav"
   >
@@ -54,7 +55,7 @@
 
 <script setup lang="ts">
   import { useLocalStorage } from '@vueuse/core'
-  import { computed, nextTick } from 'vue'
+  import { computed, nextTick, onMounted, useTemplateRef, watch } from 'vue'
   import { useRoute } from 'vue-router'
   import { useCatalog } from '@infrastructure/repositories/articles/composables'
   import { useTranslation } from '@process/i18next/useTranslation'
@@ -65,6 +66,27 @@
   const currentKind = computed(() => catalog.data.value?.find((entry) => entry.slug === route.params.slug)?.kind)
   const emit = defineEmits<{ select: [] }>()
   const preferences = useLocalStorage<Record<string, boolean>>('almanac:menu-sections', {}, { initOnMounted: true })
+  const nav = useTemplateRef<HTMLElement>('nav')
+  async function revealCurrentLink() {
+    await nextTick()
+    await document.fonts.ready
+    const panel = nav.value?.closest<HTMLElement>('.reference-panel')
+    if (!panel || !panel.clientHeight) return
+    const current =
+      nav.value?.querySelector<HTMLElement>('[aria-current="location"]') ??
+      nav.value?.querySelector<HTMLElement>('[aria-current="page"]')
+    if (!current?.getClientRects().length) return
+    const item = current.getBoundingClientRect()
+    const bounds = panel.getBoundingClientRect()
+    if (item.top < bounds.top + 8) panel.scrollTop += item.top - bounds.top - 8
+    else if (item.bottom > bounds.bottom - 8) panel.scrollTop += item.bottom - bounds.bottom + 8
+  }
+  onMounted(revealCurrentLink)
+  watch(
+    [() => route.path, () => (route.hash.startsWith('#clause-') ? route.hash : ''), () => catalog.data.value],
+    revealCurrentLink,
+    { flush: 'post' },
+  )
   function toggleSection(label: string, event: MouseEvent) {
     const details = (event.currentTarget as HTMLElement).closest('details')
     if (details) preferences.value = { ...preferences.value, [label]: !details.open }
@@ -77,7 +99,7 @@
     await nextTick()
     document.getElementById('search')?.focus()
   }
-  defineExpose({ focusMethodSearch })
+  defineExpose({ focusMethodSearch, revealCurrentLink })
 </script>
 
 <style scoped>

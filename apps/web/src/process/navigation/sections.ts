@@ -8,7 +8,7 @@ export const navigationSections = [
     icon: 'pi-book',
     content: LanguageTree,
     openOn: (route: RouteLocationNormalizedLoaded, kind?: string) =>
-      route.name === 'language' || (route.name === 'article' && kind === 'chapter'),
+      route.name === 'language' || (route.name === 'article' && kind === 'chapter') || Boolean(route.query.language),
   },
   { label: 'environments', icon: 'pi-desktop', to: { name: 'environments' } },
   {

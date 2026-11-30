@@ -1,5 +1,5 @@
 <template>
-  <div class="method-catalog">
+  <div class="method-catalog catalog-menu">
     <IconField class="menu-search">
       <InputIcon
         aria-hidden="true"
@@ -48,7 +48,7 @@
         v-for="section in sections"
         :key="section.name"
       >
-        <h3>{{ section.name }}</h3>
+        <h3 class="catalog-group">{{ section.name }}</h3>
         <ul>
           <li
             v-for="item in section.items"
@@ -58,6 +58,7 @@
               @click="selectMethod"
               :title="item.summary"
               :to="{ name: 'article', params: { slug: item.slug } }"
+              class="catalog-link"
               data-testid="catalog-method"
             >
               <MethodName :name="item.title" />
@@ -96,32 +97,6 @@
 </script>
 
 <style scoped>
-  .method-catalog h3 {
-    font-size: 0.8rem;
-    margin: 1.3rem 0 0.35rem;
-    color: var(--muted);
-  }
-  .method-catalog ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .method-catalog li a {
-    display: block;
-    padding: 0.38rem 0.65rem;
-    border-inline-start: 3px solid transparent;
-    border-radius: 0 0.35rem 0.35rem 0;
-    font: 0.82rem/1.5 var(--mono);
-  }
-  .method-catalog li a:hover {
-    background: var(--surface);
-  }
-  .method-catalog li a[aria-current='page'] {
-    border-color: var(--selected-line);
-    background: var(--collection-bg);
-    color: var(--ink);
-    font-weight: 700;
-  }
   .menu-loading {
     margin-block-start: 0.5rem;
   }

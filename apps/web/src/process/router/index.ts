@@ -30,14 +30,15 @@ export function makeRouter() {
           const request = new AbortController()
           pending = request
           await readyForArticleScroll(to.path, request.signal)
+          await document.fonts.ready
           if (request.signal.aborted) return
         }
       }
-      if (saved) return saved
       if (hash) {
         const el = document.getElementById(hash.slice(1))
         if (el) return { el, top: Number.parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) }
       }
+      if (saved) return saved
       if (changedPage) return { top: 0 }
     },
   })

@@ -3,5 +3,8 @@
   "children": "Subsections",
   "loading": "Loading topics…",
   "error": "Unable to load topics.",
-  "retry": "Try again"
+  "retry": "Try again",
+  "search": "Find a language topic",
+  "placeholder": "Search topics",
+  "empty": "No matching topics."
 }
