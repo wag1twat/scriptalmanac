@@ -1,0 +1,26 @@
+:root {
+  --ink: #202624;
+  --canvas: #fafbf9;
+  --surface: #fff;
+  --line: #dce0d9;
+  --yellow: #ffe065;
+  --focus: #628a39;
+  --muted: #535d55;
+  --subtle: #657064;
+  --link: #53694d;
+  --hover: #8b968a;
+  --selected-line: #d7b73d;
+  --array-bg: #e8f1e2;
+  --array-fg: #476747;
+  --string-bg: #eee9f6;
+  --string-fg: #72608f;
+  --collection-bg: #f9edcf;
+  --collection-fg: #7e642a;
+  --syntax-bg: #eef2ea;
+  --code-bg: #222822;
+  --code-fg: #f4e8b5;
+  --code-line: #454d44;
+  --code-action: #e1e7dc;
+  --code-output: #c0d5a9;
+  --mono: 'IBM Plex Mono', monospace;
+}

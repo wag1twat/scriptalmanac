@@ -1,0 +1,117 @@
+.codebar span,
+.codebar button,
+.output > span {
+  display: flex;
+  align-items: center;
+}
+.article-meta {
+  font: 13px var(--mono);
+  letter-spacing: 0.035em;
+}
+.back {
+  gap: 7px;
+  color: var(--link);
+  font-size: 15px;
+  margin-bottom: 32px;
+}
+.article-grid {
+  grid-template-columns: minmax(0, 1fr) 220px;
+  gap: 60px;
+}
+.article-meta {
+  color: var(--muted);
+}
+.article-meta span {
+  margin: 0 10px;
+}
+.lead {
+  font-size: 20px;
+  color: var(--muted);
+}
+.syntax,
+.codebox pre {
+  overflow: auto;
+  font: 15px/1.7 var(--mono);
+}
+.syntax {
+  background: var(--syntax-bg);
+  border: 1px solid var(--line);
+  padding: 16px;
+  border-radius: 8px;
+}
+.codebox {
+  overflow: hidden;
+  border-radius: 12px;
+  background: var(--code-bg);
+  color: var(--code-fg);
+}
+.codebox pre {
+  padding: 16px 20px;
+  margin: 0;
+}
+.codebar {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--code-line);
+  padding: 10px 15px;
+}
+.codebar span,
+.codebar button,
+.output > span {
+  gap: 8px;
+  font-size: 13px;
+}
+.codebar button {
+  background: transparent;
+  border: 0;
+  color: var(--code-action);
+  padding: 5px;
+}
+.output {
+  border-top: 1px solid var(--code-line);
+  padding: 12px 20px;
+  color: var(--code-output);
+}
+.output pre {
+  padding: 5px 0;
+}
+.article-grid aside {
+  border-left: 1px solid var(--line);
+  padding: 12px 0 16px 23px;
+  align-self: start;
+  position: sticky;
+  top: 20px;
+}
+.article-grid aside h3 {
+  font-size: 16px;
+  margin: 0 0 10px;
+}
+.article-grid aside a {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin: 9px 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+.article-grid aside hr {
+  border: 0;
+  border-top: 1px solid var(--line);
+  margin: 20px 0;
+}
+.article-grid aside small {
+  font: 12px var(--mono);
+  color: var(--subtle);
+}
+@media (max-width: 950px) {
+  .article-grid {
+    gap: 24px;
+  }
+}
+@media (max-width: 650px) {
+  .article-grid {
+    grid-template-columns: 1fr;
+  }
+  .article-grid aside {
+    position: static;
+  }
+}

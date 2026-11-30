@@ -1,6 +1,6 @@
 <script setup lang="ts">
   import { useTranslation } from '@process/i18next/useTranslation'
-  const { t } = useTranslation('missing')
+  const { t } = useTranslation('pages_missing')
 </script>
 <template>
   <section class="article-shell">

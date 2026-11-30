@@ -21,9 +21,16 @@
       ],
       "@shared/*": [
         "./src/shared/*"
+      ],
+      "@/*": [
+        "./src/*"
+      ],
+      "@assets/*": [
+        "./src/assets/*"
       ]
     },
-    "noEmit": true
+    "noEmit": true,
+    "resolveJsonModule": true
   },
   "include": [
     "src/**/*.ts",

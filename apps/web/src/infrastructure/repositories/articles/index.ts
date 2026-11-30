@@ -1,0 +1,1 @@
+export { getArticlesRepo } from './hook'

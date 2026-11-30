@@ -5,7 +5,7 @@
   import { useTranslation } from '@process/i18next/useTranslation'
   import { spec } from '@shared/catalog'
 
-  const { t } = useTranslation('shell')
+  const { t } = useTranslation('shared_locales_shell')
   const router = useRouter()
   async function search() {
     await router.push({ name: 'catalog', hash: '#search' })
@@ -28,12 +28,13 @@
     >{{ t('skip') }}</a
   >
   <header class="topbar">
-    <div class="wrap top-inner">
+    <div class="wrap top-inner tw:flex tw:items-center">
       <RouterLink
         to="/"
-        class="brand"
-        aria-label="Script Almanac"
-        ><span class="js-mark">JS</span>Script Almanac</RouterLink
+        class="brand tw:flex tw:items-center"
+        :aria-label="t('brand')"
+        ><span class="js-mark">{{ t('mark') }}</span
+        >{{ t('brand') }}</RouterLink
       >
       <nav
         :aria-label="t('contents')"
@@ -51,7 +52,7 @@
         /></a>
       </nav>
       <button
-        class="top-search"
+        class="top-search tw:flex tw:items-center"
         @click="search"
         :aria-label="t('search')"
       >
@@ -68,7 +69,7 @@
     <RouterView />
   </main>
   <footer class="wrap">
-    <span class="footer-mark">Script Almanac</span><span>{{ t('footer') }}</span
-    ><a :href="spec">ECMA-262 ↗</a>
+    <span class="footer-mark">{{ t('brand') }}</span><span>{{ t('footer') }}</span
+    ><a :href="spec">{{ t('standardName') }}</a>
   </footer>
 </template>

@@ -1,3 +1,3 @@
-import { ArticlesRepository } from './repository'
-import { container } from './module'
-export const getArticles = () => container.get(ArticlesRepository)
+import { container } from '@infrastructure/main/container'
+import { ArticlesRepository } from './repo'
+export const getArticlesRepo = () => container.get(ArticlesRepository)

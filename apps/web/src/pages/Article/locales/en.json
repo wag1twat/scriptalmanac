@@ -1,0 +1,18 @@
+{
+  "catalog": "Method catalog",
+  "syntax": "Syntax",
+  "behavior": "How it works",
+  "example": "Examples",
+  "result": "Output",
+  "copy": "Copy",
+  "copied": "Copied",
+  "copyError": "Could not copy",
+  "source": "Open in ECMA-262",
+  "content": "On this page",
+  "loading": "Loading article…",
+  "error": "Could not load the article.",
+  "missing": "Article not found",
+  "retry": "Retry",
+  "language": "JavaScript",
+  "edition": "ECMAScript 2025"
+}

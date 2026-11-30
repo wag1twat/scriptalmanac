@@ -1,10 +1,10 @@
-import { useQuery } from '@tanstack/vue-query'
-import { getArticles } from '../hook'
+import { useHandledQuery } from '@infrastructure/composables'
+import { getArticlesRepo } from '../hook'
 
+export const catalogKey = ['articles', 'catalog'] as const
 export const useCatalog = () =>
-  useQuery({
-    queryKey: ['articles'],
-    queryFn: ({ signal }) => getArticles().list(signal),
+  useHandledQuery({
+    queryKey: catalogKey,
+    queryFn: ({ signal }) => getArticlesRepo().list(signal),
     staleTime: 60000,
-    retry: 1,
   })

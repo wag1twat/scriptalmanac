@@ -10,3 +10,5 @@ dist/
 .local/
 *.dump
 release.env
+test-results/
+playwright-report/

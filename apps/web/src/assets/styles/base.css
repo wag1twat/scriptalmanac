@@ -1,0 +1,244 @@
+@import 'tailwindcss/theme.css' layer(theme) prefix(tw);
+@import 'tailwindcss/utilities.css' layer(utilities) prefix(tw) source(none);
+@import './theme.css';
+@source "../../";
+:root {
+  font:
+    16px/1.55 'Inter Variable',
+    Inter,
+    system-ui,
+    sans-serif;
+  color: var(--ink);
+  background: var(--canvas);
+  font-synthesis: none;
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+}
+button,
+input {
+  font: inherit;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  cursor: pointer;
+}
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 4px;
+}
+.wrap {
+  width: min(calc(100% - 7rem), 1232px);
+  margin-inline: auto;
+}
+.skip {
+  position: absolute;
+  left: -100vw;
+}
+.skip:focus {
+  left: 1rem;
+  top: 1rem;
+  background: var(--surface);
+  padding: 1rem;
+  z-index: 10;
+}
+.topbar {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.top-nav,
+.top-nav a,
+.filters button {
+  display: flex;
+  align-items: center;
+}
+.top-inner {
+  height: 76px;
+  gap: 52px;
+}
+.brand {
+  font-size: 23px;
+  font-weight: 730;
+  letter-spacing: -1.25px;
+  gap: 9px;
+  white-space: nowrap;
+}
+.js-mark {
+  height: 35px;
+  width: 35px;
+  display: grid;
+  place-items: end;
+  padding: 0 4px 1px;
+  background: var(--yellow);
+  border-radius: 7px;
+  font-size: 19px;
+  letter-spacing: -1px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.top-nav {
+  gap: 26px;
+  align-self: stretch;
+}
+.top-nav a {
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 520;
+  color: var(--muted);
+}
+.top-nav .nav-current {
+  color: var(--ink);
+  box-shadow: inset 0 -3px var(--selected-line);
+}
+.top-search {
+  gap: 9px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--muted);
+  padding: 9px 12px;
+  font-size: 14px;
+}
+.top-search {
+  margin-left: auto;
+}
+.top-search kbd {
+  margin-left: 15px;
+  font: 12px var(--mono);
+  border: 1px solid var(--line);
+  padding: 2px 4px;
+  border-radius: 4px;
+}
+.article-shell h2 {
+  margin: 0;
+  font-size: clamp(27px, 3vw, 38px);
+  letter-spacing: -0.05em;
+  font-weight: 620;
+  line-height: 1.2;
+}
+.filters {
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 22px 0;
+}
+.filters button,
+.notice button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 8px 13px;
+  border-radius: 7px;
+  font-size: 14px;
+  color: var(--muted);
+}
+.filters button[aria-pressed='true'] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+.filters small {
+  background: #ffffff25;
+  border-radius: 4px;
+  padding: 0 5px;
+}
+.notice {
+  margin: 30px 0;
+  padding: 20px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.notice button {
+  margin-left: 10px;
+}
+.article-shell {
+  margin: 40px auto 70px;
+  max-width: 1070px;
+  min-height: 54vh;
+}
+.article-shell h1 {
+  font-size: clamp(30px, 4vw, 55px);
+  letter-spacing: -0.055em;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+  margin: 0.4em 0;
+}
+.article-shell h2 {
+  font-size: 25px;
+  margin: 30px 0 12px;
+}
+footer {
+  border-top: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 0 32px;
+  font-size: 13px;
+  color: var(--muted);
+}
+footer a {
+  margin-left: auto;
+}
+.footer-mark {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink);
+}
+@media (max-width: 950px) {
+  .top-inner {
+    gap: 25px;
+  }
+  .top-search span {
+    display: none;
+  }
+  .top-search kbd {
+    margin-left: 0;
+  }
+  .wrap {
+    width: calc(100% - 3rem);
+  }
+}
+@media (max-width: 650px) {
+  .wrap {
+    width: calc(100% - 2rem);
+  }
+  .top-inner {
+    height: 60px;
+    gap: 14px;
+  }
+  .top-nav {
+    display: none;
+  }
+  .top-search kbd {
+    display: none;
+  }
+  .filters {
+    margin: 15px 0;
+  }
+  .filters button {
+    padding: 7px 10px;
+  }
+  .article-shell {
+    margin-top: 24px;
+  }
+  footer {
+    flex-wrap: wrap;
+  }
+  footer > span:nth-child(2) {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-  import { computed, onMounted, watch } from 'vue'
+  import { onMounted, watch } from 'vue'
   import { useRoute, useRouter } from 'vue-router'
   import {
     ArrowUpRight,
@@ -12,31 +12,15 @@
     Search,
     X,
   } from 'lucide-vue-next'
-  import { useCatalog } from '@infrastructure/repositories/articles/composables/useCatalog'
+  import { useCatalogFilters } from '../model/useCatalogFilters'
   import { useTranslation } from '@process/i18next/useTranslation'
   import { shortTitle } from '@shared/catalog'
-  const { t } = useTranslation('catalog')
+  const { t } = useTranslation('pages_catalog')
   const route = useRoute()
   const router = useRouter()
-  const { data, isPending, isError, refetch } = useCatalog()
-  const group = computed(() => (typeof route.query.group === 'string' ? route.query.group : ''))
-  const query = computed(() => (typeof route.query.q === 'string' ? route.query.q : ''))
-  function filter(key: string, value: string) {
-    void router.replace({ query: { ...route.query, [key]: value || undefined } })
-  }
-  const groups = computed(() => [...new Set(data.value?.map((item) => item.group))])
-  const filtered = computed(() =>
-    (data.value ?? []).filter(
-      (item) =>
-        (!group.value || item.group === group.value) &&
-        [item.title, shortTitle(item.title), item.summary, item.group]
-          .join(' ')
-          .toLowerCase()
-          .includes(query.value.trim().toLowerCase()),
-    ),
-  )
-  function icon(group: string) {
-    return group === 'Массивы' ? Brackets : group === 'Строки' ? CaseSensitive : Layers3
+  const { data, isPending, isError, refetch, group, query, groups, filtered, filter } = useCatalogFilters()
+  function icon(slug: string) {
+    return slug.startsWith('array-') ? Brackets : slug.startsWith('string-') ? CaseSensitive : Layers3
   }
   onMounted(() => {
     document.title = t('intro') + ' JavaScript — Script Almanac'
@@ -61,7 +45,7 @@
       </h1>
       <p>{{ t('description') }}</p>
       <RouterLink
-        class="hero-action"
+        class="hero-action tw:flex tw:items-center"
         to="/articles/array-map"
         ><Code2 :size="17" />{{ t('featured') }}<ChevronRight :size="16"
       /></RouterLink>
@@ -73,7 +57,9 @@
       <div class="iso">
         <div class="plate base" />
         <div class="plate mid" />
-        <div class="plate face"><span>JS</span></div>
+        <div class="plate face">
+          <span>{{ t('mark') }}</span>
+        </div>
       </div>
     </div>
   </section>
@@ -81,11 +67,12 @@
     class="catalog"
     aria-labelledby="catalog-title"
   >
-    <div class="catalog-heading">
+    <div class="catalog-heading tw:flex tw:items-center">
       <h2 id="catalog-title">{{ t('library') }}</h2>
-      <label class="search-box"
+      <label class="search-box tw:flex tw:items-center"
         ><Search :size="17" /><input
           id="search"
+          data-testid="catalog-search"
           type="search"
           :aria-label="t('search')"
           :placeholder="t('placeholder')"
@@ -109,7 +96,7 @@
     </div>
     <template v-else>
       <div
-        class="filters"
+        class="filters tw:flex tw:items-center"
         role="group"
         :aria-label="t('group')"
       >
@@ -120,29 +107,30 @@
           <Library :size="15" />{{ t('all') }}<small>{{ data?.length }}</small>
         </button>
         <button
-          v-for="name in groups"
+          v-for="{ name, slug } in groups"
           :key="name"
           :aria-pressed="group === name"
           @click="filter('group', name)"
         >
           <component
-            :is="icon(name)"
+            :is="icon(slug)"
             :size="15"
           />{{ name }}
         </button>
       </div>
-      <div class="cards">
+      <div class="cards tw:grid">
         <RouterLink
           v-for="item in filtered"
+          data-testid="catalog-method"
           :key="item.slug"
           :to="{ name: 'article', params: { slug: item.slug } }"
           class="method"
           :class="'kind-' + item.slug.split('-')[0]"
         >
-          <div class="card-meta">
+          <div class="card-meta tw:flex tw:items-center">
             <span class="class-icon"
               ><component
-                :is="icon(item.group)"
+                :is="icon(item.slug)"
                 :size="20" /></span
             ><span>{{ item.group }}</span
             ><ArrowUpRight
@@ -164,3 +152,5 @@
     </template>
   </section>
 </template>
+
+<style scoped src="./Catalog.css"></style>

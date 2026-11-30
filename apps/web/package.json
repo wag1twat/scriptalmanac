@@ -3,28 +3,37 @@
   "private": true,
   "type": "module",
   "dependencies": {
-    "@scriptalmanac/contracts": "*",
-    "@tanstack/vue-query": "^5.0.0",
     "@fontsource-variable/inter": "^5.2.0",
     "@fontsource/ibm-plex-mono": "^5.2.0",
+    "@scriptalmanac/contracts": "*",
+    "@tanstack/vue-query": "^5.0.0",
+    "i18next": "^25.0.0",
+    "inversify": "^7.0.0",
     "lucide-vue-next": "^0.544.0",
+    "reflect-metadata": "^0.2.2",
     "vue": "^3.5.0",
     "vue-router": "^4.5.0",
-    "inversify": "^7.0.0",
-    "i18next": "^25.0.0",
-    "reflect-metadata": "^0.2.2"
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "vite": "^7.0.0",
+    "@playwright/test": "^1.65.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@typescript-eslint/parser": "^8.0.0",
     "@vitejs/plugin-vue": "^6.0.0",
-    "vue-tsc": "^3.0.0",
     "eslint": "^9.0.0",
+    "eslint-plugin-vue": "^10.13.0",
+    "tailwindcss": "^4.3.5",
+    "vite": "^7.0.0",
+    "vitest": "^4.1.12",
     "vue-eslint-parser": "^10.0.0",
-    "@typescript-eslint/parser": "^8.0.0"
+    "vue-tsc": "^3.0.0"
   },
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build && vite build --ssr src/entry-server.ts --outDir dist/ssr",
-    "check": "vue-tsc --noEmit && eslint src"
+    "check": "node scripts/locales.mjs --check && vue-tsc --noEmit && eslint src",
+    "i18n:types": "node scripts/locales.mjs",
+    "test": "vitest run",
+    "test:e2e": "playwright test"
   }
 }

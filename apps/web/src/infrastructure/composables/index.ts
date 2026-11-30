@@ -1,0 +1,1 @@
+export { useHandledQuery } from './useHandledQuery'

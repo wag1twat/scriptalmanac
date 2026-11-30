@@ -15,10 +15,10 @@ for (const item of articles) {
   assert.ok(home.includes('href="' + path + '"'))
   assert.ok(sitemap.includes(path + '</loc>'))
   const html = await read(path)
-  assert.ok(html.includes('<h1>' + item.title + '</h1>'))
+  assert.equal(html.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], item.title)
   assert.ok(html.includes('rel="canonical"'))
   assert.ok(html.includes('<meta name="description" content="' + item.summary + '">'))
-  assert.ok(html.includes('<pre>'))
+  assert.match(html, /<pre\b[^>]*><code\b/)
 }
 assert.ok((await read('/robots.txt')).includes('sitemap.xml'))
 for (const path of ['/articles/', '/api/articles/']) {
