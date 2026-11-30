@@ -38,13 +38,16 @@
     class="about"
   >
     <h2 id="about-title">{{ t('about') }}</h2>
+    <h3>{{ t('problemTitle') }}</h3>
+    <p>{{ t('aboutProblem') }}</p>
+    <h3>{{ t('solutionTitle') }}</h3>
     <p>
-      {{ t('aboutProblem') }}
+      {{ t('aboutMethod') }}
       <a href="https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.map">{{
         t('aboutSource')
       }}</a>
     </p>
-    <p>{{ t('aboutMethod') }}</p>
+    <p>{{ t('aboutTerms') }}</p>
   </section>
 </template>
 
