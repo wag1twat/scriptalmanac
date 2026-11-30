@@ -24,6 +24,22 @@ export const articles: Article[] = [
         },
       },
       {
+        title: 'Что меняет собственный итератор массива',
+        text: 'Результат выражения [...array] зависит от того, какие значения выдаёт итератор массива. У map свой порядок обхода: он берёт length и обращается к свойствам с ключами «0», «1» и далее. Если переопределить только Symbol.iterator, разворот массива может дать другие значения, а map по-прежнему обработает элементы по индексам.',
+        reference: {
+          label: 'ArrayAccumulation для элемента с ...',
+          url: 'https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html#sec-runtime-semantics-arrayaccumulation',
+        },
+      },
+      {
+        title: 'Какие обращения видит Proxy',
+        text: 'При вызове map на прокси можно увидеть два шага отдельно. Сначала map проверяет наличие свойства по индексу (HasProperty). Только если свойство найдено, map читает значение (Get) и вызывает функцию. В примере обработчик has видит оба индекса, а get срабатывает только для length и существующего индекса «0».',
+        reference: {
+          label: 'Внутренние методы Proxy',
+          url: 'https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html#sec-proxy-object-internal-methods-and-internal-slots',
+        },
+      },
+      {
         title: 'Аргументы функции',
         text: 'Второй аргумент функции — индекс. Это важно при передаче готовой функции: в map(parseInt) индекс становится основанием системы счисления. Для десятичных чисел передайте функцию, которая явно вызывает parseInt с основанием 10.',
       },
@@ -65,6 +81,16 @@ export const articles: Article[] = [
         title: 'Подкласс и тип результата',
         code: 'class Scores extends Array {\n  static get [Symbol.species]() { return Array }\n}\n\nconst doubled = Scores.of(3, 4).map(n => n * 2)\nconsole.log(doubled)\nconsole.log(doubled instanceof Scores)',
         output: '[6,8]\nfalse',
+      },
+      {
+        title: 'Свой итератор',
+        code: 'const values = [10, 20]\nvalues[Symbol.iterator] = function* () {\n  yield 99\n}\n\nconsole.log([...values])\nconsole.log(values.map(value => value))',
+        output: '[99]\n[10,20]',
+      },
+      {
+        title: 'Порядок обращений через Proxy',
+        code: 'const calls = []\nconst source = new Proxy({ 0: 10, length: 2 }, {\n  has(target, key) {\n    calls.push("has " + key)\n    return Reflect.has(target, key)\n  },\n  get(target, key, receiver) {\n    calls.push("get " + key)\n    return Reflect.get(target, key, receiver)\n  }\n})\n\nArray.prototype.map.call(source, value => {\n  calls.push("callback " + value)\n  return value\n})\nconsole.log(calls)',
+        output: '["get length","has 0","get 0","callback 10","has 1"]',
       },
     ],
   },
