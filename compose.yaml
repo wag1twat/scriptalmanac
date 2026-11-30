@@ -1,0 +1,18 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    environment:
+      POSTGRES_DB: scriptalmanac
+      POSTGRES_USER: scriptalmanac
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:${POSTGRES_PORT:-55432}:5432"
+    volumes:
+      - scriptalmanac_pg:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scriptalmanac -d scriptalmanac"]
+      interval: 2s
+      timeout: 3s
+      retries: 20
+volumes:
+  scriptalmanac_pg:

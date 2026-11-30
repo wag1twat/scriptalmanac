@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.nx/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.tsbuildinfo
+
+.local/
+*.dump
+release.env

@@ -1,0 +1,24 @@
+{
+  "name": "scriptalmanac",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "nx run-many -t dev -p web api --parallel=2 --outputStyle=stream",
+    "build": "nx run-many -t build",
+    "check": "nx run-many -t check test",
+    "db:up": "docker compose up -d --wait postgres",
+    "db:setup": "nx run api:db-setup"
+  },
+  "devDependencies": {
+    "nx": "^22.0.0",
+    "typescript": "~5.9.3",
+    "@types/node": "^22.0.0",
+    "prettier": "^3.6.0"
+  }
+}

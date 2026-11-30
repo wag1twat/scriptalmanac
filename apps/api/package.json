@@ -1,0 +1,25 @@
+{
+  "name": "api",
+  "private": true,
+  "dependencies": {
+    "@scriptalmanac/contracts": "*",
+    "@nestjs/common": "^11.0.0",
+    "@nestjs/core": "^11.0.0",
+    "@nestjs/platform-express": "^11.0.0",
+    "reflect-metadata": "^0.2.2",
+    "pg": "^8.0.0",
+    "rxjs": "^7.8.0"
+  },
+  "devDependencies": {
+    "@types/pg": "^8.0.0",
+    "ts-node": "^10.9.2"
+  },
+  "scripts": {
+    "dev": "node --env-file-if-exists=../../.env --watch -r ts-node/register src/main.ts",
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "db-setup": "node --env-file-if-exists=../../.env -r ts-node/register src/database/setup.ts",
+    "test": "node --test -r ts-node/register tests/content.test.cjs",
+    "start": "node --env-file-if-exists=../../.env dist/main.js"
+  }
+}

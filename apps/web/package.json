@@ -1,0 +1,30 @@
+{
+  "name": "web",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@scriptalmanac/contracts": "*",
+    "@tanstack/vue-query": "^5.0.0",
+    "@fontsource-variable/inter": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "lucide-vue-next": "^0.544.0",
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0",
+    "inversify": "^7.0.0",
+    "i18next": "^25.0.0",
+    "reflect-metadata": "^0.2.2"
+  },
+  "devDependencies": {
+    "vite": "^7.0.0",
+    "@vitejs/plugin-vue": "^6.0.0",
+    "vue-tsc": "^3.0.0",
+    "eslint": "^9.0.0",
+    "vue-eslint-parser": "^10.0.0",
+    "@typescript-eslint/parser": "^8.0.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "build": "vue-tsc --noEmit && vite build && vite build --ssr src/entry-server.ts --outDir dist/ssr",
+    "check": "vue-tsc --noEmit && eslint src"
+  }
+}

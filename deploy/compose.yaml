@@ -1,0 +1,37 @@
+name: scriptalmanac
+x-logs: &logs
+  driver: json-file
+  options: { max-size: "5m", max-file: "2" }
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    logging: *logs
+    environment:
+      POSTGRES_USER: scriptalmanac
+      POSTGRES_DB: scriptalmanac
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?}
+    volumes: [pgdata:/var/lib/postgresql]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U scriptalmanac"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  app:
+    image: ${APP_IMAGE:?}
+    restart: unless-stopped
+    logging: *logs
+    environment:
+      DATABASE_URL: postgresql://scriptalmanac:${POSTGRES_PASSWORD:?}@postgres:5432/scriptalmanac
+      SITE_URL: https://scriptalmanac.dev
+    depends_on:
+      postgres: { condition: service_healthy }
+    ports: ["127.0.0.1:4310:4310"]
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:4310/articles/array-map').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 30s
+      timeout: 10s
+      start_period: 10s
+      retries: 3
+volumes:
+  pgdata:

@@ -1,0 +1,9 @@
+{
+  "name": "@scriptalmanac/contracts",
+  "version": "0.0.0",
+  "private": true,
+  "types": "src/index.ts",
+  "scripts": {
+    "check": "tsc --noEmit --strict --skipLibCheck src/index.ts"
+  }
+}

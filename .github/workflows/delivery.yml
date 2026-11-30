@@ -1,0 +1,72 @@
+name: Script Almanac
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      image: ${{ steps.image.outputs.ref }}
+    env:
+      NX_DAEMON: "false"
+      POSTGRES_PASSWORD: disposable_ci_password
+      COMPOSE_FILE: deploy/compose.yaml
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci && npm run check
+      - id: image
+        run: |
+          image="ghcr.io/${GITHUB_REPOSITORY,,}:sha-${GITHUB_SHA}"
+          echo "ref=$image" >> "$GITHUB_OUTPUT"
+          echo "APP_IMAGE=$image" >> "$GITHUB_ENV"
+      - run: docker build --tag "$APP_IMAGE" .
+      - name: Verify release with PostgreSQL
+        run: |
+          docker compose up -d --wait postgres
+          docker compose run --rm --no-deps app node apps/api/dist/database/setup.js
+          docker compose up -d --wait app
+          node scripts/smoke.mjs
+      - if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        name: Publish verified ARM64 image
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          printf '%s' "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$APP_IMAGE"
+      - if: always()
+        run: docker compose down --volumes
+  deploy:
+    needs: verify
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.DEPLOY_ENABLED == 'true'
+    runs-on: ubuntu-latest
+    environment: production
+    concurrency: scriptalmanac-production
+    env:
+      DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+      DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+      KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+      KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+      APP_IMAGE: ${{ needs.verify.outputs.image }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy verified image
+        run: |
+          install -d -m 700 ~/.ssh
+          printf '%s\n' "$KEY" > ~/.ssh/deploy
+          chmod 600 ~/.ssh/deploy
+          printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          target="$DEPLOY_USER@$DEPLOY_HOST"
+          scp -i ~/.ssh/deploy deploy/compose.yaml "$target:scriptalmanac/compose.yaml.next"
+          ssh -i ~/.ssh/deploy "$target" "cd scriptalmanac && mv compose.yaml.next compose.yaml && export APP_IMAGE='$APP_IMAGE' && docker compose pull app && docker compose up -d --wait postgres && docker compose run --rm --no-deps app node apps/api/dist/database/setup.js && docker compose up -d --wait app && printf '%s\n' 'APP_IMAGE=$APP_IMAGE' > release.env"
