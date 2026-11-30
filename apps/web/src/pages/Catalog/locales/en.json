@@ -4,5 +4,9 @@
   "language": "JavaScript",
   "description": "Language methods with code examples and links to the relevant ECMAScript specification clauses.",
   "featured": "Explore an example",
-  "mark": "JS"
+  "mark": "JS",
+  "about": "About the project",
+  "aboutProblem": "A JavaScript myth often starts with a correct observation that someone takes for a general rule. For example, map visits the elements of an array. Will it reach an element appended during the visit? The method records the length before the first callback, so it skips indices beyond that original range.",
+  "aboutSource": "The map algorithm in ECMA-262, § 23.1.3.21",
+  "aboutMethod": "Script Almanac takes a specification-first approach. Each explanation starts with an algorithm in ECMA-262. We walk through the algorithm in plain language, keep the precise terms, and show which conditions change the result. Each article links to the relevant clause and includes an example you can edit and run."
 }

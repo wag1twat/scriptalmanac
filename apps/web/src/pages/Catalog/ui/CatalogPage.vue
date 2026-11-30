@@ -33,6 +33,19 @@
       </div>
     </div>
   </section>
+  <section
+    aria-labelledby="about-title"
+    class="about"
+  >
+    <h2 id="about-title">{{ t('about') }}</h2>
+    <p>
+      {{ t('aboutProblem') }}
+      <a href="https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.map">{{
+        t('aboutSource')
+      }}</a>
+    </p>
+    <p>{{ t('aboutMethod') }}</p>
+  </section>
 </template>
 
 <script setup lang="ts">

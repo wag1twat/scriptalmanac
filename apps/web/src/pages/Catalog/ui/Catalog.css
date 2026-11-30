@@ -158,3 +158,23 @@
     max-width: 31rem;
   }
 }
+
+.about {
+  max-inline-size: 72ch;
+  margin-block: clamp(2rem, 4vw, 4rem);
+}
+.about h2 {
+  margin: 0 0 0.75rem;
+  font-size: clamp(1.5rem, 2.5vw, 2rem);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+.about p {
+  margin-block: 0.75rem;
+  line-height: 1.7;
+}
+.about a {
+  color: var(--link);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
