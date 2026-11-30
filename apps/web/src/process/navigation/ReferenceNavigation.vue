@@ -122,6 +122,12 @@
     padding: 0.25rem 0 0.25rem 0.75rem;
     border-inline-start: 1px solid var(--line);
   }
+  @media (max-width: 360px) {
+    .nav-children {
+      margin-inline-start: 0;
+      padding-inline-start: 0.25rem;
+    }
+  }
   @media (max-width: 800px) {
     .reference-nav > ul > li:first-child {
       margin-inline-end: 2rem;

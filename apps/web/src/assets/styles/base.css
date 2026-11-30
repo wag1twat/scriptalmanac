@@ -313,6 +313,12 @@ footer a {
   }
 }
 
+@media (max-width: 360px) {
+  dialog.reference-panel {
+    width: 100%;
+    padding-inline: 0.65rem;
+  }
+}
 @media (max-width: 400px) {
   .top-search span {
     display: none;
