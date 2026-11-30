@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../node_modules/.tmp/tsc/integration",
+    "tsBuildInfoFile": "../../node_modules/.tmp/tsc/integration/state.tsbuildinfo"
+  },
+  "include": ["**/*.test.ts"]
+}

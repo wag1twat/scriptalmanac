@@ -1,0 +1,17 @@
+{
+  "testRunner": "vitest",
+  "vitest": {
+    "configFile": "tests/unit/vitest.config.ts",
+    "related": false
+  },
+  "mutate": [
+    "src/infrastructure/repositories/articles/contract-service.ts",
+    "src/pages/Catalog/model/catalogQuerySchema.ts"
+  ],
+  "coverageAnalysis": "perTest",
+  "reporters": ["clear-text", "html"],
+  "packageManager": "pnpm",
+  "plugins": ["@stryker-mutator/vitest-runner"],
+  "concurrency": 2,
+  "ignorePatterns": ["dist", "reports", "test-results", "**/.report", "**/coverage"]
+}

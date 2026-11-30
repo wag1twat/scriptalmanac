@@ -1,0 +1,9 @@
+dist
+node_modules
+src/components.d.ts
+**/*.generated.ts
+**/.report
+test-results
+reports
+coverage
+.stryker-tmp

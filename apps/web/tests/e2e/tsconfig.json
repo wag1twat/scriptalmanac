@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../node_modules/.tmp/tsc/e2e",
+    "tsBuildInfoFile": "../../node_modules/.tmp/tsc/e2e/state.tsbuildinfo"
+  },
+  "include": ["**/*.test.ts"]
+}

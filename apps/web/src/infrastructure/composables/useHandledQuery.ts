@@ -1,5 +1,6 @@
-import { useQuery, type QueryFunctionContext } from '@tanstack/vue-query'
+import { type QueryFunctionContext, useQuery } from '@tanstack/vue-query'
 import type { MaybeRef } from 'vue'
+
 import { HttpError } from '@infrastructure/services/http'
 
 interface ReadOptions<T> {

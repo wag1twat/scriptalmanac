@@ -2,26 +2,26 @@
 
 Vue 3, Vue Router и TanStack Query используют одни компоненты для серверного ответа и клиентской навигации. Правила слоёв описаны в [AGENTS.md](../../AGENTS.md).
 
-| Модуль | Ответственность |
-| --- | --- |
-| [Каталог](src/pages/Catalog/README.md) | Список методов и фильтры в URL |
-| [Статья](src/pages/Article/README.md) | Синтаксис, примеры и копирование |
-| [Репозиторий](src/infrastructure/repositories/articles/README.md) | HTTP-контракт, запросы и кеш |
-| [Маршруты](src/process/router/catalog.routes.ts) | Имена, пути и ленивые импорты |
-| [Тема](src/assets/styles/theme.css) | Семантические цвета |
-| [ESLint](eslint.config.js) | Границы слоёв и переводимые подписи |
+| Модуль                                                            | Ответственность                     |
+| ----------------------------------------------------------------- | ----------------------------------- |
+| [Каталог](src/pages/Catalog/README.md)                            | Список методов и фильтры в URL      |
+| [Статья](src/pages/Article/README.md)                             | Синтаксис, примеры и копирование    |
+| [Репозиторий](src/infrastructure/repositories/articles/README.md) | HTTP-контракт, запросы и кеш        |
+| [Маршруты](src/process/router/catalog.routes.ts)                  | Имена, пути и ленивые импорты       |
+| [Тема](src/assets/styles/theme.css)                               | Семантические цвета                 |
+| [ESLint](eslint.config.js)                                        | Границы слоёв и переводимые подписи |
 
 ## Новая страница
 
 Создайте срез `pages/<Name>` с `ui` и `index.ts`. Входной файл публикует именованный и default-экспорт страницы. Добавьте ленивый импорт корня среза в `*.routes.ts`. Модель страницы и схему URL размещайте в `model`. Общие блоки нескольких страниц выделяйте в `features/Widgets`.
 
-Подписи интерфейса и атрибутов доступности храните в `locales/ru.json` и `locales/en.json` рядом с модулем. Namespace образуется из пути, например `pages_catalog`. Для нового namespace выполните `npm run i18n:types -w web`. Язык текущего справочника — русский.
+Подписи интерфейса и атрибутов доступности храните в `locales/ru.json` и `locales/en.json` рядом с модулем. Namespace образуется из пути, например `pages_catalog`. Для нового namespace выполните `pnpm --filter web i18n:types`. Язык текущего справочника — русский.
 
 Для раскладки используйте утилиты `tw:`. Общие цвета принадлежат теме, оформление отдельной страницы — её scoped CSS. Production-сборка включает стили в первый HTML-ответ по ссылке на CSS.
 
 ## Проверки
 
-Выполняйте `npm run check` и `npm run build` из корня. Unit-тесты Vitest лежат в `tests/` своего модуля и именуются `*.unit.test.ts`. Браузерные тесты находятся в `tests/e2e/<раздел>` и используют стабильные `data-testid`. Для запуска против production-сборки выполните `npx playwright install chromium` и `npm run test:e2e -w web`. Адрес сервера задаётся через `SMOKE_ORIGIN`.
+Выполняйте `pnpm check` и `pnpm build` из корня. Unit-тесты Vitest лежат в `tests/` своего модуля и именуются `*.unit.test.ts`. Браузерные тесты находятся в `tests/e2e/<раздел>` и используют стабильные `data-testid`. Для запуска против production-сборки выполните `pnpm --filter web exec playwright install chromium` и `pnpm test:e2e`. Адрес сервера задаётся через `SMOKE_ORIGIN`.
 
 ## При расширении интерфейса
 
@@ -30,3 +30,17 @@ Vue 3, Vue Router и TanStack Query используют одни компоне
 - Для изменений данных создавайте composable мутации в доменном репозитории и определяйте обработку ошибок и обновление кеша. Значения отображаемых перечислений и их переводы принадлежат домену.
 - Моки подключаются только в режиме разработки. Сквозные тесты работают с production-сборкой и реальным API.
 - Интеграционные тесты размещаются по пути компонента, тесты производительности — по пути сценария. Проверки прав понадобятся при появлении закрытых маршрутов или действий.
+
+## Инструменты разработки
+
+Работайте из корня workspace на Node.js 24.21.0 и pnpm 12.5.1. Для команды отдельного приложения используйте `pnpm --filter web <команда>`.
+
+| Задача         | Инструменты и команды                                                                                                                                                                                     |
+| -------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Проверка типов | TypeScript 6, `vue-tsc -b`, отдельные проекты приложения и тестов                                                                                                                                         |
+| Сборка         | Vite 8, Vue JSX, SWC для декораторов, SVG loader, Terser. Отчёт по размеру модулей создаёт `build:analyze`                                                                                                |
+| UI             | PrimeVue с Aura и автоимпортом компонентов, PrimeIcons, VueUse, Pinia, PostCSS и Tailwind 4                                                                                                               |
+| Данные         | Axios передаёт AbortSignal, Zod проверяет ответы, Inversify связывает контракты с реализациями, TanStack Query управляет кешем                                                                            |
+| Код-стайл      | ESLint flat config, Prettier, EditorConfig. В SFC порядок блоков — template, script setup на TypeScript, style scoped. Порядок атрибутов и импортов проверяет ESLint                                      |
+| Коммит         | Lefthook запускает lint-staged и commitlint. Интерактивный Conventional Commit доступен через `pnpm commit`                                                                                               |
+| Тесты          | Vitest и jsdom для unit, покрытие V8 через `test:unit:coverage`, мутации Stryker через `test:unit:mutation`. Команды Playwright `test:integration`, `test:e2e` и `test:perf` используют запущенный сервер |

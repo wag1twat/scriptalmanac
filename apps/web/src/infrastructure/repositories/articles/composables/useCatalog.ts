@@ -1,4 +1,5 @@
 import { useHandledQuery } from '@infrastructure/composables'
+
 import { getArticlesRepo } from '../hook'
 
 export const catalogKey = ['articles', 'catalog'] as const

@@ -1,29 +1,12 @@
-<script setup lang="ts">
-  import { computed, watch } from 'vue'
-  import { useRoute } from 'vue-router'
-  import { ArrowLeft, ArrowUpRight, Check, Copy, FileCode2, Terminal } from 'lucide-vue-next'
-  import { useTranslation } from '@process/i18next/useTranslation'
-  import { useArticle } from '@infrastructure/repositories/articles/composables'
-  import { useArticleExample } from '../model/useArticleExample'
-  const { t } = useTranslation('pages_article')
-  const route = useRoute()
-  const slug = computed(() => String(route.params.slug))
-  const { data, isPending, error, refetch, missing } = useArticle(slug)
-  const { copyState, exampleId, example, copy } = useArticleExample(data, slug)
-  watch(
-    data,
-    (article) => {
-      if (!import.meta.env.SSR) document.title = (article?.title ?? t('catalog')) + ' — Script Almanac'
-    },
-    { immediate: true },
-  )
-</script>
 <template>
   <div class="article-shell">
     <RouterLink
-      to="/"
       class="back tw:flex tw:items-center"
-      ><ArrowLeft :size="16" />{{ t('catalog') }}</RouterLink
+      to="/"
+      ><i
+        aria-hidden="true"
+        class="pi pi-arrow-left"
+      />{{ t('catalog') }}</RouterLink
     >
     <p
       v-if="isPending"
@@ -62,10 +45,10 @@
         >
           <button
             v-for="(item, i) in data.examples"
-            data-testid="article-example"
+            @click="exampleId = i"
             :key="item.title"
             :aria-pressed="i === exampleId"
-            @click="exampleId = i"
+            data-testid="article-example"
           >
             {{ item.title }}
           </button>
@@ -75,36 +58,70 @@
           class="codebox"
         >
           <div class="codebar tw:flex tw:items-center">
-            <span><FileCode2 :size="16" />{{ t('language') }}</span
+            <span
+              ><i
+                aria-hidden="true"
+                class="pi pi-file"
+              />{{ t('language') }}</span
             ><button @click="copy">
-              <component
-                :is="copyState === t('copied') ? Check : Copy"
-                :size="15"
+              <i
+                :class="copyState === t('copied') ? 'pi-check' : 'pi-copy'"
+                aria-hidden="true"
+                class="pi"
               /><span aria-live="polite">{{ copyState || t('copy') }}</span>
             </button>
           </div>
           <pre><code>{{ example.code }}</code></pre>
           <div class="output">
-            <span><Terminal :size="15" />{{ t('result') }}</span>
+            <span
+              ><i
+                aria-hidden="true"
+                class="pi pi-chevron-right"
+              />{{ t('result') }}</span
+            >
             <pre data-testid="example-output">{{ example.output }}</pre>
           </div>
         </div>
       </article>
       <aside>
         <h3>{{ t('content') }}</h3>
-        <a href="#syntax">{{ t('syntax') }}</a><a href="#behavior">{{ t('behavior') }}</a
+        <a href="#syntax">{{ t('syntax') }}</a
+        ><a href="#behavior">{{ t('behavior') }}</a
         ><a href="#examples">{{ t('example') }}</a>
         <hr />
         <a
           :href="data.source"
           class="source"
-          target="_blank"
           rel="noreferrer"
-          >{{ t('source') }}<ArrowUpRight :size="14" /></a
+          target="_blank"
+          >{{ t('source')
+          }}<i
+            aria-hidden="true"
+            class="pi pi-arrow-up-right" /></a
         ><small>{{ t('edition') }} · § {{ data.clause }}</small>
       </aside>
     </div>
   </div>
 </template>
+
+<script setup lang="ts">
+  import { computed, watch } from 'vue'
+  import { useRoute } from 'vue-router'
+  import { useArticle } from '@infrastructure/repositories/articles/composables'
+  import { useTranslation } from '@process/i18next/useTranslation'
+  import { useArticleExample } from '../model/useArticleExample'
+  const { t } = useTranslation('pages_article')
+  const route = useRoute()
+  const slug = computed(() => String(route.params.slug))
+  const { data, isPending, error, refetch, missing } = useArticle(slug)
+  const { copyState, exampleId, example, copy } = useArticleExample(data, slug)
+  watch(
+    data,
+    (article) => {
+      if (!import.meta.env.SSR) document.title = (article?.title ?? t('catalog')) + ' — Script Almanac'
+    },
+    { immediate: true },
+  )
+</script>
 
 <style scoped src="./Article.css"></style>

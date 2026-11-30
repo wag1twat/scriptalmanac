@@ -1,0 +1,17 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "rootDir": "../..",
+    "outDir": "../../node_modules/.tmp/tsc/unit",
+    "tsBuildInfoFile": "../../node_modules/.tmp/tsc/unit/state.tsbuildinfo"
+  },
+  "include": ["../../src/**/tests/**/*.unit.test.ts"],
+  "references": [
+    {
+      "path": "../../src"
+    },
+    {
+      "path": "../../../../packages/contracts"
+    }
+  ]
+}

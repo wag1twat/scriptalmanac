@@ -1,0 +1,15 @@
+{
+  "extends": ["@vue/tsconfig/tsconfig.dom.json", "../tsconfig.base.json"],
+  "compilerOptions": {
+    "rootDir": ".",
+    "outDir": "../node_modules/.tmp/tsc/src",
+    "tsBuildInfoFile": "../node_modules/.tmp/tsc/src/state.tsbuildinfo"
+  },
+  "include": ["**/*.ts", "**/*.vue", "**/locales/*.json"],
+  "references": [
+    {
+      "path": "../../../packages/contracts"
+    }
+  ],
+  "exclude": ["**/tests/**"]
+}

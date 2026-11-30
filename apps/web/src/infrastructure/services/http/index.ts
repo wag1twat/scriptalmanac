@@ -1,3 +1,4 @@
+import axios from 'axios'
 import type { ZodType } from 'zod'
 
 export class HttpError extends Error {
@@ -7,8 +8,8 @@ export class HttpError extends Error {
 }
 export class HttpService {
   async get<T>(path: string, schema: ZodType<T>, signal: AbortSignal): Promise<T> {
-    const response = await fetch(path, { signal })
-    if (!response.ok) throw new HttpError(response.status)
-    return schema.parse(await response.json())
+    const response = await axios.get<unknown>(path, { signal, validateStatus: () => true })
+    if (response.status < 200 || response.status >= 300) throw new HttpError(response.status)
+    return schema.parse(response.data)
   }
 }

@@ -1,5 +1,5 @@
-import { catalogRoutes } from './catalog.routes'
 import { createRouter, createMemoryHistory, createWebHistory } from 'vue-router'
+import { catalogRoutes } from './catalog.routes'
 
 export const makeRouter = () =>
   createRouter({

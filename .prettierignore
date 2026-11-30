@@ -1,0 +1,11 @@
+node_modules
+dist
+.nx
+.local
+pnpm-lock.yaml
+**/*.generated.ts
+**/components.d.ts
+**/.report
+**/test-results
+**/.stryker-tmp
+**/coverage

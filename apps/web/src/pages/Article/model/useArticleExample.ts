@@ -1,6 +1,6 @@
 import { computed, ref, watch, type Ref } from 'vue'
-import type { Article } from '@scriptalmanac/contracts'
 import { useTranslation } from '@process/i18next/useTranslation'
+import type { Article } from '@scriptalmanac/contracts'
 
 export function useArticleExample(data: Ref<Article | undefined>, slug: Ref<string>) {
   const { t } = useTranslation('pages_article')

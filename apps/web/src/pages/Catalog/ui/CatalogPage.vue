@@ -1,42 +1,7 @@
-<script setup lang="ts">
-  import { onMounted, watch } from 'vue'
-  import { useRoute, useRouter } from 'vue-router'
-  import {
-    ArrowUpRight,
-    Brackets,
-    CaseSensitive,
-    ChevronRight,
-    Code2,
-    Layers3,
-    Library,
-    Search,
-    X,
-  } from 'lucide-vue-next'
-  import { useCatalogFilters } from '../model/useCatalogFilters'
-  import { useTranslation } from '@process/i18next/useTranslation'
-  import { shortTitle } from '@shared/catalog'
-  const { t } = useTranslation('pages_catalog')
-  const route = useRoute()
-  const router = useRouter()
-  const { data, isPending, isError, refetch, group, query, groups, filtered, filter } = useCatalogFilters()
-  function icon(slug: string) {
-    return slug.startsWith('array-') ? Brackets : slug.startsWith('string-') ? CaseSensitive : Layers3
-  }
-  onMounted(() => {
-    document.title = t('intro') + ' JavaScript — Script Almanac'
-    if (route.hash === '#search') document.getElementById('search')?.focus()
-  })
-  watch(
-    () => route.hash,
-    (hash) => {
-      if (hash === '#search') document.getElementById('search')?.focus()
-    },
-  )
-</script>
 <template>
   <section
-    class="hero"
     aria-labelledby="hero-title"
+    class="hero"
   >
     <div class="hero-copy">
       <div class="edition"><i />{{ t('reference') }}</div>
@@ -47,12 +12,17 @@
       <RouterLink
         class="hero-action tw:flex tw:items-center"
         to="/articles/array-map"
-        ><Code2 :size="17" />{{ t('featured') }}<ChevronRight :size="16"
+        ><i
+          aria-hidden="true"
+          class="pi pi-code" />{{ t('featured')
+        }}<i
+          aria-hidden="true"
+          class="pi pi-chevron-right"
       /></RouterLink>
     </div>
     <div
-      class="hero-art"
       aria-hidden="true"
+      class="hero-art"
     >
       <div class="iso">
         <div class="plate base" />
@@ -64,20 +34,23 @@
     </div>
   </section>
   <section
-    class="catalog"
     aria-labelledby="catalog-title"
+    class="catalog"
   >
     <div class="catalog-heading tw:flex tw:items-center">
       <h2 id="catalog-title">{{ t('library') }}</h2>
       <label class="search-box tw:flex tw:items-center"
-        ><Search :size="17" /><input
-          id="search"
+        ><i
+          aria-hidden="true"
+          class="pi pi-search" /><InputText
+          @update:model-value="filter('q', $event ?? '')"
+          :aria-label="t('search')"
+          :model-value="query"
+          :placeholder="t('placeholder')"
           data-testid="catalog-search"
           type="search"
-          :aria-label="t('search')"
-          :placeholder="t('placeholder')"
-          :value="query"
-          @input="filter('q', ($event.target as HTMLInputElement).value)"
+          id="search"
+          unstyled
       /></label>
     </div>
     <div
@@ -96,46 +69,51 @@
     </div>
     <template v-else>
       <div
+        :aria-label="t('group')"
         class="filters tw:flex tw:items-center"
         role="group"
-        :aria-label="t('group')"
       >
         <button
-          :aria-pressed="!group"
           @click="filter('group', '')"
+          :aria-pressed="!group"
         >
-          <Library :size="15" />{{ t('all') }}<small>{{ data?.length }}</small>
+          <i
+            aria-hidden="true"
+            class="pi pi-book"
+          />{{ t('all') }}<small>{{ data?.length }}</small>
         </button>
         <button
           v-for="{ name, slug } in groups"
+          @click="filter('group', name)"
           :key="name"
           :aria-pressed="group === name"
-          @click="filter('group', name)"
         >
-          <component
-            :is="icon(slug)"
-            :size="15"
+          <i
+            :class="icon(slug)"
+            aria-hidden="true"
+            class="pi"
           />{{ name }}
         </button>
       </div>
       <div class="cards tw:grid">
         <RouterLink
           v-for="item in filtered"
-          data-testid="catalog-method"
           :key="item.slug"
+          :class="'kind-' + item.slug.split('-')[0]"
           :to="{ name: 'article', params: { slug: item.slug } }"
           class="method"
-          :class="'kind-' + item.slug.split('-')[0]"
+          data-testid="catalog-method"
         >
           <div class="card-meta tw:flex tw:items-center">
             <span class="class-icon"
-              ><component
-                :is="icon(item.slug)"
-                :size="20" /></span
+              ><i
+                :class="icon(item.slug)"
+                aria-hidden="true"
+                class="pi" /></span
             ><span>{{ item.group }}</span
-            ><ArrowUpRight
-              class="card-open"
-              :size="17"
+            ><i
+              aria-hidden="true"
+              class="pi pi-arrow-up-right card-open"
             />
           </div>
           <h3>{{ shortTitle(item.title) }}</h3>
@@ -147,10 +125,41 @@
         v-if="!filtered.length"
         class="notice"
       >
-        {{ t('empty') }} <button @click="router.replace({ name: 'catalog' })"><X :size="14" />{{ t('reset') }}</button>
+        {{ t('empty') }}
+        <button @click="router.replace({ name: 'catalog' })">
+          <i
+            aria-hidden="true"
+            class="pi pi-times"
+          />{{ t('reset') }}
+        </button>
       </div>
     </template>
   </section>
 </template>
+
+<script setup lang="ts">
+  import { onMounted, watch } from 'vue'
+  import { useRoute, useRouter } from 'vue-router'
+  import { useTranslation } from '@process/i18next/useTranslation'
+  import { shortTitle } from '@shared/catalog'
+  import { useCatalogFilters } from '../model/useCatalogFilters'
+  const { t } = useTranslation('pages_catalog')
+  const route = useRoute()
+  const router = useRouter()
+  const { data, isPending, isError, refetch, group, query, groups, filtered, filter } = useCatalogFilters()
+  function icon(slug: string) {
+    return slug.startsWith('array-') ? 'pi-code' : slug.startsWith('string-') ? 'pi-pencil' : 'pi-clone'
+  }
+  onMounted(() => {
+    document.title = t('intro') + ' JavaScript — Script Almanac'
+    if (route.hash === '#search') document.getElementById('search')?.focus()
+  })
+  watch(
+    () => route.hash,
+    (hash) => {
+      if (hash === '#search') document.getElementById('search')?.focus()
+    },
+  )
+</script>
 
 <style scoped src="./Catalog.css"></style>

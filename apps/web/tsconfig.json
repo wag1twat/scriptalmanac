@@ -1,40 +1,26 @@
 {
-  "extends": "../../tsconfig.base.json",
+  "extends": ["@tsconfig/node22/tsconfig.json", "./tsconfig.base.json"],
   "compilerOptions": {
-    "module": "ESNext",
-    "moduleResolution": "Bundler",
-    "types": [
-      "vite/client"
-    ],
-    "paths": {
-      "@pages/*": [
-        "./src/pages/*"
-      ],
-      "@features/*": [
-        "./src/features/*"
-      ],
-      "@process/*": [
-        "./src/process/*"
-      ],
-      "@infrastructure/*": [
-        "./src/infrastructure/*"
-      ],
-      "@shared/*": [
-        "./src/shared/*"
-      ],
-      "@/*": [
-        "./src/*"
-      ],
-      "@assets/*": [
-        "./src/assets/*"
-      ]
-    },
-    "noEmit": true,
-    "resolveJsonModule": true
+    "rootDir": ".",
+    "outDir": "./node_modules/.tmp/tsc/root",
+    "tsBuildInfoFile": "./node_modules/.tmp/tsc/root/state.tsbuildinfo"
   },
-  "include": [
-    "src/**/*.ts",
-    "src/**/*.vue",
-    "vite.config.ts"
+  "include": ["*.config.ts", "tests/*/*.config.ts"],
+  "references": [
+    {
+      "path": "./src"
+    },
+    {
+      "path": "./tests/unit"
+    },
+    {
+      "path": "./tests/integration"
+    },
+    {
+      "path": "./tests/perf"
+    },
+    {
+      "path": "./tests/e2e"
+    }
   ]
 }

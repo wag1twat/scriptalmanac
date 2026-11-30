@@ -25,6 +25,8 @@ for (const directory of modules) {
 }
 assert.ok(entries.length > 0, 'Локали не найдены')
 const result =
-  '// Генерируется командой npm run i18n:types -w web.\nexport interface Namespaces {\n' + entries.join('\n') + '\n}\n'
+  '// Генерируется командой pnpm --filter web i18n:types.\nexport interface Namespaces {\n' +
+  entries.join('\n') +
+  '\n}\n'
 if (process.argv.includes('--check')) assert.equal(readFileSync(destination, 'utf8'), result, 'Обновите типы локалей')
 else writeFileSync(destination, result)

@@ -1,12 +1,29 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, test } from 'vitest'
+
 import { articleSchema, catalogSchema } from '../contract-service'
 
 describe('Контракт API статей', () => {
   const summary = { slug: 'array-map', title: 'map', group: 'Массивы', summary: 'Описание', clause: '23.1.3.21' }
-  it('читает краткие записи каталога', () => {
+  test('читает краткие записи каталога', () => {
     expect(catalogSchema.parse([summary])).toEqual([summary])
   })
-  it('отклоняет неполную статью при открытии карточки', () => {
+  test('отклоняет неполную статью при открытии карточки', () => {
     expect(articleSchema.safeParse(summary).success).toBe(false)
+  })
+  const article = {
+    ...summary,
+    source: 'https://tc39.es/ecma262/',
+    syntax: 'map(fn)',
+    details: 'Map',
+    examples: [{ title: 'Example', code: '1', output: '1' }],
+  }
+
+  test('retains the code and output of a complete example', () => {
+    expect(articleSchema.parse(article)).toEqual(article)
+    expect(articleSchema.safeParse({ ...article, examples: [{ code: '1' }] }).success).toBe(false)
+  })
+
+  test.for(['http', 'xhttps', 'httpsx'])('rejects %s source links', (protocol) => {
+    expect(articleSchema.safeParse({ ...article, source: protocol + '://example.org/' }).success).toBe(false)
   })
 })

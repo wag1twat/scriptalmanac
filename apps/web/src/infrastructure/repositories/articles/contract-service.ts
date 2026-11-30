@@ -1,5 +1,5 @@
-import { z } from 'zod'
 import type { Article, ArticleSummary } from '@scriptalmanac/contracts'
+import { z } from 'zod'
 
 const summary = z.object({
   slug: z.string(),

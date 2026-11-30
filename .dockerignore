@@ -5,3 +5,10 @@
 .env.*
 .local
 .nx
+
+**/.report
+**/test-results
+**/coverage
+**/.stryker-tmp
+**/reports
+**/.env*

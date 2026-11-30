@@ -1,0 +1,12 @@
+packages:
+  - apps/*
+  - packages/*
+allowBuilds:
+  '@swc/core': true
+  esbuild: true
+  lefthook: true
+  nx: true
+  unrs-resolver: true
+  vue-demi: true
+patchedDependencies:
+  '@stryker-mutator/vitest-runner@10.0.0': patches/stryker-vitest-10.patch

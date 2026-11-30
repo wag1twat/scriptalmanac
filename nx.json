@@ -4,8 +4,10 @@
     "default": [
       "{projectRoot}/**/*",
       "{workspaceRoot}/tsconfig.base.json",
-      "{workspaceRoot}/package-lock.json",
-      "{workspaceRoot}/package.json"
+      "{workspaceRoot}/pnpm-lock.yaml",
+      "{workspaceRoot}/package.json",
+      "{workspaceRoot}/pnpm-workspace.yaml",
+      "{workspaceRoot}/.nvmrc"
     ]
   },
   "targetDefaults": {
@@ -33,5 +35,8 @@
         "^default"
       ]
     }
+  },
+  "cli": {
+    "packageManager": "pnpm"
   }
 }

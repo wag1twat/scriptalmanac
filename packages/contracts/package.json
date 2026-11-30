@@ -4,6 +4,10 @@
   "private": true,
   "types": "src/index.ts",
   "scripts": {
-    "check": "tsc --noEmit --strict --skipLibCheck src/index.ts"
+    "check": "tsc -p tsconfig.json --noEmit --emitDeclarationOnly false --tsBuildInfoFile node_modules/.tmp/check.tsbuildinfo",
+    "type-check": "tsc -p tsconfig.json --noEmit --emitDeclarationOnly false --tsBuildInfoFile node_modules/.tmp/check.tsbuildinfo"
+  },
+  "devDependencies": {
+    "typescript": "6.0.3"
   }
 }

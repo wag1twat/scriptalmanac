@@ -12,3 +12,7 @@ dist/
 release.env
 test-results/
 playwright-report/
+.report/
+.stryker-tmp/
+coverage/
+reports/
