@@ -9,8 +9,17 @@ test('У каждой статьи уникальный адрес', () => {
 
 test('Каждая статья дополняет описание пояснением из спецификации', () => {
   for (const article of articles) {
-    assert.ok(article.specNote?.trim(), article.slug)
-    assert.notEqual(article.specNote, article.details, article.slug)
+    const notes = article.specNotes
+    assert.ok(notes?.length, article.slug)
+    assert.equal(new Set(notes.map((note) => note.title)).size, notes.length, article.slug)
+    for (const note of notes) {
+      assert.ok(note.title.trim() && note.text.trim(), article.slug)
+      if (note.reference) {
+        const url = new URL(note.reference.url)
+        assert.equal(url.origin, 'https://tc39.es')
+        assert.ok(url.pathname.startsWith('/ecma262/2025/') && url.hash, note.reference.url)
+      }
+    }
   }
 })
 

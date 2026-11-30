@@ -32,6 +32,16 @@
   color: var(--muted);
   font-style: italic;
 }
+.spec-note ul {
+  margin: 1rem 0 0.75rem;
+  padding-inline-start: 1.25rem;
+}
+.spec-note strong {
+  display: block;
+}
+.spec-note li + li {
+  margin-block-start: 0.65rem;
+}
 .spec-note a {
   text-decoration: underline;
   text-underline-offset: 0.15em;
@@ -117,7 +127,7 @@
 }
 @media (max-width: 650px) {
   .article-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .article-grid aside {
     position: static;

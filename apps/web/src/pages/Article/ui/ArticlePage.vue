@@ -38,13 +38,26 @@
         <pre class="syntax"><code>{{ data.syntax }}</code></pre>
         <h2 id="behavior">{{ t('behavior') }}</h2>
         <p>{{ data.details }}</p>
-        <p
-          v-if="data.specNote"
+        <div
+          v-if="data.specNotes?.length || data.specNote"
           class="spec-note"
         >
-          {{ data.specNote }}
+          <ul v-if="data.specNotes?.length">
+            <li
+              v-for="note in data.specNotes"
+              :key="note.title"
+            >
+              <strong>{{ note.title }}</strong> {{ note.text }}
+              <a
+                v-if="note.reference"
+                :href="note.reference.url"
+                >{{ note.reference.label }}</a
+              >
+            </li>
+          </ul>
+          <p v-else>{{ data.specNote }}</p>
           <a :href="data.source">{{ t('edition') }} · § {{ data.clause }}</a>
-        </p>
+        </div>
         <h2 id="examples">{{ t('example') }}</h2>
         <div
           v-if="data.examples.length > 1"
