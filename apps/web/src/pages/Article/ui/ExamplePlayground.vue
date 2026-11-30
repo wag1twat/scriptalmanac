@@ -46,7 +46,12 @@
       :id="editorId"
       unstyled
     />
-    <pre v-else><code>{{ example.code }}</code></pre>
+    <pre
+      v-else
+      :aria-label="t('editor')"
+      role="region"
+      tabindex="0"
+    ><code>{{ example.code }}</code></pre>
     <div class="output">
       <span
         ><i
@@ -55,8 +60,11 @@
         />{{ t('result') }}</span
       >
       <pre
+        :aria-label="t('result')"
         aria-live="polite"
         data-testid="example-output"
+        role="region"
+        tabindex="0"
         >{{ output ?? (draft === example.code ? example.output : t('changed')) }}</pre>
     </div>
   </div>

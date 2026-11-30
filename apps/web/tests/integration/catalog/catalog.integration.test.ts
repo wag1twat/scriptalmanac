@@ -3,6 +3,7 @@ import { expect, test } from '@playwright/test'
 
 test('catalog handles an unavailable article after client navigation', async ({ page }) => {
   await page.goto('/')
+  await page.getByText('Каталог методов', { exact: true }).click()
   await expect(page.getByTestId('catalog-method').first()).toBeVisible()
   await page.route('**/api/articles/*', (route) => route.fulfill({ status: 404, json: {} }))
   await page.getByTestId('catalog-method').first().click()
@@ -11,6 +12,7 @@ test('catalog handles an unavailable article after client navigation', async ({ 
 
 test('catalog has accessible control names', async ({ page }) => {
   await page.goto('/')
+  await page.getByText('Каталог методов', { exact: true }).click()
   await expect(page.getByTestId('catalog-search')).toBeVisible()
   const result = await new AxeBuilder({ page }).withRules(['button-name', 'link-name', 'label']).analyze()
   expect(result.violations).toEqual([])
@@ -37,4 +39,57 @@ test('article navigation keeps the heading and contents visible while details lo
   }
   await expect(page.getByRole('article')).toHaveAttribute('aria-busy', 'false')
   await expect(page.getByTestId('example-output')).toBeVisible()
+})
+
+for (const width of [320, 820, 1101, 1440]) {
+  test(`method names and clause references fit at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 850 })
+    await page.goto('/articles/string-includes')
+    await page.evaluate(() => document.fonts.ready.then(() => undefined))
+    const citation = page.locator('aside .spec-citation')
+    await expect(citation).toBeVisible()
+    expect(await citation.evaluate((el) => el.getClientRects().length)).toBe(1)
+    expect(
+      await citation.evaluate(
+        (el) => el.getBoundingClientRect().right <= el.parentElement!.getBoundingClientRect().right,
+      ),
+    ).toBe(true)
+    await page.keyboard.press('Control+k')
+    await expect(page.getByTestId('catalog-search')).toBeFocused()
+    const method = page.getByRole('link', { name: 'String.prototype.includes()', exact: true })
+    await expect(method).toBeVisible()
+    const fits = await method.evaluate((link) => {
+      const range = document.createRange()
+      range.selectNodeContents(link)
+      const bounds = link.getBoundingClientRect()
+      const text = range.getBoundingClientRect()
+      return text.height <= parseFloat(getComputedStyle(link).lineHeight) + 1 && text.right <= bounds.right
+    })
+    expect(fits).toBe(true)
+    expect(
+      await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth),
+    ).toBe(true)
+  })
+}
+
+test('mobile article contents support keyboard navigation below the sticky header', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 720 })
+  await page.goto('/articles/array-map')
+  const contents = page.locator('.compact-contents')
+  await contents.locator('summary').press('Enter')
+  await contents.getByRole('link', { name: 'Примеры' }).press('Enter')
+  const heading = page.getByRole('heading', { name: 'Примеры', exact: true })
+  await expect(heading).toBeFocused()
+  await expect(page).toHaveURL(/#examples$/)
+  await expect(contents.locator('summary strong')).toHaveText('Примеры')
+  await expect
+    .poll(async () => {
+      const [section, menu] = await Promise.all([heading.boundingBox(), contents.boundingBox()])
+      return section!.y >= menu!.y + menu!.height - 1
+    })
+    .toBe(true)
+  const result = await new AxeBuilder({ page })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+    .analyze()
+  expect(result.violations).toEqual([])
 })

@@ -1,8 +1,7 @@
 {
   "skip": "Skip to content",
-  "catalog": "Reference",
   "standard": "Specification",
-  "search": "Search the reference",
+  "search": "Find a method",
   "footer": "JavaScript language reference",
   "contents": "Main navigation",
   "brand": "Script Almanac",
@@ -11,5 +10,6 @@
   "menu": "Menu",
   "close": "Close menu",
   "environments": "Runtime environments",
-  "sections": "Reference sections"
+  "sections": "Reference sections",
+  "methods": "Method catalog"
 }

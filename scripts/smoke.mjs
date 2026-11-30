@@ -20,7 +20,8 @@ for (const item of articles) {
   assert.ok(home.includes('href="' + path + '"'))
   assert.ok(sitemap.includes(path + '</loc>'))
   const html = await read(path)
-  assert.equal(html.match(/<h1\b[^>]*>([^<]*)<\/h1>/)?.[1], item.title)
+  const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]
+  assert.equal(heading?.replace(/<[^>]+>/g, ''), item.title)
   assert.ok(html.includes('rel="canonical"'))
   assert.ok(html.includes('<meta name="description" content="' + item.summary + '">'))
   assert.match(html, /<pre\b[^>]*><code\b/)

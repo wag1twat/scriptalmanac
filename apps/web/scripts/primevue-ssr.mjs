@@ -4,12 +4,11 @@ import BaseStyle from '@primevue/core/base/style'
 import IconFieldStyle from 'primevue/iconfield/style'
 import InputIconStyle from 'primevue/inputicon/style'
 import InputTextStyle from 'primevue/inputtext/style'
-import SelectStyle from 'primevue/select/style'
 import { primeVueTheme } from '../src/process/primeVueTheme.ts'
 
-// The catalog is rendered by Nest before Vue hydrates the search and group controls.
+// The catalog is rendered by Nest before Vue hydrates the search field.
 useTheme(primeVueTheme)
-const styles = [BaseStyle, IconFieldStyle, InputIconStyle, InputTextStyle, SelectStyle]
+const styles = [BaseStyle, IconFieldStyle, InputIconStyle, InputTextStyle]
 const css =
   BaseStyle.getCommonThemeStyleSheet() +
   styles.map((style) => style.getStyleSheet() + style.getThemeStyleSheet()).join('')

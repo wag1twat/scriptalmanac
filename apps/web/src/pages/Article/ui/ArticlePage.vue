@@ -1,5 +1,8 @@
 <template>
-  <div class="article-shell">
+  <div
+    :data-reading-path="ready || error ? route.path : undefined"
+    class="article-shell"
+  >
     <span
       v-if="isPending"
       class="sr-only"
@@ -23,10 +26,13 @@
       v-else
       class="article-grid tw:grid"
     >
-      <article :aria-busy="isPending">
+      <article
+        ref="articleElement"
+        :aria-busy="isPending"
+      >
         <template v-if="summary">
-          <div class="article-meta">{{ summary.group }} <span>/</span> § {{ summary.clause }}</div>
-          <h1 data-testid="article-title">{{ summary.title }}</h1>
+          <div class="article-meta">{{ summary.group }} <span>/</span> §&nbsp;{{ summary.clause }}</div>
+          <h1 data-testid="article-title"><MethodName :name="summary.title" /></h1>
           <p class="lead">{{ summary.summary }}</p>
         </template>
         <div
@@ -43,16 +49,46 @@
             width="92%"
           />
         </div>
-        <h2 id="syntax">{{ t('syntax') }}</h2>
+        <details
+          ref="compactContents"
+          class="compact-contents"
+        >
+          <summary>
+            <span>{{ t('content') }}</span
+            ><strong>{{ t(active === 'examples' ? 'example' : active) }}</strong
+            ><i
+              aria-hidden="true"
+              class="pi pi-chevron-down"
+            />
+          </summary>
+          <ArticleContents
+            @select="closeContents"
+            :active="active"
+          />
+        </details>
+        <h2
+          tabindex="-1"
+          id="syntax"
+        >
+          {{ t('syntax') }}
+        </h2>
         <pre
           v-if="data"
+          :aria-label="t('syntax')"
           class="syntax"
+          role="region"
+          tabindex="0"
         ><code>{{ data.syntax }}</code></pre>
         <Skeleton
           v-else
           height="4rem"
         />
-        <h2 id="behavior">{{ t('behavior') }}</h2>
+        <h2
+          tabindex="-1"
+          id="behavior"
+        >
+          {{ t('behavior') }}
+        </h2>
         <p v-if="data">{{ data.details }}</p>
         <div
           v-else
@@ -82,9 +118,18 @@
             </li>
           </ul>
           <p v-else>{{ data.specNote }}</p>
-          <a :href="data.source">{{ t('edition') }} · § {{ data.clause }}</a>
+          <a
+            :href="data.source"
+            class="spec-citation"
+            >{{ t('edition') }} · §&nbsp;{{ data.clause }}</a
+          >
         </div>
-        <h2 id="examples">{{ t('example') }}</h2>
+        <h2
+          tabindex="-1"
+          id="examples"
+        >
+          {{ t('example') }}
+        </h2>
         <div
           v-if="data && data.examples.length > 1"
           class="filters tw:flex tw:items-center"
@@ -114,9 +159,7 @@
       </article>
       <aside>
         <h3>{{ t('content') }}</h3>
-        <a href="#syntax">{{ t('syntax') }}</a
-        ><a href="#behavior">{{ t('behavior') }}</a
-        ><a href="#examples">{{ t('example') }}</a>
+        <ArticleContents :active="active" />
         <hr />
         <a
           v-if="data"
@@ -132,7 +175,11 @@
           v-else
           width="75%"
         />
-        <small v-if="summary">{{ t('edition') }} · § {{ summary.clause }}</small>
+        <small
+          v-if="summary"
+          class="spec-citation"
+          >{{ t('edition') }} · §&nbsp;{{ summary.clause }}</small
+        >
       </aside>
     </div>
   </div>
@@ -140,11 +187,14 @@
 
 <script setup lang="ts">
   import { refDebounced } from '@vueuse/core'
-  import { computed, ref, watch } from 'vue'
+  import { computed, ref, useTemplateRef, watch } from 'vue'
   import { useRoute } from 'vue-router'
   import { useArticle, useCatalog } from '@infrastructure/repositories/articles/composables'
   import { useTranslation } from '@process/i18next/useTranslation'
+  import MethodName from '@shared/ui/MethodName.vue'
+  import ArticleContents from './ArticleContents.vue'
   import ExamplePlayground from './ExamplePlayground.vue'
+  import { useArticleContents } from '../model/useArticleContents'
   const { t } = useTranslation('pages_article')
   const route = useRoute()
   const slug = computed(() => String(route.params.slug))
@@ -154,6 +204,13 @@
   const data = computed<typeof response.value>(
     (previous) => response.value ?? (isPending.value && slug.value !== settledSlug.value ? previous : undefined),
   )
+  const compactContents = useTemplateRef<HTMLDetailsElement>('compactContents')
+  function closeContents() {
+    if (compactContents.value) compactContents.value.open = false
+  }
+  const articleElement = useTemplateRef<HTMLElement>('articleElement')
+  const ready = computed(() => !isPending.value && data.value?.slug === slug.value)
+  const active = useArticleContents(articleElement, ready)
   const catalog = useCatalog()
   const summary = computed(() => data.value ?? catalog.data.value?.find((item) => item.slug === slug.value))
   const exampleId = ref(0)

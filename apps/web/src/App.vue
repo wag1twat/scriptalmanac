@@ -7,7 +7,6 @@
   <header class="topbar">
     <div class="wrap top-inner tw:flex tw:items-center">
       <RouterLink
-        :aria-label="t('brand')"
         class="brand tw:flex tw:items-center"
         to="/"
         ><span class="js-mark">{{ t('mark') }}</span
@@ -28,10 +27,11 @@
         /></a>
       </nav>
       <Button
-        @click="openCatalog()"
+        @click="openMenu()"
         :aria-expanded="compact ? menuOpen : undefined"
-        :aria-label="compact ? t('menu') : t('search')"
-        aria-controls="method-menu"
+        :aria-label="compact ? t('menu') : undefined"
+        aria-controls="reference-menu"
+        aria-keyshortcuts="Control+K Meta+K"
         class="top-search tw:flex tw:items-center"
         type="button"
         unstyled
@@ -41,7 +41,7 @@
           aria-hidden="true"
         />
         <span>{{ compact ? t('menu') : t('search') }}</span
-        ><kbd v-if="!compact">⌘ K</kbd>
+        ><kbd v-if="!compact">{{ shortcut }}</kbd>
       </Button>
     </div>
   </header>
@@ -52,12 +52,12 @@
       @close="menuOpen = false"
       ref="panel"
       :aria-label="compact ? t('menu') : undefined"
-      class="method-panel"
-      id="method-menu"
+      class="reference-panel"
+      id="reference-menu"
     >
       <Button
         v-if="compact"
-        @click="closeCatalog"
+        @click="closeMenu"
         :aria-label="t('close')"
         class="menu-close"
         type="button"
@@ -68,22 +68,10 @@
           class="pi pi-times"
         />
       </Button>
-      <nav
-        :aria-label="t('sections')"
-        class="section-nav"
-      >
-        <RouterLink
-          @click="selectSection"
-          to="/environments"
-        >
-          <i
-            aria-hidden="true"
-            class="pi pi-desktop"
-          />
-          {{ t('environments') }}
-        </RouterLink>
-      </nav>
-      <MethodCatalog @select="selectSection" />
+      <ReferenceNavigation
+        @select="selectSection"
+        ref="navigation"
+      />
     </component>
     <main
       tabindex="-1"
@@ -103,30 +91,32 @@
   import { useEventListener, useMediaQuery } from '@vueuse/core'
   import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'
   import { useRoute } from 'vue-router'
-  import { MethodCatalog } from '@features/Widgets/MethodCatalog'
   import { useTranslation } from '@process/i18next/useTranslation'
+  import ReferenceNavigation from '@process/navigation/ReferenceNavigation.vue'
   import { spec } from '@shared/catalog'
 
   const { t } = useTranslation('shared_locales_shell')
   const compact = useMediaQuery('(max-width: 800px)', { ssrWidth: 1280 })
+  const navigation = useTemplateRef('navigation')
   const panel = useTemplateRef<HTMLElement>('panel')
   const menuOpen = ref(false)
+  const shortcut = ref('Ctrl K')
   const route = useRoute()
 
-  function openCatalog(focusSearch = false) {
+  function openMenu(focusSearch = false) {
     if (panel.value instanceof HTMLDialogElement && !panel.value.open) {
       panel.value.showModal()
       menuOpen.value = true
     }
-    if (!compact.value || focusSearch) document.getElementById('search')?.focus()
+    if (!compact.value || focusSearch) navigation.value?.focusMethodSearch()
   }
-  function closeCatalog() {
+  function closeMenu() {
     if (panel.value instanceof HTMLDialogElement && panel.value.open) panel.value.close()
     menuOpen.value = false
   }
   function selectSection() {
     if (menuOpen.value) {
-      closeCatalog()
+      closeMenu()
       document.getElementById('main')?.focus({ preventScroll: true })
     }
   }
@@ -139,18 +129,26 @@
       event.clientY < rect.top ||
       event.clientY >= rect.bottom
     )
-      closeCatalog()
+      closeMenu()
   }
-  watch(compact, closeCatalog)
-  watch(() => route.path, closeCatalog)
+  watch(compact, closeMenu)
+  watch(
+    () => route.path,
+    () => {
+      closeMenu()
+      document.getElementById('main')?.focus({ preventScroll: true })
+    },
+    { flush: 'post' },
+  )
   onMounted(async () => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) shortcut.value = '⌘ K'
     await nextTick()
-    if (route.hash === '#search') openCatalog(true)
+    if (route.hash === '#search') openMenu(true)
   })
   useEventListener('keydown', (event: KeyboardEvent) => {
     if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
       event.preventDefault()
-      openCatalog(true)
+      openMenu(true)
     }
   })
 </script>
