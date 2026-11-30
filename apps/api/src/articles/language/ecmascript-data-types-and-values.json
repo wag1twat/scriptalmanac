@@ -1,0 +1,492 @@
+{
+  "title": "Типы и значения",
+  "summary": "У значений ECMAScript восемь типов. Семь примитивных типов дополняет Object, к которому относятся и функции.",
+  "details": "Undefined и Null содержат по одному значению. Boolean, String, Symbol, Number и BigInt имеют разные правила операций и сравнения. Спецификация также использует собственные типы, например Record, List и Completion Record, чтобы описывать выполнение программы.",
+  "example": {
+    "title": "Почему typeof иногда удивляет",
+    "text": "Результат typeof задаётся отдельной таблицей. Для null это строка «object», хотя спецификационный тип самого значения — Null. Для вызываемого объекта typeof возвращает «function».",
+    "code": "console.log([typeof null, typeof 1n, typeof Symbol(), typeof (() => 0)])",
+    "output": "[\"object\",\"bigint\",\"symbol\",\"function\"]"
+  },
+  "clause": "6",
+  "source": "https://tc39.es/ecma262/2025/multipage/ecmascript-data-types-and-values.html#sec-ecmascript-data-types-and-values",
+  "slug": "ecmascript-data-types-and-values",
+  "sections": [
+    {
+      "clause": "6.1",
+      "title": "Восемь типов языка",
+      "text": "Undefined, Null, Boolean, String, Symbol, Number, BigInt и Object классифицируют значения, которыми может оперировать программа.",
+      "anchor": "sec-ecmascript-language-types",
+      "entries": [
+        [
+          "6.1.1",
+          "The Undefined Type",
+          "sec-ecmascript-language-types-undefined-type"
+        ],
+        [
+          "6.1.2",
+          "The Null Type",
+          "sec-ecmascript-language-types-null-type"
+        ],
+        [
+          "6.1.3",
+          "The Boolean Type",
+          "sec-ecmascript-language-types-boolean-type"
+        ],
+        [
+          "6.1.4",
+          "The String Type",
+          "sec-ecmascript-language-types-string-type"
+        ],
+        [
+          "6.1.4.1",
+          "StringIndexOf ( string, searchValue, fromIndex )",
+          "sec-stringindexof"
+        ],
+        [
+          "6.1.4.2",
+          "StringLastIndexOf ( string, searchValue, fromIndex )",
+          "sec-stringlastindexof"
+        ],
+        [
+          "6.1.5",
+          "The Symbol Type",
+          "sec-ecmascript-language-types-symbol-type"
+        ],
+        [
+          "6.1.5.1",
+          "Well-Known Symbols",
+          "sec-well-known-symbols"
+        ],
+        [
+          "6.1.6",
+          "Numeric Types",
+          "sec-numeric-types"
+        ],
+        [
+          "6.1.6.1",
+          "The Number Type",
+          "sec-ecmascript-language-types-number-type"
+        ],
+        [
+          "6.1.6.1.1",
+          "Number::unaryMinus ( x )",
+          "sec-numeric-types-number-unaryMinus"
+        ],
+        [
+          "6.1.6.1.2",
+          "Number::bitwiseNOT ( x )",
+          "sec-numeric-types-number-bitwiseNOT"
+        ],
+        [
+          "6.1.6.1.3",
+          "Number::exponentiate ( base, exponent )",
+          "sec-numeric-types-number-exponentiate"
+        ],
+        [
+          "6.1.6.1.4",
+          "Number::multiply ( x, y )",
+          "sec-numeric-types-number-multiply"
+        ],
+        [
+          "6.1.6.1.5",
+          "Number::divide ( x, y )",
+          "sec-numeric-types-number-divide"
+        ],
+        [
+          "6.1.6.1.6",
+          "Number::remainder ( n, d )",
+          "sec-numeric-types-number-remainder"
+        ],
+        [
+          "6.1.6.1.7",
+          "Number::add ( x, y )",
+          "sec-numeric-types-number-add"
+        ],
+        [
+          "6.1.6.1.8",
+          "Number::subtract ( x, y )",
+          "sec-numeric-types-number-subtract"
+        ],
+        [
+          "6.1.6.1.9",
+          "Number::leftShift ( x, y )",
+          "sec-numeric-types-number-leftShift"
+        ],
+        [
+          "6.1.6.1.10",
+          "Number::signedRightShift ( x, y )",
+          "sec-numeric-types-number-signedRightShift"
+        ],
+        [
+          "6.1.6.1.11",
+          "Number::unsignedRightShift ( x, y )",
+          "sec-numeric-types-number-unsignedRightShift"
+        ],
+        [
+          "6.1.6.1.12",
+          "Number::lessThan ( x, y )",
+          "sec-numeric-types-number-lessThan"
+        ],
+        [
+          "6.1.6.1.13",
+          "Number::equal ( x, y )",
+          "sec-numeric-types-number-equal"
+        ],
+        [
+          "6.1.6.1.14",
+          "Number::sameValue ( x, y )",
+          "sec-numeric-types-number-sameValue"
+        ],
+        [
+          "6.1.6.1.15",
+          "Number::sameValueZero ( x, y )",
+          "sec-numeric-types-number-sameValueZero"
+        ],
+        [
+          "6.1.6.1.16",
+          "NumberBitwiseOp ( op, x, y )",
+          "sec-numberbitwiseop"
+        ],
+        [
+          "6.1.6.1.17",
+          "Number::bitwiseAND ( x, y )",
+          "sec-numeric-types-number-bitwiseAND"
+        ],
+        [
+          "6.1.6.1.18",
+          "Number::bitwiseXOR ( x, y )",
+          "sec-numeric-types-number-bitwiseXOR"
+        ],
+        [
+          "6.1.6.1.19",
+          "Number::bitwiseOR ( x, y )",
+          "sec-numeric-types-number-bitwiseOR"
+        ],
+        [
+          "6.1.6.1.20",
+          "Number::toString ( x, radix )",
+          "sec-numeric-types-number-tostring"
+        ],
+        [
+          "6.1.6.2",
+          "The BigInt Type",
+          "sec-ecmascript-language-types-bigint-type"
+        ],
+        [
+          "6.1.6.2.1",
+          "BigInt::unaryMinus ( x )",
+          "sec-numeric-types-bigint-unaryMinus"
+        ],
+        [
+          "6.1.6.2.2",
+          "BigInt::bitwiseNOT ( x )",
+          "sec-numeric-types-bigint-bitwiseNOT"
+        ],
+        [
+          "6.1.6.2.3",
+          "BigInt::exponentiate ( base, exponent )",
+          "sec-numeric-types-bigint-exponentiate"
+        ],
+        [
+          "6.1.6.2.4",
+          "BigInt::multiply ( x, y )",
+          "sec-numeric-types-bigint-multiply"
+        ],
+        [
+          "6.1.6.2.5",
+          "BigInt::divide ( x, y )",
+          "sec-numeric-types-bigint-divide"
+        ],
+        [
+          "6.1.6.2.6",
+          "BigInt::remainder ( n, d )",
+          "sec-numeric-types-bigint-remainder"
+        ],
+        [
+          "6.1.6.2.7",
+          "BigInt::add ( x, y )",
+          "sec-numeric-types-bigint-add"
+        ],
+        [
+          "6.1.6.2.8",
+          "BigInt::subtract ( x, y )",
+          "sec-numeric-types-bigint-subtract"
+        ],
+        [
+          "6.1.6.2.9",
+          "BigInt::leftShift ( x, y )",
+          "sec-numeric-types-bigint-leftShift"
+        ],
+        [
+          "6.1.6.2.10",
+          "BigInt::signedRightShift ( x, y )",
+          "sec-numeric-types-bigint-signedRightShift"
+        ],
+        [
+          "6.1.6.2.11",
+          "BigInt::unsignedRightShift ( x, y )",
+          "sec-numeric-types-bigint-unsignedRightShift"
+        ],
+        [
+          "6.1.6.2.12",
+          "BigInt::lessThan ( x, y )",
+          "sec-numeric-types-bigint-lessThan"
+        ],
+        [
+          "6.1.6.2.13",
+          "BigInt::equal ( x, y )",
+          "sec-numeric-types-bigint-equal"
+        ],
+        [
+          "6.1.6.2.14",
+          "BinaryAnd ( x, y )",
+          "sec-binaryand"
+        ],
+        [
+          "6.1.6.2.15",
+          "BinaryOr ( x, y )",
+          "sec-binaryor"
+        ],
+        [
+          "6.1.6.2.16",
+          "BinaryXor ( x, y )",
+          "sec-binaryxor"
+        ],
+        [
+          "6.1.6.2.17",
+          "BigIntBitwiseOp ( op, x, y )",
+          "sec-bigintbitwiseop"
+        ],
+        [
+          "6.1.6.2.18",
+          "BigInt::bitwiseAND ( x, y )",
+          "sec-numeric-types-bigint-bitwiseAND"
+        ],
+        [
+          "6.1.6.2.19",
+          "BigInt::bitwiseXOR ( x, y )",
+          "sec-numeric-types-bigint-bitwiseXOR"
+        ],
+        [
+          "6.1.6.2.20",
+          "BigInt::bitwiseOR ( x, y )",
+          "sec-numeric-types-bigint-bitwiseOR"
+        ],
+        [
+          "6.1.6.2.21",
+          "BigInt::toString ( x, radix )",
+          "sec-numeric-types-bigint-tostring"
+        ],
+        [
+          "6.1.7",
+          "The Object Type",
+          "sec-object-type"
+        ],
+        [
+          "6.1.7.1",
+          "Property Attributes",
+          "sec-property-attributes"
+        ],
+        [
+          "6.1.7.2",
+          "Object Internal Methods and Internal Slots",
+          "sec-object-internal-methods-and-internal-slots"
+        ],
+        [
+          "6.1.7.3",
+          "Invariants of the Essential Internal Methods",
+          "sec-invariants-of-the-essential-internal-methods"
+        ],
+        [
+          "6.1.7.4",
+          "Well-Known Intrinsic Objects",
+          "sec-well-known-intrinsic-objects"
+        ]
+      ]
+    },
+    {
+      "clause": "6.2",
+      "title": "Типы для описания выполнения",
+      "text": "List, Record, Reference Record и другие типы помогают записывать алгоритмы стандарта. Например, Reference Record хранит сведения, нужные для последующего чтения или записи.",
+      "anchor": "sec-ecmascript-specification-types",
+      "entries": [
+        [
+          "6.2.1",
+          "The Enum Specification Type",
+          "sec-enum-specification-type"
+        ],
+        [
+          "6.2.2",
+          "The List and Record Specification Types",
+          "sec-list-and-record-specification-type"
+        ],
+        [
+          "6.2.3",
+          "The Set and Relation Specification Types",
+          "sec-set-and-relation-specification-type"
+        ],
+        [
+          "6.2.4",
+          "The Completion Record Specification Type",
+          "sec-completion-record-specification-type"
+        ],
+        [
+          "6.2.4.1",
+          "NormalCompletion ( value )",
+          "sec-normalcompletion"
+        ],
+        [
+          "6.2.4.2",
+          "ThrowCompletion ( value )",
+          "sec-throwcompletion"
+        ],
+        [
+          "6.2.4.3",
+          "ReturnCompletion ( value )",
+          "sec-returncompletion"
+        ],
+        [
+          "6.2.4.4",
+          "UpdateEmpty ( completionRecord, value )",
+          "sec-updateempty"
+        ],
+        [
+          "6.2.5",
+          "The Reference Record Specification Type",
+          "sec-reference-record-specification-type"
+        ],
+        [
+          "6.2.5.1",
+          "IsPropertyReference ( V )",
+          "sec-ispropertyreference"
+        ],
+        [
+          "6.2.5.2",
+          "IsUnresolvableReference ( V )",
+          "sec-isunresolvablereference"
+        ],
+        [
+          "6.2.5.3",
+          "IsSuperReference ( V )",
+          "sec-issuperreference"
+        ],
+        [
+          "6.2.5.4",
+          "IsPrivateReference ( V )",
+          "sec-isprivatereference"
+        ],
+        [
+          "6.2.5.5",
+          "GetValue ( V )",
+          "sec-getvalue"
+        ],
+        [
+          "6.2.5.6",
+          "PutValue ( V, W )",
+          "sec-putvalue"
+        ],
+        [
+          "6.2.5.7",
+          "GetThisValue ( V )",
+          "sec-getthisvalue"
+        ],
+        [
+          "6.2.5.8",
+          "InitializeReferencedBinding ( V, W )",
+          "sec-initializereferencedbinding"
+        ],
+        [
+          "6.2.5.9",
+          "MakePrivateReference ( baseValue, privateIdentifier )",
+          "sec-makeprivatereference"
+        ],
+        [
+          "6.2.6",
+          "The Property Descriptor Specification Type",
+          "sec-property-descriptor-specification-type"
+        ],
+        [
+          "6.2.6.1",
+          "IsAccessorDescriptor ( Desc )",
+          "sec-isaccessordescriptor"
+        ],
+        [
+          "6.2.6.2",
+          "IsDataDescriptor ( Desc )",
+          "sec-isdatadescriptor"
+        ],
+        [
+          "6.2.6.3",
+          "IsGenericDescriptor ( Desc )",
+          "sec-isgenericdescriptor"
+        ],
+        [
+          "6.2.6.4",
+          "FromPropertyDescriptor ( Desc )",
+          "sec-frompropertydescriptor"
+        ],
+        [
+          "6.2.6.5",
+          "ToPropertyDescriptor ( Obj )",
+          "sec-topropertydescriptor"
+        ],
+        [
+          "6.2.6.6",
+          "CompletePropertyDescriptor ( Desc )",
+          "sec-completepropertydescriptor"
+        ],
+        [
+          "6.2.7",
+          "The Environment Record Specification Type",
+          "sec-lexical-environment-and-environment-record-specification-types"
+        ],
+        [
+          "6.2.8",
+          "The Abstract Closure Specification Type",
+          "sec-abstract-closure"
+        ],
+        [
+          "6.2.9",
+          "Data Blocks",
+          "sec-data-blocks"
+        ],
+        [
+          "6.2.9.1",
+          "CreateByteDataBlock ( size )",
+          "sec-createbytedatablock"
+        ],
+        [
+          "6.2.9.2",
+          "CreateSharedByteDataBlock ( size )",
+          "sec-createsharedbytedatablock"
+        ],
+        [
+          "6.2.9.3",
+          "CopyDataBlockBytes ( toBlock, toIndex, fromBlock, fromIndex, count )",
+          "sec-copydatablockbytes"
+        ],
+        [
+          "6.2.10",
+          "The PrivateElement Specification Type",
+          "sec-privateelement-specification-type"
+        ],
+        [
+          "6.2.11",
+          "The ClassFieldDefinition Record Specification Type",
+          "sec-classfielddefinition-record-specification-type"
+        ],
+        [
+          "6.2.12",
+          "Private Names",
+          "sec-private-names"
+        ],
+        [
+          "6.2.13",
+          "The ClassStaticBlockDefinition Record Specification Type",
+          "sec-classstaticblockdefinition-record-specification-type"
+        ]
+      ]
+    }
+  ]
+}

@@ -11,5 +11,6 @@
   "close": "Close menu",
   "environments": "Runtime environments",
   "sections": "Reference sections",
-  "methods": "Method catalog"
+  "methods": "Method catalog",
+  "language": "JavaScript language"
 }

@@ -1,0 +1,729 @@
+{
+  "title": "Выражения и операторы",
+  "summary": "Выражение вычисляет значение или ссылку, с которой затем работает окружающая конструкция. Приоритет операций определяет группировку.",
+  "details": "Здесь описаны литералы объектов и массивов, доступ к свойствам, вызов и new, унарные и двоичные операции, сравнение, присваивание и деструктуризация. Некоторые операции решают, вычислять ли правый операнд, по результату левого.",
+  "example": {
+    "title": "Когда вычисляется правая часть",
+    "text": "Оператор ?? выбирает правую часть только при null или undefined. Ноль остаётся допустимым значением. У оператора логического ИЛИ выбор зависит от ToBoolean.",
+    "code": "console.log([0 ?? 7, null ?? 7, 0 || 7])",
+    "output": "[0,7,7]"
+  },
+  "clause": "13",
+  "source": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-expressions.html#sec-ecmascript-language-expressions",
+  "slug": "expressions",
+  "sections": [
+    {
+      "clause": "13.1",
+      "title": "Идентификаторы",
+      "text": "Вычисление имени даёт ссылку на привязку в окружении. Чтение значения и присваивание используют эту ссылку по-разному.",
+      "anchor": "sec-identifiers",
+      "entries": [
+        [
+          "13.1.1",
+          "Static Semantics: Early Errors",
+          "sec-identifiers-static-semantics-early-errors"
+        ],
+        [
+          "13.1.2",
+          "Static Semantics: StringValue",
+          "sec-static-semantics-stringvalue"
+        ],
+        [
+          "13.1.3",
+          "Runtime Semantics: Evaluation",
+          "sec-identifiers-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.2",
+      "title": "Первичные выражения",
+      "text": "К ним относятся this, литералы, выражения в скобках, формы функций и классов, массивов и объектов. Внутри литералов могут вычисляться другие выражения.",
+      "anchor": "sec-primary-expression",
+      "entries": [
+        [
+          "13.2.1",
+          "The this Keyword",
+          "sec-this-keyword"
+        ],
+        [
+          "13.2.1.1",
+          "Runtime Semantics: Evaluation",
+          "sec-this-keyword-runtime-semantics-evaluation"
+        ],
+        [
+          "13.2.2",
+          "Identifier Reference",
+          "sec-identifier-reference"
+        ],
+        [
+          "13.2.3",
+          "Literals",
+          "sec-primary-expression-literals"
+        ],
+        [
+          "13.2.3.1",
+          "Runtime Semantics: Evaluation",
+          "sec-literals-runtime-semantics-evaluation"
+        ],
+        [
+          "13.2.4",
+          "Array Initializer",
+          "sec-array-initializer"
+        ],
+        [
+          "13.2.4.1",
+          "Runtime Semantics: ArrayAccumulation",
+          "sec-runtime-semantics-arrayaccumulation"
+        ],
+        [
+          "13.2.4.2",
+          "Runtime Semantics: Evaluation",
+          "sec-array-initializer-runtime-semantics-evaluation"
+        ],
+        [
+          "13.2.5",
+          "Object Initializer",
+          "sec-object-initializer"
+        ],
+        [
+          "13.2.5.1",
+          "Static Semantics: Early Errors",
+          "sec-object-initializer-static-semantics-early-errors"
+        ],
+        [
+          "13.2.5.2",
+          "Static Semantics: IsComputedPropertyKey",
+          "sec-static-semantics-iscomputedpropertykey"
+        ],
+        [
+          "13.2.5.3",
+          "Static Semantics: PropertyNameList",
+          "sec-static-semantics-propertynamelist"
+        ],
+        [
+          "13.2.5.4",
+          "Runtime Semantics: Evaluation",
+          "sec-object-initializer-runtime-semantics-evaluation"
+        ],
+        [
+          "13.2.5.5",
+          "Runtime Semantics: PropertyDefinitionEvaluation",
+          "sec-runtime-semantics-propertydefinitionevaluation"
+        ],
+        [
+          "13.2.6",
+          "Function Defining Expressions",
+          "sec-function-defining-expressions"
+        ],
+        [
+          "13.2.7",
+          "Regular Expression Literals",
+          "sec-primary-expression-regular-expression-literals"
+        ],
+        [
+          "13.2.7.1",
+          "Static Semantics: Early Errors",
+          "sec-primary-expression-regular-expression-literals-static-semantics-early-errors"
+        ],
+        [
+          "13.2.7.2",
+          "Static Semantics: IsValidRegularExpressionLiteral ( literal )",
+          "sec-isvalidregularexpressionliteral"
+        ],
+        [
+          "13.2.7.3",
+          "Runtime Semantics: Evaluation",
+          "sec-regular-expression-literals-runtime-semantics-evaluation"
+        ],
+        [
+          "13.2.8",
+          "Template Literals",
+          "sec-template-literals"
+        ],
+        [
+          "13.2.8.1",
+          "Static Semantics: Early Errors",
+          "sec-static-semantics-template-early-errors"
+        ],
+        [
+          "13.2.8.2",
+          "Static Semantics: TemplateStrings",
+          "sec-static-semantics-templatestrings"
+        ],
+        [
+          "13.2.8.3",
+          "Static Semantics: TemplateString ( templateToken, raw )",
+          "sec-templatestring"
+        ],
+        [
+          "13.2.8.4",
+          "GetTemplateObject ( templateLiteral )",
+          "sec-gettemplateobject"
+        ],
+        [
+          "13.2.8.5",
+          "Runtime Semantics: SubstitutionEvaluation",
+          "sec-runtime-semantics-substitutionevaluation"
+        ],
+        [
+          "13.2.8.6",
+          "Runtime Semantics: Evaluation",
+          "sec-template-literals-runtime-semantics-evaluation"
+        ],
+        [
+          "13.2.9",
+          "The Grouping Operator",
+          "sec-grouping-operator"
+        ],
+        [
+          "13.2.9.1",
+          "Static Semantics: Early Errors",
+          "sec-grouping-operator-static-semantics-early-errors"
+        ],
+        [
+          "13.2.9.2",
+          "Runtime Semantics: Evaluation",
+          "sec-grouping-operator-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.3",
+      "title": "Свойства, вызовы, new и цепочки ?.",
+      "text": "Доступ к свойству сохраняет сведения о получателе для вызова метода. Цепочка ?. может завершиться значением undefined при null или undefined в проверяемой позиции.",
+      "anchor": "sec-left-hand-side-expressions",
+      "entries": [
+        [
+          "13.3.1",
+          "Static Semantics",
+          "sec-static-semantics"
+        ],
+        [
+          "13.3.1.1",
+          "Static Semantics: Early Errors",
+          "sec-left-hand-side-expressions-static-semantics-early-errors"
+        ],
+        [
+          "13.3.2",
+          "Property Accessors",
+          "sec-property-accessors"
+        ],
+        [
+          "13.3.2.1",
+          "Runtime Semantics: Evaluation",
+          "sec-property-accessors-runtime-semantics-evaluation"
+        ],
+        [
+          "13.3.3",
+          "EvaluatePropertyAccessWithExpressionKey ( baseValue, expression, strict )",
+          "sec-evaluate-property-access-with-expression-key"
+        ],
+        [
+          "13.3.4",
+          "EvaluatePropertyAccessWithIdentifierKey ( baseValue, identifierName, strict )",
+          "sec-evaluate-property-access-with-identifier-key"
+        ],
+        [
+          "13.3.5",
+          "The new Operator",
+          "sec-new-operator"
+        ],
+        [
+          "13.3.5.1",
+          "Runtime Semantics: Evaluation",
+          "sec-new-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.3.5.1.1",
+          "EvaluateNew ( constructExpr, arguments )",
+          "sec-evaluatenew"
+        ],
+        [
+          "13.3.6",
+          "Function Calls",
+          "sec-function-calls"
+        ],
+        [
+          "13.3.6.1",
+          "Runtime Semantics: Evaluation",
+          "sec-function-calls-runtime-semantics-evaluation"
+        ],
+        [
+          "13.3.6.2",
+          "EvaluateCall ( func, ref, arguments, tailPosition )",
+          "sec-evaluatecall"
+        ],
+        [
+          "13.3.7",
+          "The super Keyword",
+          "sec-super-keyword"
+        ],
+        [
+          "13.3.7.1",
+          "Runtime Semantics: Evaluation",
+          "sec-super-keyword-runtime-semantics-evaluation"
+        ],
+        [
+          "13.3.7.2",
+          "GetSuperConstructor ( )",
+          "sec-getsuperconstructor"
+        ],
+        [
+          "13.3.7.3",
+          "MakeSuperPropertyReference ( actualThis, propertyKey, strict )",
+          "sec-makesuperpropertyreference"
+        ],
+        [
+          "13.3.8",
+          "Argument Lists",
+          "sec-argument-lists"
+        ],
+        [
+          "13.3.8.1",
+          "Runtime Semantics: ArgumentListEvaluation",
+          "sec-runtime-semantics-argumentlistevaluation"
+        ],
+        [
+          "13.3.9",
+          "Optional Chains",
+          "sec-optional-chains"
+        ],
+        [
+          "13.3.9.1",
+          "Runtime Semantics: Evaluation",
+          "sec-optional-chaining-evaluation"
+        ],
+        [
+          "13.3.9.2",
+          "Runtime Semantics: ChainEvaluation",
+          "sec-optional-chaining-chain-evaluation"
+        ],
+        [
+          "13.3.10",
+          "Import Calls",
+          "sec-import-calls"
+        ],
+        [
+          "13.3.10.1",
+          "Runtime Semantics: Evaluation",
+          "sec-import-call-runtime-semantics-evaluation"
+        ],
+        [
+          "13.3.10.2",
+          "EvaluateImportCall ( specifierExpression [ , optionsExpression ] )",
+          "sec-evaluate-import-call"
+        ],
+        [
+          "13.3.10.3",
+          "ContinueDynamicImport ( promiseCapability, moduleCompletion )",
+          "sec-ContinueDynamicImport"
+        ],
+        [
+          "13.3.11",
+          "Tagged Templates",
+          "sec-tagged-templates"
+        ],
+        [
+          "13.3.11.1",
+          "Runtime Semantics: Evaluation",
+          "sec-tagged-templates-runtime-semantics-evaluation"
+        ],
+        [
+          "13.3.12",
+          "Meta Properties",
+          "sec-meta-properties"
+        ],
+        [
+          "13.3.12.1",
+          "Runtime Semantics: Evaluation",
+          "sec-meta-properties-runtime-semantics-evaluation"
+        ],
+        [
+          "13.3.12.1.1",
+          "HostGetImportMetaProperties ( moduleRecord )",
+          "sec-hostgetimportmetaproperties"
+        ],
+        [
+          "13.3.12.1.2",
+          "HostFinalizeImportMeta ( importMeta, moduleRecord )",
+          "sec-hostfinalizeimportmeta"
+        ]
+      ]
+    },
+    {
+      "clause": "13.4",
+      "title": "Инкремент и декремент",
+      "text": "Операция читает исходное значение, выполняет числовое преобразование и записывает результат. Префиксная и постфиксная формы возвращают разные значения.",
+      "anchor": "sec-update-expressions",
+      "entries": [
+        [
+          "13.4.1",
+          "Static Semantics: Early Errors",
+          "sec-update-expressions-static-semantics-early-errors"
+        ],
+        [
+          "13.4.2",
+          "Postfix Increment Operator",
+          "sec-postfix-increment-operator"
+        ],
+        [
+          "13.4.2.1",
+          "Runtime Semantics: Evaluation",
+          "sec-postfix-increment-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.4.3",
+          "Postfix Decrement Operator",
+          "sec-postfix-decrement-operator"
+        ],
+        [
+          "13.4.3.1",
+          "Runtime Semantics: Evaluation",
+          "sec-postfix-decrement-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.4.4",
+          "Prefix Increment Operator",
+          "sec-prefix-increment-operator"
+        ],
+        [
+          "13.4.4.1",
+          "Runtime Semantics: Evaluation",
+          "sec-prefix-increment-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.4.5",
+          "Prefix Decrement Operator",
+          "sec-prefix-decrement-operator"
+        ],
+        [
+          "13.4.5.1",
+          "Runtime Semantics: Evaluation",
+          "sec-prefix-decrement-operator-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.5",
+      "title": "Унарные операторы",
+      "text": "delete, void, typeof, унарные плюс и минус, ! и ~ выполняют разные действия. Например, void вычисляет операнд и возвращает undefined.",
+      "anchor": "sec-unary-operators",
+      "entries": [
+        [
+          "13.5.1",
+          "The delete Operator",
+          "sec-delete-operator"
+        ],
+        [
+          "13.5.1.1",
+          "Static Semantics: Early Errors",
+          "sec-delete-operator-static-semantics-early-errors"
+        ],
+        [
+          "13.5.1.2",
+          "Runtime Semantics: Evaluation",
+          "sec-delete-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.5.2",
+          "The void Operator",
+          "sec-void-operator"
+        ],
+        [
+          "13.5.2.1",
+          "Runtime Semantics: Evaluation",
+          "sec-void-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.5.3",
+          "The typeof Operator",
+          "sec-typeof-operator"
+        ],
+        [
+          "13.5.3.1",
+          "Runtime Semantics: Evaluation",
+          "sec-typeof-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.5.4",
+          "Unary + Operator",
+          "sec-unary-plus-operator"
+        ],
+        [
+          "13.5.4.1",
+          "Runtime Semantics: Evaluation",
+          "sec-unary-plus-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.5.5",
+          "Unary - Operator",
+          "sec-unary-minus-operator"
+        ],
+        [
+          "13.5.5.1",
+          "Runtime Semantics: Evaluation",
+          "sec-unary-minus-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.5.6",
+          "Bitwise NOT Operator ( ~ )",
+          "sec-bitwise-not-operator"
+        ],
+        [
+          "13.5.6.1",
+          "Runtime Semantics: Evaluation",
+          "sec-bitwise-not-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.5.7",
+          "Logical NOT Operator ( ! )",
+          "sec-logical-not-operator"
+        ],
+        [
+          "13.5.7.1",
+          "Runtime Semantics: Evaluation",
+          "sec-logical-not-operator-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.6",
+      "title": "Возведение в степень",
+      "text": "Оператор ** группируется справа. Для Number и BigInt применяются разные числовые операции; отрицательная степень BigInt недопустима.",
+      "anchor": "sec-exp-operator",
+      "entries": [
+        [
+          "13.6.1",
+          "Runtime Semantics: Evaluation",
+          "sec-exp-operator-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.7",
+      "title": "Умножение, деление и остаток",
+      "text": "Знак результата % связан с делимым. При делении целых BigInt дробная часть отбрасывается в сторону нуля.",
+      "anchor": "sec-multiplicative-operators",
+      "entries": [
+        [
+          "13.7.1",
+          "Runtime Semantics: Evaluation",
+          "sec-multiplicative-operators-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.8",
+      "title": "Сложение и вычитание",
+      "text": "После получения примитивов плюс может перейти к конкатенации строк. Минус выбирает числовую операцию.",
+      "anchor": "sec-additive-operators",
+      "entries": [
+        [
+          "13.8.1",
+          "The Addition Operator ( + )",
+          "sec-addition-operator-plus"
+        ],
+        [
+          "13.8.1.1",
+          "Runtime Semantics: Evaluation",
+          "sec-addition-operator-plus-runtime-semantics-evaluation"
+        ],
+        [
+          "13.8.2",
+          "The Subtraction Operator ( - )",
+          "sec-subtraction-operator-minus"
+        ],
+        [
+          "13.8.2.1",
+          "Runtime Semantics: Evaluation",
+          "sec-subtraction-operator-minus-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.9",
+      "title": "Побитовые сдвиги",
+      "text": "Сдвиги Number используют 32-битное представление операндов. BigInt поддерживает знаковые сдвиги; для него отсутствует беззнаковый сдвиг вправо.",
+      "anchor": "sec-bitwise-shift-operators",
+      "entries": [
+        [
+          "13.9.1",
+          "The Left Shift Operator ( << )",
+          "sec-left-shift-operator"
+        ],
+        [
+          "13.9.1.1",
+          "Runtime Semantics: Evaluation",
+          "sec-left-shift-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.9.2",
+          "The Signed Right Shift Operator ( >> )",
+          "sec-signed-right-shift-operator"
+        ],
+        [
+          "13.9.2.1",
+          "Runtime Semantics: Evaluation",
+          "sec-signed-right-shift-operator-runtime-semantics-evaluation"
+        ],
+        [
+          "13.9.3",
+          "The Unsigned Right Shift Operator ( >>> )",
+          "sec-unsigned-right-shift-operator"
+        ],
+        [
+          "13.9.3.1",
+          "Runtime Semantics: Evaluation",
+          "sec-unsigned-right-shift-operator-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.10",
+      "title": "Сравнение, in и instanceof",
+      "text": "Отношения порядка используют правила сравнения примитивов. Оператор in проверяет наличие свойства, а instanceof может обращаться к методу Symbol.hasInstance.",
+      "anchor": "sec-relational-operators",
+      "entries": [
+        [
+          "13.10.1",
+          "Runtime Semantics: Evaluation",
+          "sec-relational-operators-runtime-semantics-evaluation"
+        ],
+        [
+          "13.10.2",
+          "InstanceofOperator ( V, target )",
+          "sec-instanceofoperator"
+        ]
+      ]
+    },
+    {
+      "clause": "13.11",
+      "title": "Равенство",
+      "text": "Строгое сравнение различает типы. Нестрогое сравнение выполняет преобразования по отдельным правилам для конкретной пары типов.",
+      "anchor": "sec-equality-operators",
+      "entries": [
+        [
+          "13.11.1",
+          "Runtime Semantics: Evaluation",
+          "sec-equality-operators-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.12",
+      "title": "Побитовые операции",
+      "text": "Побитовые И, ИЛИ и исключающее ИЛИ работают с целочисленными представлениями. Смешение Number и BigInt в этих операциях приводит к TypeError.",
+      "anchor": "sec-binary-bitwise-operators",
+      "entries": [
+        [
+          "13.12.1",
+          "Runtime Semantics: Evaluation",
+          "sec-binary-bitwise-operators-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.13",
+      "title": "Логические операции",
+      "text": "Логическое И, ИЛИ и ?? могут пропустить вычисление правой части. Результатом становится значение выбранного операнда.",
+      "anchor": "sec-binary-logical-operators",
+      "entries": [
+        [
+          "13.13.1",
+          "Runtime Semantics: Evaluation",
+          "sec-binary-logical-operators-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.14",
+      "title": "Условное выражение",
+      "text": "После проверки условия вычисляется только одна из двух ветвей. Побочные эффекты второй ветви не происходят.",
+      "anchor": "sec-conditional-operator",
+      "entries": [
+        [
+          "13.14.1",
+          "Runtime Semantics: Evaluation",
+          "sec-conditional-operator-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.15",
+      "title": "Присваивание и деструктуризация",
+      "text": "Присваивание записывает значение по ссылке. В шаблонах деструктуризации массивная форма получает итератор, а объектная читает именованные свойства.",
+      "anchor": "sec-assignment-operators",
+      "entries": [
+        [
+          "13.15.1",
+          "Static Semantics: Early Errors",
+          "sec-assignment-operators-static-semantics-early-errors"
+        ],
+        [
+          "13.15.2",
+          "Runtime Semantics: Evaluation",
+          "sec-assignment-operators-runtime-semantics-evaluation"
+        ],
+        [
+          "13.15.3",
+          "ApplyStringOrNumericBinaryOperator ( lVal, opText, rVal )",
+          "sec-applystringornumericbinaryoperator"
+        ],
+        [
+          "13.15.4",
+          "EvaluateStringOrNumericBinaryExpression ( leftOperand, opText, rightOperand )",
+          "sec-evaluatestringornumericbinaryexpression"
+        ],
+        [
+          "13.15.5",
+          "Destructuring Assignment",
+          "sec-destructuring-assignment"
+        ],
+        [
+          "13.15.5.1",
+          "Static Semantics: Early Errors",
+          "sec-destructuring-assignment-static-semantics-early-errors"
+        ],
+        [
+          "13.15.5.2",
+          "Runtime Semantics: DestructuringAssignmentEvaluation",
+          "sec-runtime-semantics-destructuringassignmentevaluation"
+        ],
+        [
+          "13.15.5.3",
+          "Runtime Semantics: PropertyDestructuringAssignmentEvaluation",
+          "sec-runtime-semantics-propertydestructuringassignmentevaluation"
+        ],
+        [
+          "13.15.5.4",
+          "Runtime Semantics: RestDestructuringAssignmentEvaluation",
+          "sec-runtime-semantics-restdestructuringassignmentevaluation"
+        ],
+        [
+          "13.15.5.5",
+          "Runtime Semantics: IteratorDestructuringAssignmentEvaluation",
+          "sec-runtime-semantics-iteratordestructuringassignmentevaluation"
+        ],
+        [
+          "13.15.5.6",
+          "Runtime Semantics: KeyedDestructuringAssignmentEvaluation",
+          "sec-runtime-semantics-keyeddestructuringassignmentevaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "13.16",
+      "title": "Запятая",
+      "text": "Сначала вычисляется левая часть, затем правая. Значением выражения становится значение правой части.",
+      "anchor": "sec-comma-operator",
+      "entries": [
+        [
+          "13.16.1",
+          "Runtime Semantics: Evaluation",
+          "sec-comma-operator-runtime-semantics-evaluation"
+        ]
+      ]
+    }
+  ]
+}

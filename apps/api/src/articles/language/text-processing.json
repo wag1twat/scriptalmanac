@@ -1,0 +1,836 @@
+{
+  "title": "Строки и регулярные выражения",
+  "summary": "Строка хранит последовательность 16-битных кодовых единиц. RegExp задаёт шаблон поиска и правила сопоставления текста.",
+  "details": "Длина строки измеряется в кодовых единицах UTF-16. Строковый итератор объединяет корректные суррогатные пары в одну кодовую точку. Флаги регулярного выражения определяют в том числе режим обработки Unicode, поиск всех совпадений и поведение lastIndex.",
+  "example": {
+    "title": "Один символ и две единицы длины",
+    "text": "Для эмодзи ниже length равен 2, а строковый итератор выдаёт один элемент. Флаг u позволяет точке регулярного выражения сопоставить всю эту кодовую точку.",
+    "code": "const text = \"🐈\"\nconsole.log([text.length, [...text].length, /^.$/u.test(text)])",
+    "output": "[2,1,true]"
+  },
+  "clause": "22",
+  "source": "https://tc39.es/ecma262/2025/multipage/text-processing.html#sec-text-processing",
+  "slug": "text-processing",
+  "sections": [
+    {
+      "clause": "22.1",
+      "title": "String",
+      "text": "Индексы и длина строки относятся к кодовым единицам UTF-16. Результат поиска, среза или преобразования определяется конкретной операцией над последовательностью.",
+      "anchor": "sec-string-objects",
+      "entries": [
+        [
+          "22.1.1",
+          "The String Constructor",
+          "sec-string-constructor"
+        ],
+        [
+          "22.1.1.1",
+          "String ( value )",
+          "sec-string-constructor-string-value"
+        ],
+        [
+          "22.1.2",
+          "Properties of the String Constructor",
+          "sec-properties-of-the-string-constructor"
+        ],
+        [
+          "22.1.2.1",
+          "String.fromCharCode ( ...codeUnits )",
+          "sec-string.fromcharcode",
+          "Создаёт строку из переданных 16-битных кодовых единиц."
+        ],
+        [
+          "22.1.2.2",
+          "String.fromCodePoint ( ...codePoints )",
+          "sec-string.fromcodepoint",
+          "Создаёт строку из кодовых точек Unicode, проверяя диапазон и целочисленность."
+        ],
+        [
+          "22.1.2.3",
+          "String.prototype",
+          "sec-string.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "22.1.2.4",
+          "String.raw ( template, ...substitutions )",
+          "sec-string.raw",
+          "Собирает строку из необработанных частей шаблона и значений подстановок."
+        ],
+        [
+          "22.1.3",
+          "Properties of the String Prototype Object",
+          "sec-properties-of-the-string-prototype-object"
+        ],
+        [
+          "22.1.3.1",
+          "String.prototype.at ( index )",
+          "sec-string.prototype.at",
+          "Возвращает строку из одной кодовой единицы по индексу; отрицательный индекс отсчитывается от конца. За пределами строки возвращает undefined."
+        ],
+        [
+          "22.1.3.2",
+          "String.prototype.charAt ( pos )",
+          "sec-string.prototype.charat",
+          "Возвращает строку из одной кодовой единицы по индексу или пустую строку при выходе за границы."
+        ],
+        [
+          "22.1.3.3",
+          "String.prototype.charCodeAt ( pos )",
+          "sec-string.prototype.charcodeat",
+          "Возвращает номер кодовой единицы по индексу или NaN."
+        ],
+        [
+          "22.1.3.4",
+          "String.prototype.codePointAt ( pos )",
+          "sec-string.prototype.codepointat",
+          "Возвращает кодовую точку с указанной позиции, учитывая суррогатную пару, если она начинается здесь."
+        ],
+        [
+          "22.1.3.5",
+          "String.prototype.concat ( ...args )",
+          "sec-string.prototype.concat",
+          "Преобразует аргументы в строки и присоединяет их к строке получателя."
+        ],
+        [
+          "22.1.3.6",
+          "String.prototype.constructor",
+          "sec-string.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "22.1.3.7",
+          "String.prototype.endsWith ( searchString [ , endPosition ] )",
+          "sec-string.prototype.endswith",
+          "Проверяет, заканчивается ли строка искомой подстрокой к выбранной конечной позиции."
+        ],
+        [
+          "22.1.3.8",
+          "String.prototype.includes ( searchString [ , position ] )",
+          "sec-string.prototype.includes",
+          "Проверяет вхождение подстроки от заданной позиции с учётом регистра."
+        ],
+        [
+          "22.1.3.9",
+          "String.prototype.indexOf ( searchString [ , position ] )",
+          "sec-string.prototype.indexof",
+          "Находит первый индекс начала подстроки или возвращает −1."
+        ],
+        [
+          "22.1.3.10",
+          "String.prototype.isWellFormed ( )",
+          "sec-string.prototype.iswellformed",
+          "Проверяет, что в строке нет одиночных суррогатных кодовых единиц."
+        ],
+        [
+          "22.1.3.11",
+          "String.prototype.lastIndexOf ( searchString [ , position ] )",
+          "sec-string.prototype.lastindexof",
+          "Находит последнее подходящее начало подстроки с учётом указанной позиции."
+        ],
+        [
+          "22.1.3.12",
+          "String.prototype.localeCompare ( that [ , reserved1 [ , reserved2 ] ] )",
+          "sec-string.prototype.localecompare",
+          "Сравнивает строки для упорядочения. Важен знак результата; конкретный порядок может определяться средствами интернационализации."
+        ],
+        [
+          "22.1.3.13",
+          "String.prototype.match ( regexp )",
+          "sec-string.prototype.match",
+          "При наличии у шаблона метода Symbol.match передаёт ему сопоставление. В обычном случае использует регулярное выражение."
+        ],
+        [
+          "22.1.3.14",
+          "String.prototype.matchAll ( regexp )",
+          "sec-string.prototype.matchall",
+          "Получает итератор совпадений. Для обычного RegExp в этом вызове необходим глобальный флаг."
+        ],
+        [
+          "22.1.3.15",
+          "String.prototype.normalize ( [ form ] )",
+          "sec-string.prototype.normalize",
+          "Применяет одну из форм нормализации Unicode: NFC, NFD, NFKC или NFKD."
+        ],
+        [
+          "22.1.3.16",
+          "String.prototype.padEnd ( maxLength [ , fillString ] )",
+          "sec-string.prototype.padend",
+          "Дополняет конец до указанной длины в кодовых единицах, при необходимости повторяя и обрезая заполнитель."
+        ],
+        [
+          "22.1.3.17",
+          "String.prototype.padStart ( maxLength [ , fillString ] )",
+          "sec-string.prototype.padstart",
+          "Дополняет начало до указанной длины в кодовых единицах."
+        ],
+        [
+          "22.1.3.17.1",
+          "StringPaddingBuiltinsImpl ( O, maxLength, fillString, placement )",
+          "sec-stringpaddingbuiltinsimpl"
+        ],
+        [
+          "22.1.3.17.2",
+          "StringPad ( S, maxLength, fillString, placement )",
+          "sec-stringpad"
+        ],
+        [
+          "22.1.3.17.3",
+          "ToZeroPaddedDecimalString ( n, minLength )",
+          "sec-tozeropaddeddecimalstring"
+        ],
+        [
+          "22.1.3.18",
+          "String.prototype.repeat ( count )",
+          "sec-string.prototype.repeat",
+          "Создаёт строку из указанного количества повторений."
+        ],
+        [
+          "22.1.3.19",
+          "String.prototype.replace ( searchValue, replaceValue )",
+          "sec-string.prototype.replace",
+          "Заменяет совпадение строкой или результатом функции. Регулярное выражение с флагом g может заменить несколько совпадений."
+        ],
+        [
+          "22.1.3.19.1",
+          "GetSubstitution ( matched, str, position, captures, namedCaptures, replacementTemplate )",
+          "sec-getsubstitution"
+        ],
+        [
+          "22.1.3.20",
+          "String.prototype.replaceAll ( searchValue, replaceValue )",
+          "sec-string.prototype.replaceall",
+          "Выполняет замену всех подходящих совпадений. Переданный обычный RegExp должен иметь флаг g."
+        ],
+        [
+          "22.1.3.21",
+          "String.prototype.search ( regexp )",
+          "sec-string.prototype.search",
+          "Ищет совпадение с шаблоном и для обычного RegExp возвращает начальный индекс или −1."
+        ],
+        [
+          "22.1.3.22",
+          "String.prototype.slice ( start, end )",
+          "sec-string.prototype.slice",
+          "Извлекает часть строки до исключённой конечной позиции. Отрицательные индексы отсчитываются от конца."
+        ],
+        [
+          "22.1.3.23",
+          "String.prototype.split ( separator, limit )",
+          "sec-string.prototype.split",
+          "Разделяет строку по разделителю с необязательным пределом числа элементов."
+        ],
+        [
+          "22.1.3.24",
+          "String.prototype.startsWith ( searchString [ , position ] )",
+          "sec-string.prototype.startswith",
+          "Проверяет совпадение подстроки с указанной начальной позиции."
+        ],
+        [
+          "22.1.3.25",
+          "String.prototype.substring ( start, end )",
+          "sec-string.prototype.substring",
+          "Извлекает часть строки между индексами, ограничивая их границами строки и меняя местами при необходимости."
+        ],
+        [
+          "22.1.3.26",
+          "String.prototype.toLocaleLowerCase ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-string.prototype.tolocalelowercase",
+          "Преобразует строку в нижний регистр с учётом применимых языковых правил."
+        ],
+        [
+          "22.1.3.27",
+          "String.prototype.toLocaleUpperCase ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-string.prototype.tolocaleuppercase",
+          "Преобразует строку в верхний регистр с учётом применимых языковых правил."
+        ],
+        [
+          "22.1.3.28",
+          "String.prototype.toLowerCase ( )",
+          "sec-string.prototype.tolowercase",
+          "Преобразует регистр согласно стандартным правилам Unicode."
+        ],
+        [
+          "22.1.3.29",
+          "String.prototype.toString ( )",
+          "sec-string.prototype.tostring",
+          "Извлекает строковое значение примитива или строковой обёртки."
+        ],
+        [
+          "22.1.3.30",
+          "String.prototype.toUpperCase ( )",
+          "sec-string.prototype.touppercase",
+          "Возвращает строку в верхнем регистре. Длина результата может отличаться от исходной."
+        ],
+        [
+          "22.1.3.31",
+          "String.prototype.toWellFormed ( )",
+          "sec-string.prototype.towellformed",
+          "Заменяет одиночные суррогаты кодовой точкой замены U+FFFD."
+        ],
+        [
+          "22.1.3.32",
+          "String.prototype.trim ( )",
+          "sec-string.prototype.trim",
+          "Удаляет пробельные символы и переводы строк по правилам ECMAScript с обоих концов."
+        ],
+        [
+          "22.1.3.32.1",
+          "TrimString ( string, where )",
+          "sec-trimstring"
+        ],
+        [
+          "22.1.3.33",
+          "String.prototype.trimEnd ( )",
+          "sec-string.prototype.trimend",
+          "Удаляет такие символы с конца строки."
+        ],
+        [
+          "22.1.3.34",
+          "String.prototype.trimStart ( )",
+          "sec-string.prototype.trimstart",
+          "Удаляет такие символы с начала строки."
+        ],
+        [
+          "22.1.3.35",
+          "String.prototype.valueOf ( )",
+          "sec-string.prototype.valueof",
+          "Извлекает соответствующее примитивное значение получателя."
+        ],
+        [
+          "22.1.3.35.1",
+          "ThisStringValue ( value )",
+          "sec-thisstringvalue"
+        ],
+        [
+          "22.1.3.36",
+          "String.prototype [ %Symbol.iterator% ] ( )",
+          "sec-string.prototype-%symbol.iterator%",
+          "Создаёт итератор строки, объединяющий корректные суррогатные пары."
+        ],
+        [
+          "22.1.4",
+          "Properties of String Instances",
+          "sec-properties-of-string-instances"
+        ],
+        [
+          "22.1.4.1",
+          "length",
+          "sec-properties-of-string-instances-length"
+        ],
+        [
+          "22.1.5",
+          "String Iterator Objects",
+          "sec-string-iterator-objects"
+        ],
+        [
+          "22.1.5.1",
+          "The %StringIteratorPrototype% Object",
+          "sec-%stringiteratorprototype%-object"
+        ],
+        [
+          "22.1.5.1.1",
+          "%StringIteratorPrototype%.next ( )",
+          "sec-%stringiteratorprototype%.next"
+        ],
+        [
+          "22.1.5.1.2",
+          "%StringIteratorPrototype% [ %Symbol.toStringTag% ]",
+          "sec-%stringiteratorprototype%-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    },
+    {
+      "clause": "22.2",
+      "title": "RegExp",
+      "text": "Шаблон и флаги определяют сопоставление. Методы exec и test могут менять lastIndex при глобальном или липком поиске.",
+      "anchor": "sec-regexp-regular-expression-objects",
+      "entries": [
+        [
+          "22.2.1",
+          "Patterns",
+          "sec-patterns"
+        ],
+        [
+          "22.2.1.1",
+          "Static Semantics: Early Errors",
+          "sec-patterns-static-semantics-early-errors"
+        ],
+        [
+          "22.2.1.2",
+          "Static Semantics: CountLeftCapturingParensWithin ( node )",
+          "sec-countleftcapturingparenswithin"
+        ],
+        [
+          "22.2.1.3",
+          "Static Semantics: CountLeftCapturingParensBefore ( node )",
+          "sec-countleftcapturingparensbefore"
+        ],
+        [
+          "22.2.1.4",
+          "Static Semantics: MightBothParticipate ( x, y )",
+          "sec-mightbothparticipate"
+        ],
+        [
+          "22.2.1.5",
+          "Static Semantics: CapturingGroupNumber",
+          "sec-patterns-static-semantics-capturing-group-number"
+        ],
+        [
+          "22.2.1.6",
+          "Static Semantics: IsCharacterClass",
+          "sec-patterns-static-semantics-is-character-class"
+        ],
+        [
+          "22.2.1.7",
+          "Static Semantics: CharacterValue",
+          "sec-patterns-static-semantics-character-value"
+        ],
+        [
+          "22.2.1.8",
+          "Static Semantics: MayContainStrings",
+          "sec-static-semantics-maycontainstrings"
+        ],
+        [
+          "22.2.1.9",
+          "Static Semantics: GroupSpecifiersThatMatch ( thisGroupName )",
+          "sec-groupspecifiersthatmatch"
+        ],
+        [
+          "22.2.1.10",
+          "Static Semantics: CapturingGroupName",
+          "sec-static-semantics-capturinggroupname"
+        ],
+        [
+          "22.2.1.11",
+          "Static Semantics: RegExpIdentifierCodePoints",
+          "sec-regexpidentifiercodepoints"
+        ],
+        [
+          "22.2.1.12",
+          "Static Semantics: RegExpIdentifierCodePoint",
+          "sec-regexpidentifiercodepoint"
+        ],
+        [
+          "22.2.2",
+          "Pattern Semantics",
+          "sec-pattern-semantics"
+        ],
+        [
+          "22.2.2.1",
+          "Notation",
+          "sec-pattern-notation"
+        ],
+        [
+          "22.2.2.1.1",
+          "RegExp Records",
+          "sec-regexp-records"
+        ],
+        [
+          "22.2.2.2",
+          "Runtime Semantics: CompilePattern",
+          "sec-compilepattern"
+        ],
+        [
+          "22.2.2.3",
+          "Runtime Semantics: CompileSubpattern",
+          "sec-compilesubpattern"
+        ],
+        [
+          "22.2.2.3.1",
+          "RepeatMatcher ( m, min, max, greedy, x, c, parenIndex, parenCount )",
+          "sec-runtime-semantics-repeatmatcher-abstract-operation"
+        ],
+        [
+          "22.2.2.3.2",
+          "EmptyMatcher ( )",
+          "sec-emptymatcher"
+        ],
+        [
+          "22.2.2.3.3",
+          "MatchTwoAlternatives ( m1, m2 )",
+          "sec-matchtwoalternatives"
+        ],
+        [
+          "22.2.2.3.4",
+          "MatchSequence ( m1, m2, direction )",
+          "sec-matchsequence"
+        ],
+        [
+          "22.2.2.4",
+          "Runtime Semantics: CompileAssertion",
+          "sec-compileassertion"
+        ],
+        [
+          "22.2.2.4.1",
+          "IsWordChar ( rer, Input, e )",
+          "sec-runtime-semantics-iswordchar-abstract-operation"
+        ],
+        [
+          "22.2.2.5",
+          "Runtime Semantics: CompileQuantifier",
+          "sec-compilequantifier"
+        ],
+        [
+          "22.2.2.6",
+          "Runtime Semantics: CompileQuantifierPrefix",
+          "sec-compilequantifierprefix"
+        ],
+        [
+          "22.2.2.7",
+          "Runtime Semantics: CompileAtom",
+          "sec-compileatom"
+        ],
+        [
+          "22.2.2.7.1",
+          "CharacterSetMatcher ( rer, A, invert, direction )",
+          "sec-runtime-semantics-charactersetmatcher-abstract-operation"
+        ],
+        [
+          "22.2.2.7.2",
+          "BackreferenceMatcher ( rer, ns, direction )",
+          "sec-backreference-matcher"
+        ],
+        [
+          "22.2.2.7.3",
+          "Canonicalize ( rer, ch )",
+          "sec-runtime-semantics-canonicalize-ch"
+        ],
+        [
+          "22.2.2.7.4",
+          "UpdateModifiers ( rer, add, remove )",
+          "sec-updatemodifiers"
+        ],
+        [
+          "22.2.2.8",
+          "Runtime Semantics: CompileCharacterClass",
+          "sec-compilecharacterclass"
+        ],
+        [
+          "22.2.2.9",
+          "Runtime Semantics: CompileToCharSet",
+          "sec-compiletocharset"
+        ],
+        [
+          "22.2.2.9.1",
+          "CharacterRange ( A, B )",
+          "sec-runtime-semantics-characterrange-abstract-operation"
+        ],
+        [
+          "22.2.2.9.2",
+          "HasEitherUnicodeFlag ( rer )",
+          "sec-runtime-semantics-haseitherunicodeflag-abstract-operation"
+        ],
+        [
+          "22.2.2.9.3",
+          "WordCharacters ( rer )",
+          "sec-wordcharacters"
+        ],
+        [
+          "22.2.2.9.4",
+          "AllCharacters ( rer )",
+          "sec-allcharacters"
+        ],
+        [
+          "22.2.2.9.5",
+          "MaybeSimpleCaseFolding ( rer, A )",
+          "sec-maybesimplecasefolding"
+        ],
+        [
+          "22.2.2.9.6",
+          "CharacterComplement ( rer, S )",
+          "sec-charactercomplement"
+        ],
+        [
+          "22.2.2.9.7",
+          "UnicodeMatchProperty ( rer, p )",
+          "sec-runtime-semantics-unicodematchproperty-p"
+        ],
+        [
+          "22.2.2.9.8",
+          "UnicodeMatchPropertyValue ( p, v )",
+          "sec-runtime-semantics-unicodematchpropertyvalue-p-v"
+        ],
+        [
+          "22.2.2.10",
+          "Runtime Semantics: CompileClassSetString",
+          "sec-compileclasssetstring"
+        ],
+        [
+          "22.2.3",
+          "Abstract Operations for RegExp Creation",
+          "sec-abstract-operations-for-regexp-creation"
+        ],
+        [
+          "22.2.3.1",
+          "RegExpCreate ( P, F )",
+          "sec-regexpcreate"
+        ],
+        [
+          "22.2.3.2",
+          "RegExpAlloc ( newTarget )",
+          "sec-regexpalloc"
+        ],
+        [
+          "22.2.3.3",
+          "RegExpInitialize ( obj, pattern, flags )",
+          "sec-regexpinitialize"
+        ],
+        [
+          "22.2.3.4",
+          "Static Semantics: ParsePattern ( patternText, u, v )",
+          "sec-parsepattern"
+        ],
+        [
+          "22.2.4",
+          "The RegExp Constructor",
+          "sec-regexp-constructor"
+        ],
+        [
+          "22.2.4.1",
+          "RegExp ( pattern, flags )",
+          "sec-regexp-pattern-flags"
+        ],
+        [
+          "22.2.5",
+          "Properties of the RegExp Constructor",
+          "sec-properties-of-the-regexp-constructor"
+        ],
+        [
+          "22.2.5.1",
+          "RegExp.escape ( S )",
+          "sec-regexp.escape",
+          "Экранирует строку для использования как буквальный фрагмент в новом шаблоне регулярного выражения."
+        ],
+        [
+          "22.2.5.1.1",
+          "EncodeForRegExpEscape ( cp )",
+          "sec-encodeforregexpescape"
+        ],
+        [
+          "22.2.5.2",
+          "RegExp.prototype",
+          "sec-regexp.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "22.2.5.3",
+          "get RegExp [ %Symbol.species% ]",
+          "sec-get-regexp-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "22.2.6",
+          "Properties of the RegExp Prototype Object",
+          "sec-properties-of-the-regexp-prototype-object"
+        ],
+        [
+          "22.2.6.1",
+          "RegExp.prototype.constructor",
+          "sec-regexp.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "22.2.6.2",
+          "RegExp.prototype.exec ( string )",
+          "sec-regexp.prototype.exec",
+          "Выполняет сопоставление и возвращает сведения о совпадении либо null. Флаги g и y влияют на lastIndex."
+        ],
+        [
+          "22.2.6.3",
+          "get RegExp.prototype.dotAll",
+          "sec-get-regexp.prototype.dotAll",
+          "Показывает, установлен ли в регулярном выражении флаг s."
+        ],
+        [
+          "22.2.6.4",
+          "get RegExp.prototype.flags",
+          "sec-get-regexp.prototype.flags",
+          "Собирает строку флагов в определённом стандартом порядке."
+        ],
+        [
+          "22.2.6.4.1",
+          "RegExpHasFlag ( R, codeUnit )",
+          "sec-regexphasflag"
+        ],
+        [
+          "22.2.6.5",
+          "get RegExp.prototype.global",
+          "sec-get-regexp.prototype.global",
+          "Показывает, установлен ли в регулярном выражении флаг g."
+        ],
+        [
+          "22.2.6.6",
+          "get RegExp.prototype.hasIndices",
+          "sec-get-regexp.prototype.hasIndices",
+          "Показывает, установлен ли в регулярном выражении флаг d."
+        ],
+        [
+          "22.2.6.7",
+          "get RegExp.prototype.ignoreCase",
+          "sec-get-regexp.prototype.ignorecase",
+          "Показывает, установлен ли в регулярном выражении флаг i."
+        ],
+        [
+          "22.2.6.8",
+          "RegExp.prototype [ %Symbol.match% ] ( string )",
+          "sec-regexp.prototype-%symbol.match%",
+          "Выполняет одиночное либо глобальное сопоставление в зависимости от флагов."
+        ],
+        [
+          "22.2.6.9",
+          "RegExp.prototype [ %Symbol.matchAll% ] ( string )",
+          "sec-regexp-prototype-%symbol.matchall%",
+          "Создаёт итератор результатов сопоставления с исходной строкой."
+        ],
+        [
+          "22.2.6.10",
+          "get RegExp.prototype.multiline",
+          "sec-get-regexp.prototype.multiline",
+          "Показывает, установлен ли в регулярном выражении флаг m."
+        ],
+        [
+          "22.2.6.11",
+          "RegExp.prototype [ %Symbol.replace% ] ( string, replaceValue )",
+          "sec-regexp.prototype-%symbol.replace%",
+          "Заменяет совпадения по правилам подстановки строки или вызова функции."
+        ],
+        [
+          "22.2.6.12",
+          "RegExp.prototype [ %Symbol.search% ] ( string )",
+          "sec-regexp.prototype-%symbol.search%",
+          "Ищет совпадение и возвращает индекс либо −1."
+        ],
+        [
+          "22.2.6.13",
+          "get RegExp.prototype.source",
+          "sec-get-regexp.prototype.source",
+          "Возвращает запись исходного шаблона, пригодную для использования внутри литерала RegExp."
+        ],
+        [
+          "22.2.6.13.1",
+          "EscapeRegExpPattern ( P, F )",
+          "sec-escaperegexppattern"
+        ],
+        [
+          "22.2.6.14",
+          "RegExp.prototype [ %Symbol.split% ] ( string, limit )",
+          "sec-regexp.prototype-%symbol.split%",
+          "Разбивает строку по совпадениям шаблона с учётом ограничения числа элементов."
+        ],
+        [
+          "22.2.6.15",
+          "get RegExp.prototype.sticky",
+          "sec-get-regexp.prototype.sticky",
+          "Показывает, установлен ли в регулярном выражении флаг y."
+        ],
+        [
+          "22.2.6.16",
+          "RegExp.prototype.test ( S )",
+          "sec-regexp.prototype.test",
+          "Проверяет, получилось ли совпадение. Поиск может изменить lastIndex."
+        ],
+        [
+          "22.2.6.17",
+          "RegExp.prototype.toString ( )",
+          "sec-regexp.prototype.tostring",
+          "Собирает строковое представление шаблона и флагов."
+        ],
+        [
+          "22.2.6.18",
+          "get RegExp.prototype.unicode",
+          "sec-get-regexp.prototype.unicode",
+          "Показывает, установлен ли в регулярном выражении флаг u."
+        ],
+        [
+          "22.2.6.19",
+          "get RegExp.prototype.unicodeSets",
+          "sec-get-regexp.prototype.unicodesets",
+          "Показывает, установлен ли в регулярном выражении флаг v."
+        ],
+        [
+          "22.2.7",
+          "Abstract Operations for RegExp Matching",
+          "sec-abstract-operations-for-regexp-matching"
+        ],
+        [
+          "22.2.7.1",
+          "RegExpExec ( R, S )",
+          "sec-regexpexec"
+        ],
+        [
+          "22.2.7.2",
+          "RegExpBuiltinExec ( R, S )",
+          "sec-regexpbuiltinexec"
+        ],
+        [
+          "22.2.7.3",
+          "AdvanceStringIndex ( S, index, unicode )",
+          "sec-advancestringindex"
+        ],
+        [
+          "22.2.7.4",
+          "GetStringIndex ( S, codePointIndex )",
+          "sec-getstringindex"
+        ],
+        [
+          "22.2.7.5",
+          "Match Records",
+          "sec-match-records"
+        ],
+        [
+          "22.2.7.6",
+          "GetMatchString ( S, match )",
+          "sec-getmatchstring"
+        ],
+        [
+          "22.2.7.7",
+          "GetMatchIndexPair ( S, match )",
+          "sec-getmatchindexpair"
+        ],
+        [
+          "22.2.7.8",
+          "MakeMatchIndicesIndexPairArray ( S, indices, groupNames, hasGroups )",
+          "sec-makematchindicesindexpairarray"
+        ],
+        [
+          "22.2.8",
+          "Properties of RegExp Instances",
+          "sec-properties-of-regexp-instances"
+        ],
+        [
+          "22.2.8.1",
+          "lastIndex",
+          "sec-lastindex"
+        ],
+        [
+          "22.2.9",
+          "RegExp String Iterator Objects",
+          "sec-regexp-string-iterator-objects"
+        ],
+        [
+          "22.2.9.1",
+          "CreateRegExpStringIterator ( R, S, global, fullUnicode )",
+          "sec-createregexpstringiterator"
+        ],
+        [
+          "22.2.9.2",
+          "The %RegExpStringIteratorPrototype% Object",
+          "sec-%regexpstringiteratorprototype%-object"
+        ],
+        [
+          "22.2.9.2.1",
+          "%RegExpStringIteratorPrototype%.next ( )",
+          "sec-%regexpstringiteratorprototype%.next"
+        ],
+        [
+          "22.2.9.2.2",
+          "%RegExpStringIteratorPrototype% [ %Symbol.toStringTag% ]",
+          "sec-%regexpstringiteratorprototype%-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    }
+  ]
+}

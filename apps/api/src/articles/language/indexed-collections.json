@@ -1,0 +1,790 @@
+{
+  "title": "Массивы и типизированные массивы",
+  "summary": "Array хранит индексные свойства, а типизированный массив представляет элементы определённого числового типа в буфере.",
+  "details": "У обычного массива возможны пустые позиции и значения разных типов. При записи в Uint8Array число преобразуется к беззнаковому восьмибитному значению. Разные представления одного буфера могут читать одни и те же байты.",
+  "example": {
+    "title": "Что происходит при записи 257",
+    "text": "Массив сохраняет число 257. Элемент Uint8Array хранит результат преобразования по модулю 256, то есть 1.",
+    "code": "const bytes = new Uint8Array([257])\nconsole.log([[257][0], bytes[0]])",
+    "output": "[257,1]"
+  },
+  "clause": "23",
+  "source": "https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-indexed-collections",
+  "slug": "indexed-collections",
+  "sections": [
+    {
+      "clause": "23.1",
+      "title": "Array",
+      "text": "Методы массива по-разному работают с пустыми позициями, длиной и созданием результата. Из поведения одного метода нельзя автоматически вывести правило другого.",
+      "anchor": "sec-array-objects",
+      "entries": [
+        [
+          "23.1.1",
+          "The Array Constructor",
+          "sec-array-constructor"
+        ],
+        [
+          "23.1.1.1",
+          "Array ( ...values )",
+          "sec-array"
+        ],
+        [
+          "23.1.2",
+          "Properties of the Array Constructor",
+          "sec-properties-of-the-array-constructor"
+        ],
+        [
+          "23.1.2.1",
+          "Array.from ( items [ , mapper [ , thisArg ] ] )",
+          "sec-array.from",
+          "Создаёт коллекцию из итерируемого или массивоподобного источника, при необходимости применяя функцию преобразования."
+        ],
+        [
+          "23.1.2.2",
+          "Array.isArray ( arg )",
+          "sec-array.isarray",
+          "Распознаёт массив, включая массив из другого realm."
+        ],
+        [
+          "23.1.2.3",
+          "Array.of ( ...items )",
+          "sec-array.of",
+          "Создаёт коллекцию из переданных элементов. Один числовой аргумент здесь является элементом."
+        ],
+        [
+          "23.1.2.4",
+          "Array.prototype",
+          "sec-array.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "23.1.2.5",
+          "get Array [ %Symbol.species% ]",
+          "sec-get-array-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "23.1.3",
+          "Properties of the Array Prototype Object",
+          "sec-properties-of-the-array-prototype-object"
+        ],
+        [
+          "23.1.3.1",
+          "Array.prototype.at ( index )",
+          "sec-array.prototype.at",
+          "Читает элемент по относительному индексу; отрицательный индекс отсчитывается от конца. Вне диапазона возвращает undefined."
+        ],
+        [
+          "23.1.3.2",
+          "Array.prototype.concat ( ...items )",
+          "sec-array.prototype.concat",
+          "Создаёт массив из получателя и аргументов. Разворачивание зависит, в частности, от Symbol.isConcatSpreadable."
+        ],
+        [
+          "23.1.3.2.1",
+          "IsConcatSpreadable ( O )",
+          "sec-isconcatspreadable"
+        ],
+        [
+          "23.1.3.3",
+          "Array.prototype.constructor",
+          "sec-array.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "23.1.3.4",
+          "Array.prototype.copyWithin ( target, start [ , end ] )",
+          "sec-array.prototype.copywithin",
+          "Копирует часть диапазона в другую позицию той же коллекции, корректно обрабатывая перекрытие."
+        ],
+        [
+          "23.1.3.5",
+          "Array.prototype.entries ( )",
+          "sec-array.prototype.entries",
+          "Возвращает итератор пар из индекса и значения."
+        ],
+        [
+          "23.1.3.6",
+          "Array.prototype.every ( callback [ , thisArg ] )",
+          "sec-array.prototype.every",
+          "Проверяет значения функцией и останавливается при первом ложном результате. Пустая коллекция даёт true."
+        ],
+        [
+          "23.1.3.7",
+          "Array.prototype.fill ( value [ , start [ , end ] ] )",
+          "sec-array.prototype.fill",
+          "Заполняет диапазон одним значением, изменяя исходную коллекцию."
+        ],
+        [
+          "23.1.3.8",
+          "Array.prototype.filter ( callback [ , thisArg ] )",
+          "sec-array.prototype.filter",
+          "Создаёт результат из значений, для которых проверка дала истинный результат."
+        ],
+        [
+          "23.1.3.9",
+          "Array.prototype.find ( predicate [ , thisArg ] )",
+          "sec-array.prototype.find",
+          "Возвращает первое значение, удовлетворяющее предикату, или undefined."
+        ],
+        [
+          "23.1.3.10",
+          "Array.prototype.findIndex ( predicate [ , thisArg ] )",
+          "sec-array.prototype.findindex",
+          "Возвращает индекс первого подходящего значения или −1."
+        ],
+        [
+          "23.1.3.11",
+          "Array.prototype.findLast ( predicate [ , thisArg ] )",
+          "sec-array.prototype.findlast",
+          "Ищет подходящее значение, двигаясь от конца к началу."
+        ],
+        [
+          "23.1.3.12",
+          "Array.prototype.findLastIndex ( predicate [ , thisArg ] )",
+          "sec-array.prototype.findlastindex",
+          "Ищет индекс подходящего значения от конца; при отсутствии возвращает −1."
+        ],
+        [
+          "23.1.3.12.1",
+          "FindViaPredicate ( O, len, direction, predicate, thisArg )",
+          "sec-findviapredicate"
+        ],
+        [
+          "23.1.3.13",
+          "Array.prototype.flat ( [ depth ] )",
+          "sec-array.prototype.flat",
+          "Разворачивает вложенные массивы до заданной глубины; по умолчанию раскрывает один уровень."
+        ],
+        [
+          "23.1.3.13.1",
+          "FlattenIntoArray ( target, source, sourceLen, start, depth [ , mapperFunction [ , thisArg ] ] )",
+          "sec-flattenintoarray"
+        ],
+        [
+          "23.1.3.14",
+          "Array.prototype.flatMap ( mapperFunction [ , thisArg ] )",
+          "sec-array.prototype.flatmap",
+          "Применяет функцию и разворачивает возвращённые ею массивы на один уровень."
+        ],
+        [
+          "23.1.3.15",
+          "Array.prototype.forEach ( callback [ , thisArg ] )",
+          "sec-array.prototype.foreach",
+          "Вызывает функцию для посещаемых элементов. Возвращаемые ею значения не собираются."
+        ],
+        [
+          "23.1.3.16",
+          "Array.prototype.includes ( searchElement [ , fromIndex ] )",
+          "sec-array.prototype.includes",
+          "Проверяет наличие значения с помощью SameValueZero. Поиск может найти NaN."
+        ],
+        [
+          "23.1.3.17",
+          "Array.prototype.indexOf ( searchElement [ , fromIndex ] )",
+          "sec-array.prototype.indexof",
+          "Ищет первый совпадающий элемент через строгое сравнение и возвращает индекс либо −1."
+        ],
+        [
+          "23.1.3.18",
+          "Array.prototype.join ( separator )",
+          "sec-array.prototype.join",
+          "Преобразует элементы в строки и соединяет их с указанным разделителем."
+        ],
+        [
+          "23.1.3.19",
+          "Array.prototype.keys ( )",
+          "sec-array.prototype.keys",
+          "Возвращает итератор индексов."
+        ],
+        [
+          "23.1.3.20",
+          "Array.prototype.lastIndexOf ( searchElement [ , fromIndex ] )",
+          "sec-array.prototype.lastindexof",
+          "Ищет через строгое сравнение в обратном направлении."
+        ],
+        [
+          "23.1.3.21",
+          "Array.prototype.map ( callback [ , thisArg ] )",
+          "sec-array.prototype.map",
+          "Создаёт результат из значений, возвращённых функцией преобразования."
+        ],
+        [
+          "23.1.3.22",
+          "Array.prototype.pop ( )",
+          "sec-array.prototype.pop",
+          "Удаляет последний элемент и возвращает его значение, а для пустого массива — undefined."
+        ],
+        [
+          "23.1.3.23",
+          "Array.prototype.push ( ...items )",
+          "sec-array.prototype.push",
+          "Добавляет элементы в конец и возвращает новую длину."
+        ],
+        [
+          "23.1.3.24",
+          "Array.prototype.reduce ( callback [ , initialValue ] )",
+          "sec-array.prototype.reduce",
+          "Передаёт результат каждого шага как аккумулятор следующего, двигаясь от начала к концу."
+        ],
+        [
+          "23.1.3.25",
+          "Array.prototype.reduceRight ( callback [ , initialValue ] )",
+          "sec-array.prototype.reduceright",
+          "Выполняет свёртку от конца к началу."
+        ],
+        [
+          "23.1.3.26",
+          "Array.prototype.reverse ( )",
+          "sec-array.prototype.reverse",
+          "Разворачивает порядок элементов в исходной коллекции."
+        ],
+        [
+          "23.1.3.27",
+          "Array.prototype.shift ( )",
+          "sec-array.prototype.shift",
+          "Удаляет первый элемент, сдвигает оставшиеся и возвращает удалённое значение."
+        ],
+        [
+          "23.1.3.28",
+          "Array.prototype.slice ( start, end )",
+          "sec-array.prototype.slice",
+          "Возвращает копию выбранного диапазона."
+        ],
+        [
+          "23.1.3.29",
+          "Array.prototype.some ( callback [ , thisArg ] )",
+          "sec-array.prototype.some",
+          "Останавливается при первом истинном результате предиката. Для пустого источника возвращает false."
+        ],
+        [
+          "23.1.3.30",
+          "Array.prototype.sort ( comparator )",
+          "sec-array.prototype.sort",
+          "Сортирует на месте. Без функции сравнения определённые значения сравниваются по строковому представлению."
+        ],
+        [
+          "23.1.3.30.1",
+          "SortIndexedProperties ( obj, len, SortCompare, holes )",
+          "sec-sortindexedproperties"
+        ],
+        [
+          "23.1.3.30.2",
+          "CompareArrayElements ( x, y, comparator )",
+          "sec-comparearrayelements"
+        ],
+        [
+          "23.1.3.31",
+          "Array.prototype.splice ( start, deleteCount, ...items )",
+          "sec-array.prototype.splice",
+          "Удаляет, вставляет или заменяет элементы на месте и возвращает массив удалённых элементов."
+        ],
+        [
+          "23.1.3.32",
+          "Array.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-array.prototype.tolocalestring",
+          "Возвращает текстовое представление по правилам данного типа. Доступные средства локализации зависят от реализации."
+        ],
+        [
+          "23.1.3.33",
+          "Array.prototype.toReversed ( )",
+          "sec-array.prototype.toreversed",
+          "Создаёт результат с обратным порядком элементов, сохраняя исходный порядок в источнике."
+        ],
+        [
+          "23.1.3.34",
+          "Array.prototype.toSorted ( comparator )",
+          "sec-array.prototype.tosorted",
+          "Создаёт отсортированный результат. Переданная функция сравнения задаёт порядок по знаку возвращаемого числа."
+        ],
+        [
+          "23.1.3.35",
+          "Array.prototype.toSpliced ( start, skipCount, ...items )",
+          "sec-array.prototype.tospliced",
+          "Возвращает массив с результатом удаления или вставки и сохраняет исходный массив."
+        ],
+        [
+          "23.1.3.36",
+          "Array.prototype.toString ( )",
+          "sec-array.prototype.tostring",
+          "Для обычного массива с исходным join соединяет элементы через запятую."
+        ],
+        [
+          "23.1.3.37",
+          "Array.prototype.unshift ( ...items )",
+          "sec-array.prototype.unshift",
+          "Добавляет элементы в начало и возвращает новую длину."
+        ],
+        [
+          "23.1.3.38",
+          "Array.prototype.values ( )",
+          "sec-array.prototype.values",
+          "Возвращает итератор значений."
+        ],
+        [
+          "23.1.3.39",
+          "Array.prototype.with ( index, value )",
+          "sec-array.prototype.with",
+          "Создаёт результат с заменой одного элемента по относительному индексу. Выход за диапазон приводит к RangeError."
+        ],
+        [
+          "23.1.3.40",
+          "Array.prototype [ %Symbol.iterator% ] ( )",
+          "sec-array.prototype-%symbol.iterator%",
+          "По умолчанию создаёт итератор значений."
+        ],
+        [
+          "23.1.3.41",
+          "Array.prototype [ %Symbol.unscopables% ]",
+          "sec-array.prototype-%symbol.unscopables%",
+          "Перечисляет свойства массива, исключённые из поиска имён в with."
+        ],
+        [
+          "23.1.4",
+          "Properties of Array Instances",
+          "sec-properties-of-array-instances"
+        ],
+        [
+          "23.1.4.1",
+          "length",
+          "sec-properties-of-array-instances-length"
+        ],
+        [
+          "23.1.5",
+          "Array Iterator Objects",
+          "sec-array-iterator-objects"
+        ],
+        [
+          "23.1.5.1",
+          "CreateArrayIterator ( array, kind )",
+          "sec-createarrayiterator"
+        ],
+        [
+          "23.1.5.2",
+          "The %ArrayIteratorPrototype% Object",
+          "sec-%arrayiteratorprototype%-object"
+        ],
+        [
+          "23.1.5.2.1",
+          "%ArrayIteratorPrototype%.next ( )",
+          "sec-%arrayiteratorprototype%.next"
+        ],
+        [
+          "23.1.5.2.2",
+          "%ArrayIteratorPrototype% [ %Symbol.toStringTag% ]",
+          "sec-%arrayiteratorprototype%-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    },
+    {
+      "clause": "23.2",
+      "title": "TypedArray",
+      "text": "Тип элемента задаёт размер и преобразование при записи. Представление связано с участком буфера; изменение данных через одно представление может быть видно через другое.",
+      "anchor": "sec-typedarray-objects",
+      "entries": [
+        [
+          "23.2.1",
+          "The %TypedArray% Intrinsic Object",
+          "sec-%typedarray%-intrinsic-object"
+        ],
+        [
+          "23.2.1.1",
+          "%TypedArray% ( )",
+          "sec-%typedarray%"
+        ],
+        [
+          "23.2.2",
+          "Properties of the %TypedArray% Intrinsic Object",
+          "sec-properties-of-the-%typedarray%-intrinsic-object"
+        ],
+        [
+          "23.2.2.1",
+          "%TypedArray%.from ( source [ , mapper [ , thisArg ] ] )",
+          "sec-%typedarray%.from",
+          "Создаёт коллекцию из итерируемого или массивоподобного источника, при необходимости применяя функцию преобразования."
+        ],
+        [
+          "23.2.2.2",
+          "%TypedArray%.of ( ...items )",
+          "sec-%typedarray%.of",
+          "Создаёт коллекцию из переданных элементов. Один числовой аргумент здесь является элементом."
+        ],
+        [
+          "23.2.2.3",
+          "%TypedArray%.prototype",
+          "sec-%typedarray%.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "23.2.2.4",
+          "get %TypedArray% [ %Symbol.species% ]",
+          "sec-get-%typedarray%-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "23.2.3",
+          "Properties of the %TypedArray% Prototype Object",
+          "sec-properties-of-the-%typedarrayprototype%-object"
+        ],
+        [
+          "23.2.3.1",
+          "%TypedArray%.prototype.at ( index )",
+          "sec-%typedarray%.prototype.at",
+          "Читает элемент по относительному индексу; отрицательный индекс отсчитывается от конца. Вне диапазона возвращает undefined."
+        ],
+        [
+          "23.2.3.2",
+          "get %TypedArray%.prototype.buffer",
+          "sec-get-%typedarray%.prototype.buffer",
+          "Возвращает буфер, на который ссылается представление."
+        ],
+        [
+          "23.2.3.3",
+          "get %TypedArray%.prototype.byteLength",
+          "sec-get-%typedarray%.prototype.bytelength",
+          "Возвращает текущую длину представления в байтах."
+        ],
+        [
+          "23.2.3.4",
+          "get %TypedArray%.prototype.byteOffset",
+          "sec-get-%typedarray%.prototype.byteoffset",
+          "Возвращает смещение начала представления в байтах; состояние буфера влияет на результат."
+        ],
+        [
+          "23.2.3.5",
+          "%TypedArray%.prototype.constructor",
+          "sec-%typedarray%.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "23.2.3.6",
+          "%TypedArray%.prototype.copyWithin ( target, start [ , end ] )",
+          "sec-%typedarray%.prototype.copywithin",
+          "Копирует часть диапазона в другую позицию той же коллекции, корректно обрабатывая перекрытие."
+        ],
+        [
+          "23.2.3.7",
+          "%TypedArray%.prototype.entries ( )",
+          "sec-%typedarray%.prototype.entries",
+          "Возвращает итератор пар из индекса и значения."
+        ],
+        [
+          "23.2.3.8",
+          "%TypedArray%.prototype.every ( callback [ , thisArg ] )",
+          "sec-%typedarray%.prototype.every",
+          "Проверяет значения функцией и останавливается при первом ложном результате. Пустая коллекция даёт true."
+        ],
+        [
+          "23.2.3.9",
+          "%TypedArray%.prototype.fill ( value [ , start [ , end ] ] )",
+          "sec-%typedarray%.prototype.fill",
+          "Заполняет диапазон одним значением, изменяя исходную коллекцию."
+        ],
+        [
+          "23.2.3.10",
+          "%TypedArray%.prototype.filter ( callback [ , thisArg ] )",
+          "sec-%typedarray%.prototype.filter",
+          "Создаёт результат из значений, для которых проверка дала истинный результат."
+        ],
+        [
+          "23.2.3.11",
+          "%TypedArray%.prototype.find ( predicate [ , thisArg ] )",
+          "sec-%typedarray%.prototype.find",
+          "Возвращает первое значение, удовлетворяющее предикату, или undefined."
+        ],
+        [
+          "23.2.3.12",
+          "%TypedArray%.prototype.findIndex ( predicate [ , thisArg ] )",
+          "sec-%typedarray%.prototype.findindex",
+          "Возвращает индекс первого подходящего значения или −1."
+        ],
+        [
+          "23.2.3.13",
+          "%TypedArray%.prototype.findLast ( predicate [ , thisArg ] )",
+          "sec-%typedarray%.prototype.findlast",
+          "Ищет подходящее значение, двигаясь от конца к началу."
+        ],
+        [
+          "23.2.3.14",
+          "%TypedArray%.prototype.findLastIndex ( predicate [ , thisArg ] )",
+          "sec-%typedarray%.prototype.findlastindex",
+          "Ищет индекс подходящего значения от конца; при отсутствии возвращает −1."
+        ],
+        [
+          "23.2.3.15",
+          "%TypedArray%.prototype.forEach ( callback [ , thisArg ] )",
+          "sec-%typedarray%.prototype.foreach",
+          "Вызывает функцию для посещаемых элементов. Возвращаемые ею значения не собираются."
+        ],
+        [
+          "23.2.3.16",
+          "%TypedArray%.prototype.includes ( searchElement [ , fromIndex ] )",
+          "sec-%typedarray%.prototype.includes",
+          "Проверяет наличие значения с помощью SameValueZero. Поиск может найти NaN."
+        ],
+        [
+          "23.2.3.17",
+          "%TypedArray%.prototype.indexOf ( searchElement [ , fromIndex ] )",
+          "sec-%typedarray%.prototype.indexof",
+          "Ищет первый совпадающий элемент через строгое сравнение и возвращает индекс либо −1."
+        ],
+        [
+          "23.2.3.18",
+          "%TypedArray%.prototype.join ( separator )",
+          "sec-%typedarray%.prototype.join",
+          "Преобразует элементы в строки и соединяет их с указанным разделителем."
+        ],
+        [
+          "23.2.3.19",
+          "%TypedArray%.prototype.keys ( )",
+          "sec-%typedarray%.prototype.keys",
+          "Возвращает итератор индексов."
+        ],
+        [
+          "23.2.3.20",
+          "%TypedArray%.prototype.lastIndexOf ( searchElement [ , fromIndex ] )",
+          "sec-%typedarray%.prototype.lastindexof",
+          "Ищет через строгое сравнение в обратном направлении."
+        ],
+        [
+          "23.2.3.21",
+          "get %TypedArray%.prototype.length",
+          "sec-get-%typedarray%.prototype.length",
+          "Возвращает текущее число доступных элементов."
+        ],
+        [
+          "23.2.3.22",
+          "%TypedArray%.prototype.map ( callback [ , thisArg ] )",
+          "sec-%typedarray%.prototype.map",
+          "Создаёт результат из значений, возвращённых функцией преобразования."
+        ],
+        [
+          "23.2.3.23",
+          "%TypedArray%.prototype.reduce ( callback [ , initialValue ] )",
+          "sec-%typedarray%.prototype.reduce",
+          "Передаёт результат каждого шага как аккумулятор следующего, двигаясь от начала к концу."
+        ],
+        [
+          "23.2.3.24",
+          "%TypedArray%.prototype.reduceRight ( callback [ , initialValue ] )",
+          "sec-%typedarray%.prototype.reduceright",
+          "Выполняет свёртку от конца к началу."
+        ],
+        [
+          "23.2.3.25",
+          "%TypedArray%.prototype.reverse ( )",
+          "sec-%typedarray%.prototype.reverse",
+          "Разворачивает порядок элементов в исходной коллекции."
+        ],
+        [
+          "23.2.3.26",
+          "%TypedArray%.prototype.set ( source [ , offset ] )",
+          "sec-%typedarray%.prototype.set",
+          "Копирует значения источника в данное представление с указанного смещения в элементах."
+        ],
+        [
+          "23.2.3.26.1",
+          "SetTypedArrayFromTypedArray ( target, targetOffset, source )",
+          "sec-settypedarrayfromtypedarray"
+        ],
+        [
+          "23.2.3.26.2",
+          "SetTypedArrayFromArrayLike ( target, targetOffset, source )",
+          "sec-settypedarrayfromarraylike"
+        ],
+        [
+          "23.2.3.27",
+          "%TypedArray%.prototype.slice ( start, end )",
+          "sec-%typedarray%.prototype.slice",
+          "Возвращает копию выбранного диапазона."
+        ],
+        [
+          "23.2.3.28",
+          "%TypedArray%.prototype.some ( callback [ , thisArg ] )",
+          "sec-%typedarray%.prototype.some",
+          "Останавливается при первом истинном результате предиката. Для пустого источника возвращает false."
+        ],
+        [
+          "23.2.3.29",
+          "%TypedArray%.prototype.sort ( comparator )",
+          "sec-%typedarray%.prototype.sort",
+          "Сортирует элементы на месте; обычный порядок без функции сравнения является числовым."
+        ],
+        [
+          "23.2.3.30",
+          "%TypedArray%.prototype.subarray ( start, end )",
+          "sec-%typedarray%.prototype.subarray",
+          "Создаёт представление выбранного диапазона того же буфера."
+        ],
+        [
+          "23.2.3.31",
+          "%TypedArray%.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-%typedarray%.prototype.tolocalestring",
+          "Возвращает текстовое представление по правилам данного типа. Доступные средства локализации зависят от реализации."
+        ],
+        [
+          "23.2.3.32",
+          "%TypedArray%.prototype.toReversed ( )",
+          "sec-%typedarray%.prototype.toreversed",
+          "Создаёт результат с обратным порядком элементов, сохраняя исходный порядок в источнике."
+        ],
+        [
+          "23.2.3.33",
+          "%TypedArray%.prototype.toSorted ( comparator )",
+          "sec-%typedarray%.prototype.tosorted",
+          "Создаёт отсортированный результат. Переданная функция сравнения задаёт порядок по знаку возвращаемого числа."
+        ],
+        [
+          "23.2.3.34",
+          "%TypedArray%.prototype.toString ( )",
+          "sec-%typedarray%.prototype.tostring",
+          "Использует тот же исходный метод, что и Array.prototype.toString."
+        ],
+        [
+          "23.2.3.35",
+          "%TypedArray%.prototype.values ( )",
+          "sec-%typedarray%.prototype.values",
+          "Возвращает итератор значений."
+        ],
+        [
+          "23.2.3.36",
+          "%TypedArray%.prototype.with ( index, value )",
+          "sec-%typedarray%.prototype.with",
+          "Создаёт результат с заменой одного элемента по относительному индексу. Выход за диапазон приводит к RangeError."
+        ],
+        [
+          "23.2.3.37",
+          "%TypedArray%.prototype [ %Symbol.iterator% ] ( )",
+          "sec-%typedarray%.prototype-%symbol.iterator%",
+          "По умолчанию создаёт итератор значений."
+        ],
+        [
+          "23.2.3.38",
+          "get %TypedArray%.prototype [ %Symbol.toStringTag% ]",
+          "sec-get-%typedarray%.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "23.2.4",
+          "Abstract Operations for TypedArray Objects",
+          "sec-abstract-operations-for-typedarray-objects"
+        ],
+        [
+          "23.2.4.1",
+          "TypedArraySpeciesCreate ( exemplar, argumentList )",
+          "typedarray-species-create"
+        ],
+        [
+          "23.2.4.2",
+          "TypedArrayCreateFromConstructor ( constructor, argumentList )",
+          "sec-typedarraycreatefromconstructor"
+        ],
+        [
+          "23.2.4.3",
+          "TypedArrayCreateSameType ( exemplar, argumentList )",
+          "sec-typedarray-create-same-type"
+        ],
+        [
+          "23.2.4.4",
+          "ValidateTypedArray ( O, order )",
+          "sec-validatetypedarray"
+        ],
+        [
+          "23.2.4.5",
+          "TypedArrayElementSize ( O )",
+          "sec-typedarrayelementsize"
+        ],
+        [
+          "23.2.4.6",
+          "TypedArrayElementType ( O )",
+          "sec-typedarrayelementtype"
+        ],
+        [
+          "23.2.4.7",
+          "CompareTypedArrayElements ( x, y, comparator )",
+          "sec-comparetypedarrayelements"
+        ],
+        [
+          "23.2.5",
+          "The TypedArray Constructors",
+          "sec-typedarray-constructors"
+        ],
+        [
+          "23.2.5.1",
+          "TypedArray ( ...args )",
+          "sec-typedarray"
+        ],
+        [
+          "23.2.5.1.1",
+          "AllocateTypedArray ( constructorName, newTarget, defaultProto [ , length ] )",
+          "sec-allocatetypedarray"
+        ],
+        [
+          "23.2.5.1.2",
+          "InitializeTypedArrayFromTypedArray ( O, srcArray )",
+          "sec-initializetypedarrayfromtypedarray"
+        ],
+        [
+          "23.2.5.1.3",
+          "InitializeTypedArrayFromArrayBuffer ( O, buffer, byteOffset, length )",
+          "sec-initializetypedarrayfromarraybuffer"
+        ],
+        [
+          "23.2.5.1.4",
+          "InitializeTypedArrayFromList ( O, values )",
+          "sec-initializetypedarrayfromlist"
+        ],
+        [
+          "23.2.5.1.5",
+          "InitializeTypedArrayFromArrayLike ( O, arrayLike )",
+          "sec-initializetypedarrayfromarraylike"
+        ],
+        [
+          "23.2.5.1.6",
+          "AllocateTypedArrayBuffer ( O, length )",
+          "sec-allocatetypedarraybuffer"
+        ],
+        [
+          "23.2.6",
+          "Properties of the TypedArray Constructors",
+          "sec-properties-of-the-typedarray-constructors"
+        ],
+        [
+          "23.2.6.1",
+          "TypedArray.BYTES_PER_ELEMENT",
+          "sec-typedarray.bytes_per_element",
+          "Число байтов, занимаемых одним элементом данного типа."
+        ],
+        [
+          "23.2.6.2",
+          "TypedArray.prototype",
+          "sec-typedarray.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "23.2.7",
+          "Properties of the TypedArray Prototype Objects",
+          "sec-properties-of-typedarray-prototype-objects"
+        ],
+        [
+          "23.2.7.1",
+          "TypedArray.prototype.BYTES_PER_ELEMENT",
+          "sec-typedarray.prototype.bytes_per_element",
+          "Число байтов, занимаемых одним элементом данного типа."
+        ],
+        [
+          "23.2.7.2",
+          "TypedArray.prototype.constructor",
+          "sec-typedarray.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "23.2.8",
+          "Properties of TypedArray Instances",
+          "sec-properties-of-typedarray-instances"
+        ]
+      ]
+    }
+  ]
+}

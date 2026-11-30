@@ -1,0 +1,15 @@
+{
+  "title": "Несовместимые изменения между редакциями",
+  "summary": "Приложение помогает найти изменения, которые нельзя считать чистым добавлением новой возможности.",
+  "details": "Сначала определите редакцию и наблюдаемое поведение программы. Затем откройте нормативный алгоритм именно этой редакции: перечень изменений подсказывает место для проверки, а текущий результат задаёт основной текст стандарта.",
+  "example": {
+    "title": "Как изменение Unicode повлияло на trim",
+    "text": "В редакции 2025 символ U+180E не входит в набор пробельных символов ECMAScript. Приложение F указывает, что после перехода на новые данные Unicode этот символ перестал удаляться методом trim.",
+    "code": "const text = \"\\u180E\"\nconsole.log(text.trim().length)",
+    "output": "1"
+  },
+  "clause": "F",
+  "source": "https://tc39.es/ecma262/2025/multipage/additions-and-changes-that-introduce-incompatibilities-with-prior-editions.html#sec-additions-and-changes-that-introduce-incompatibilities-with-prior-editions",
+  "slug": "additions-and-changes-that-introduce-incompatibilities-with-prior-editions",
+  "sections": []
+}

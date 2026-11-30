@@ -1,0 +1,320 @@
+{
+  "title": "Исторические возможности веб-браузеров",
+  "summary": "В этом приложении собраны дополнительные возможности для совместимости с ранее опубликованными веб-страницами.",
+  "details": "У требований приложения особая область применения. В частности, правила могут зависеть от строгого режима и от разбора текста как Script или Module. При чтении старого кода важно установить контекст до того, как объяснять результат.",
+  "example": {
+    "title": "Современная явная запись основания",
+    "text": "Литерал с префиксом 0o задаёт восьмеричное число по основной грамматике. Такая запись позволяет выразить намерение без зависимости от исторической формы с начальным нулём.",
+    "code": "console.log(0o10)",
+    "output": "8"
+  },
+  "clause": "B",
+  "source": "https://tc39.es/ecma262/2025/multipage/additional-ecmascript-features-for-web-browsers.html#sec-additional-ecmascript-features-for-web-browsers",
+  "slug": "additional-ecmascript-features-for-web-browsers",
+  "sections": [
+    {
+      "clause": "B.1",
+      "title": "Дополнительный синтаксис",
+      "text": "Для веб-совместимости оговорены исторические формы, в том числе отдельные комментарии, литералы и элементы регулярных выражений.",
+      "anchor": "sec-additional-syntax",
+      "entries": [
+        [
+          "B.1.1",
+          "HTML-like Comments",
+          "sec-html-like-comments"
+        ],
+        [
+          "B.1.2",
+          "Regular Expressions Patterns",
+          "sec-regular-expressions-patterns"
+        ],
+        [
+          "B.1.2.1",
+          "Static Semantics: Early Errors",
+          "sec-patterns-static-semantics-early-errors-annexb"
+        ],
+        [
+          "B.1.2.2",
+          "Static Semantics: CountLeftCapturingParensWithin and CountLeftCapturingParensBefore",
+          "sec-countleftcapturingparens-annexb"
+        ],
+        [
+          "B.1.2.3",
+          "Static Semantics: IsCharacterClass",
+          "sec-patterns-static-semantics-is-character-class-annexb"
+        ],
+        [
+          "B.1.2.4",
+          "Static Semantics: CharacterValue",
+          "sec-patterns-static-semantics-character-value-annexb"
+        ],
+        [
+          "B.1.2.5",
+          "Runtime Semantics: CompileSubpattern",
+          "sec-compilesubpattern-annexb"
+        ],
+        [
+          "B.1.2.6",
+          "Runtime Semantics: CompileAssertion",
+          "sec-compileassertion-annexb"
+        ],
+        [
+          "B.1.2.7",
+          "Runtime Semantics: CompileAtom",
+          "sec-compileatom-annexb"
+        ],
+        [
+          "B.1.2.8",
+          "Runtime Semantics: CompileToCharSet",
+          "sec-compiletocharset-annexb"
+        ],
+        [
+          "B.1.2.8.1",
+          "CharacterRangeOrUnion ( rer, A, B )",
+          "sec-runtime-semantics-characterrangeorunion-abstract-operation"
+        ],
+        [
+          "B.1.2.9",
+          "Static Semantics: ParsePattern ( patternText, u, v )",
+          "sec-parsepattern-annexb"
+        ]
+      ]
+    },
+    {
+      "clause": "B.2",
+      "title": "Дополнительные встроенные свойства",
+      "text": "Здесь перечислены оставленные для веб-совместимости свойства встроенных объектов. Наличие исторического метода не делает его предпочтительным для нового кода.",
+      "anchor": "sec-additional-built-in-properties",
+      "entries": [
+        [
+          "B.2.1",
+          "Additional Properties of the Global Object",
+          "sec-additional-properties-of-the-global-object"
+        ],
+        [
+          "B.2.1.1",
+          "escape ( string )",
+          "sec-escape-string"
+        ],
+        [
+          "B.2.1.2",
+          "unescape ( string )",
+          "sec-unescape-string"
+        ],
+        [
+          "B.2.2",
+          "Additional Properties of the String.prototype Object",
+          "sec-additional-properties-of-the-string.prototype-object"
+        ],
+        [
+          "B.2.2.1",
+          "String.prototype.substr ( start, length )",
+          "sec-string.prototype.substr"
+        ],
+        [
+          "B.2.2.2",
+          "String.prototype.anchor ( name )",
+          "sec-string.prototype.anchor"
+        ],
+        [
+          "B.2.2.2.1",
+          "CreateHTML ( string, tag, attribute, value )",
+          "sec-createhtml"
+        ],
+        [
+          "B.2.2.3",
+          "String.prototype.big ( )",
+          "sec-string.prototype.big"
+        ],
+        [
+          "B.2.2.4",
+          "String.prototype.blink ( )",
+          "sec-string.prototype.blink"
+        ],
+        [
+          "B.2.2.5",
+          "String.prototype.bold ( )",
+          "sec-string.prototype.bold"
+        ],
+        [
+          "B.2.2.6",
+          "String.prototype.fixed ( )",
+          "sec-string.prototype.fixed"
+        ],
+        [
+          "B.2.2.7",
+          "String.prototype.fontcolor ( colour )",
+          "sec-string.prototype.fontcolor"
+        ],
+        [
+          "B.2.2.8",
+          "String.prototype.fontsize ( size )",
+          "sec-string.prototype.fontsize"
+        ],
+        [
+          "B.2.2.9",
+          "String.prototype.italics ( )",
+          "sec-string.prototype.italics"
+        ],
+        [
+          "B.2.2.10",
+          "String.prototype.link ( url )",
+          "sec-string.prototype.link"
+        ],
+        [
+          "B.2.2.11",
+          "String.prototype.small ( )",
+          "sec-string.prototype.small"
+        ],
+        [
+          "B.2.2.12",
+          "String.prototype.strike ( )",
+          "sec-string.prototype.strike"
+        ],
+        [
+          "B.2.2.13",
+          "String.prototype.sub ( )",
+          "sec-string.prototype.sub"
+        ],
+        [
+          "B.2.2.14",
+          "String.prototype.sup ( )",
+          "sec-string.prototype.sup"
+        ],
+        [
+          "B.2.2.15",
+          "String.prototype.trimLeft ( )",
+          "String.prototype.trimleft"
+        ],
+        [
+          "B.2.2.16",
+          "String.prototype.trimRight ( )",
+          "String.prototype.trimright"
+        ],
+        [
+          "B.2.3",
+          "Additional Properties of the Date.prototype Object",
+          "sec-additional-properties-of-the-date.prototype-object"
+        ],
+        [
+          "B.2.3.1",
+          "Date.prototype.getYear ( )",
+          "sec-date.prototype.getyear"
+        ],
+        [
+          "B.2.3.2",
+          "Date.prototype.setYear ( year )",
+          "sec-date.prototype.setyear"
+        ],
+        [
+          "B.2.3.3",
+          "Date.prototype.toGMTString ( )",
+          "sec-date.prototype.togmtstring"
+        ],
+        [
+          "B.2.4",
+          "Additional Properties of the RegExp.prototype Object",
+          "sec-additional-properties-of-the-regexp.prototype-object"
+        ],
+        [
+          "B.2.4.1",
+          "RegExp.prototype.compile ( pattern, flags )",
+          "sec-regexp.prototype.compile"
+        ]
+      ]
+    },
+    {
+      "clause": "B.3",
+      "title": "Дополнительное поведение",
+      "text": "Приложение корректирует отдельные правила для веб-контекста, включая определённые объявления функций в блоках и взаимодействие с историческими объектами хоста.",
+      "anchor": "sec-other-additional-features",
+      "entries": [
+        [
+          "B.3.1",
+          "Labelled Function Declarations",
+          "sec-labelled-function-declarations"
+        ],
+        [
+          "B.3.2",
+          "Block-Level Function Declarations Web Legacy Compatibility Semantics",
+          "sec-block-level-function-declarations-web-legacy-compatibility-semantics"
+        ],
+        [
+          "B.3.2.1",
+          "Changes to FunctionDeclarationInstantiation",
+          "sec-web-compat-functiondeclarationinstantiation"
+        ],
+        [
+          "B.3.2.2",
+          "Changes to GlobalDeclarationInstantiation",
+          "sec-web-compat-globaldeclarationinstantiation"
+        ],
+        [
+          "B.3.2.3",
+          "Changes to EvalDeclarationInstantiation",
+          "sec-web-compat-evaldeclarationinstantiation"
+        ],
+        [
+          "B.3.2.4",
+          "Changes to Block Static Semantics: Early Errors",
+          "sec-block-duplicates-allowed-static-semantics"
+        ],
+        [
+          "B.3.2.5",
+          "Changes to switch Statement Static Semantics: Early Errors",
+          "sec-switch-duplicates-allowed-static-semantics"
+        ],
+        [
+          "B.3.2.6",
+          "Changes to BlockDeclarationInstantiation",
+          "sec-web-compat-blockdeclarationinstantiation"
+        ],
+        [
+          "B.3.3",
+          "FunctionDeclarations in IfStatement Statement Clauses",
+          "sec-functiondeclarations-in-ifstatement-statement-clauses"
+        ],
+        [
+          "B.3.4",
+          "VariableStatements in Catch Blocks",
+          "sec-variablestatements-in-catch-blocks"
+        ],
+        [
+          "B.3.5",
+          "Initializers in ForIn Statement Heads",
+          "sec-initializers-in-forin-statement-heads"
+        ],
+        [
+          "B.3.6",
+          "The [[IsHTMLDDA]] Internal Slot",
+          "sec-IsHTMLDDA-internal-slot"
+        ],
+        [
+          "B.3.6.1",
+          "Changes to ToBoolean",
+          "sec-IsHTMLDDA-internal-slot-to-boolean"
+        ],
+        [
+          "B.3.6.2",
+          "Changes to IsLooselyEqual",
+          "sec-IsHTMLDDA-internal-slot-aec"
+        ],
+        [
+          "B.3.6.3",
+          "Changes to the typeof Operator",
+          "sec-IsHTMLDDA-internal-slot-typeof"
+        ],
+        [
+          "B.3.7",
+          "Non-default behaviour in HostMakeJobCallback",
+          "sec-web-compat-host-make-job-callback"
+        ],
+        [
+          "B.3.8",
+          "Non-default behaviour in HostEnsureCanAddPrivateElement",
+          "sec-web-compat-host-ensure-can-add-private-field"
+        ]
+      ]
+    }
+  ]
+}

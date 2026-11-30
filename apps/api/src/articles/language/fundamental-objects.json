@@ -1,0 +1,849 @@
+{
+  "title": "Object, Function, Boolean, Symbol и Error",
+  "summary": "Эти встроенные объекты помогают создавать и исследовать свойства, работать с функциями, символами и исключениями.",
+  "details": "Object предоставляет операции с прототипом и дескрипторами. Function.prototype содержит call, apply и bind. Boolean при вызове возвращает примитив, а при конструировании создаёт объект. У символов есть собственная идентичность, а у ошибок — семейство конструкторов.",
+  "example": {
+    "title": "Два символа с одинаковым описанием",
+    "text": "Описание символа удобно человеку. Вызов Symbol создаёт новый символ, а Symbol.for ищет символ по ключу в глобальном реестре.",
+    "code": "console.log([Symbol(\"id\") === Symbol(\"id\"), Symbol.for(\"id\") === Symbol.for(\"id\")])",
+    "output": "[false,true]"
+  },
+  "clause": "20",
+  "source": "https://tc39.es/ecma262/2025/multipage/fundamental-objects.html#sec-fundamental-objects",
+  "slug": "fundamental-objects",
+  "sections": [
+    {
+      "clause": "20.1",
+      "title": "Object",
+      "text": "Методы Object работают с собственными ключами, дескрипторами, прототипом и возможностью дальнейших изменений объекта.",
+      "anchor": "sec-object-objects",
+      "entries": [
+        [
+          "20.1.1",
+          "The Object Constructor",
+          "sec-object-constructor"
+        ],
+        [
+          "20.1.1.1",
+          "Object ( [ value ] )",
+          "sec-object-value"
+        ],
+        [
+          "20.1.2",
+          "Properties of the Object Constructor",
+          "sec-properties-of-the-object-constructor"
+        ],
+        [
+          "20.1.2.1",
+          "Object.assign ( target, ...sources )",
+          "sec-object.assign",
+          "Копирует значения перечислимых собственных свойств источников в приёмник. Чтение и запись могут вызвать геттеры и сеттеры."
+        ],
+        [
+          "20.1.2.2",
+          "Object.create ( O, Properties )",
+          "sec-object.create",
+          "Создаёт объект с заданным прототипом. Вторым аргументом можно передать дескрипторы собственных свойств."
+        ],
+        [
+          "20.1.2.3",
+          "Object.defineProperties ( O, Properties )",
+          "sec-object.defineproperties",
+          "Определяет несколько собственных свойств по их дескрипторам."
+        ],
+        [
+          "20.1.2.3.1",
+          "ObjectDefineProperties ( O, Properties )",
+          "sec-objectdefineproperties"
+        ],
+        [
+          "20.1.2.4",
+          "Object.defineProperty ( O, P, Attributes )",
+          "sec-object.defineproperty",
+          "Создаёт или меняет собственное свойство с указанными атрибутами; при недопустимом изменении бросает исключение."
+        ],
+        [
+          "20.1.2.5",
+          "Object.entries ( O )",
+          "sec-object.entries",
+          "Возвращает пары из строкового ключа и значения для перечислимых собственных свойств."
+        ],
+        [
+          "20.1.2.6",
+          "Object.freeze ( O )",
+          "sec-object.freeze",
+          "Запрещает расширение объекта и изменение конфигурации его свойств, а собственные свойства данных делает недоступными для записи. Вложенные объекты автоматически не замораживаются."
+        ],
+        [
+          "20.1.2.7",
+          "Object.fromEntries ( iterable )",
+          "sec-object.fromentries",
+          "Создаёт обычный объект из пар ключ–значение, полученных через итератор."
+        ],
+        [
+          "20.1.2.8",
+          "Object.getOwnPropertyDescriptor ( O, P )",
+          "sec-object.getownpropertydescriptor",
+          "Возвращает дескриптор одного собственного свойства либо undefined."
+        ],
+        [
+          "20.1.2.9",
+          "Object.getOwnPropertyDescriptors ( O )",
+          "sec-object.getownpropertydescriptors",
+          "Собирает дескрипторы всех собственных строковых и символьных ключей."
+        ],
+        [
+          "20.1.2.10",
+          "Object.getOwnPropertyNames ( O )",
+          "sec-object.getownpropertynames",
+          "Возвращает все собственные строковые ключи, включая неперечислимые."
+        ],
+        [
+          "20.1.2.11",
+          "Object.getOwnPropertySymbols ( O )",
+          "sec-object.getownpropertysymbols",
+          "Возвращает собственные символьные ключи независимо от перечислимости."
+        ],
+        [
+          "20.1.2.11.1",
+          "GetOwnPropertyKeys ( O, type )",
+          "sec-getownpropertykeys"
+        ],
+        [
+          "20.1.2.12",
+          "Object.getPrototypeOf ( O )",
+          "sec-object.getprototypeof",
+          "Возвращает прототип объекта или null."
+        ],
+        [
+          "20.1.2.13",
+          "Object.groupBy ( items, callback )",
+          "sec-object.groupby",
+          "Группирует значения итерируемого источника в массивы по ключу, вычисленному функцией. Результат имеет прототип null."
+        ],
+        [
+          "20.1.2.14",
+          "Object.hasOwn ( O, P )",
+          "sec-object.hasown",
+          "Проверяет собственное свойство по ключу. Подходит в том числе объекту с прототипом null."
+        ],
+        [
+          "20.1.2.15",
+          "Object.is ( value1, value2 )",
+          "sec-object.is",
+          "Сравнивает значения через SameValue: различает знаки нуля и считает два NaN совпадающими."
+        ],
+        [
+          "20.1.2.16",
+          "Object.isExtensible ( O )",
+          "sec-object.isextensible",
+          "Проверяет, допускает ли объект добавление новых собственных свойств."
+        ],
+        [
+          "20.1.2.17",
+          "Object.isFrozen ( O )",
+          "sec-object.isfrozen",
+          "Проверяет, запрещены ли расширение объекта, переопределение его свойств и запись в собственные свойства данных."
+        ],
+        [
+          "20.1.2.18",
+          "Object.isSealed ( O )",
+          "sec-object.issealed",
+          "Проверяет, запрещены ли расширение объекта и изменение конфигурации его собственных свойств."
+        ],
+        [
+          "20.1.2.19",
+          "Object.keys ( O )",
+          "sec-object.keys",
+          "Возвращает перечислимые собственные строковые ключи."
+        ],
+        [
+          "20.1.2.20",
+          "Object.preventExtensions ( O )",
+          "sec-object.preventextensions",
+          "Запрещает добавлять собственные свойства. Допустимые изменения существующих свойств определяются их дескрипторами."
+        ],
+        [
+          "20.1.2.21",
+          "Object.prototype",
+          "sec-object.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "20.1.2.22",
+          "Object.seal ( O )",
+          "sec-object.seal",
+          "Запрещает расширение и делает собственные свойства неконфигурируемыми. Уже доступное для записи свойство данных может оставаться изменяемым."
+        ],
+        [
+          "20.1.2.23",
+          "Object.setPrototypeOf ( O, proto )",
+          "sec-object.setprototypeof",
+          "Устанавливает прототип с учётом ограничений объекта и запрета циклической цепочки у обычных объектов."
+        ],
+        [
+          "20.1.2.24",
+          "Object.values ( O )",
+          "sec-object.values",
+          "Возвращает значения перечислимых собственных строковых свойств."
+        ],
+        [
+          "20.1.3",
+          "Properties of the Object Prototype Object",
+          "sec-properties-of-the-object-prototype-object"
+        ],
+        [
+          "20.1.3.1",
+          "Object.prototype.constructor",
+          "sec-object.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "20.1.3.2",
+          "Object.prototype.hasOwnProperty ( V )",
+          "sec-object.prototype.hasownproperty",
+          "Проверяет собственное свойство получателя по переданному ключу."
+        ],
+        [
+          "20.1.3.3",
+          "Object.prototype.isPrototypeOf ( V )",
+          "sec-object.prototype.isprototypeof",
+          "Проверяет, встречается ли получатель в цепочке прототипов переданного объекта."
+        ],
+        [
+          "20.1.3.4",
+          "Object.prototype.propertyIsEnumerable ( V )",
+          "sec-object.prototype.propertyisenumerable",
+          "Проверяет, существует ли собственное свойство и установлен ли у него атрибут enumerable."
+        ],
+        [
+          "20.1.3.5",
+          "Object.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-object.prototype.tolocalestring",
+          "Возвращает текстовое представление по правилам данного типа. Доступные средства локализации зависят от реализации."
+        ],
+        [
+          "20.1.3.6",
+          "Object.prototype.toString ( )",
+          "sec-object.prototype.tostring",
+          "Формирует строковую метку вида [object …], учитывая Symbol.toStringTag."
+        ],
+        [
+          "20.1.3.7",
+          "Object.prototype.valueOf ( )",
+          "sec-object.prototype.valueof",
+          "Возвращает получателя после преобразования к объекту."
+        ],
+        [
+          "20.1.3.8",
+          "Object.prototype.__proto__",
+          "sec-object.prototype.__proto__",
+          "Историческое свойство доступа читает или пытается изменить прототип получателя."
+        ],
+        [
+          "20.1.3.8.1",
+          "get Object.prototype.__proto__",
+          "sec-get-object.prototype.__proto__",
+          "Историческое свойство доступа читает или пытается изменить прототип получателя."
+        ],
+        [
+          "20.1.3.8.2",
+          "set Object.prototype.__proto__",
+          "sec-set-object.prototype.__proto__",
+          "Историческое свойство доступа читает или пытается изменить прототип получателя."
+        ],
+        [
+          "20.1.3.9",
+          "Legacy Object.prototype Accessor Methods",
+          "sec-object.prototype-legacy-accessor-methods"
+        ],
+        [
+          "20.1.3.9.1",
+          "Object.prototype.__defineGetter__ ( P, getter )",
+          "sec-object.prototype.__defineGetter__",
+          "Создаёт перечислимое конфигурируемое свойство доступа с переданным геттером."
+        ],
+        [
+          "20.1.3.9.2",
+          "Object.prototype.__defineSetter__ ( P, setter )",
+          "sec-object.prototype.__defineSetter__",
+          "Создаёт перечислимое конфигурируемое свойство доступа с переданным сеттером."
+        ],
+        [
+          "20.1.3.9.3",
+          "Object.prototype.__lookupGetter__ ( P )",
+          "sec-object.prototype.__lookupGetter__",
+          "Ищет свойство по цепочке прототипов и возвращает его геттер, если он есть."
+        ],
+        [
+          "20.1.3.9.4",
+          "Object.prototype.__lookupSetter__ ( P )",
+          "sec-object.prototype.__lookupSetter__",
+          "Ищет свойство по цепочке прототипов и возвращает его сеттер, если он есть."
+        ],
+        [
+          "20.1.4",
+          "Properties of Object Instances",
+          "sec-properties-of-object-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "20.2",
+      "title": "Function",
+      "text": "call и apply вызывают функцию, bind создаёт связанную функцию с сохранёнными аргументами. Возможность использовать результат с new зависит от исходной функции.",
+      "anchor": "sec-function-objects",
+      "entries": [
+        [
+          "20.2.1",
+          "The Function Constructor",
+          "sec-function-constructor"
+        ],
+        [
+          "20.2.1.1",
+          "Function ( ...parameterArgs, bodyArg )",
+          "sec-function-p1-p2-pn-body"
+        ],
+        [
+          "20.2.1.1.1",
+          "CreateDynamicFunction ( constructor, newTarget, kind, parameterArgs, bodyArg )",
+          "sec-createdynamicfunction"
+        ],
+        [
+          "20.2.2",
+          "Properties of the Function Constructor",
+          "sec-properties-of-the-function-constructor"
+        ],
+        [
+          "20.2.2.1",
+          "Function.prototype",
+          "sec-function.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "20.2.3",
+          "Properties of the Function Prototype Object",
+          "sec-properties-of-the-function-prototype-object"
+        ],
+        [
+          "20.2.3.1",
+          "Function.prototype.apply ( thisArg, argArray )",
+          "sec-function.prototype.apply",
+          "Вызывает функцию с данным this и аргументами из объекта с длиной; null или undefined вместо списка означают отсутствие аргументов."
+        ],
+        [
+          "20.2.3.2",
+          "Function.prototype.bind ( thisArg, ...args )",
+          "sec-function.prototype.bind",
+          "Создаёт связанную функцию с сохранёнными this и начальными аргументами. При конструировании связанный this игнорируется."
+        ],
+        [
+          "20.2.3.3",
+          "Function.prototype.call ( thisArg, ...args )",
+          "sec-function.prototype.call",
+          "Вызывает функцию с данным this и аргументами, перечисленными по отдельности."
+        ],
+        [
+          "20.2.3.4",
+          "Function.prototype.constructor",
+          "sec-function.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "20.2.3.5",
+          "Function.prototype.toString ( )",
+          "sec-function.prototype.tostring",
+          "Возвращает строковое представление функции по правилам для её вида."
+        ],
+        [
+          "20.2.3.6",
+          "Function.prototype [ %Symbol.hasInstance% ] ( V )",
+          "sec-function.prototype-%symbol.hasinstance%",
+          "Стандартная проверка для функции ищет её prototype в цепочке прототипов проверяемого объекта с учётом правил для связанных функций."
+        ],
+        [
+          "20.2.4",
+          "Function Instances",
+          "sec-function-instances"
+        ],
+        [
+          "20.2.4.1",
+          "length",
+          "sec-function-instances-length"
+        ],
+        [
+          "20.2.4.2",
+          "name",
+          "sec-function-instances-name"
+        ],
+        [
+          "20.2.4.3",
+          "prototype",
+          "sec-function-instances-prototype"
+        ],
+        [
+          "20.2.5",
+          "HostHasSourceTextAvailable ( func )",
+          "sec-hosthassourcetextavailable"
+        ]
+      ]
+    },
+    {
+      "clause": "20.3",
+      "title": "Boolean",
+      "text": "Boolean(value) возвращает примитив после ToBoolean. new Boolean(value) создаёт объект с внутренним логическим значением; сам этот объект при проверке истинен.",
+      "anchor": "sec-boolean-objects",
+      "entries": [
+        [
+          "20.3.1",
+          "The Boolean Constructor",
+          "sec-boolean-constructor"
+        ],
+        [
+          "20.3.1.1",
+          "Boolean ( value )",
+          "sec-boolean-constructor-boolean-value"
+        ],
+        [
+          "20.3.2",
+          "Properties of the Boolean Constructor",
+          "sec-properties-of-the-boolean-constructor"
+        ],
+        [
+          "20.3.2.1",
+          "Boolean.prototype",
+          "sec-boolean.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "20.3.3",
+          "Properties of the Boolean Prototype Object",
+          "sec-properties-of-the-boolean-prototype-object"
+        ],
+        [
+          "20.3.3.1",
+          "Boolean.prototype.constructor",
+          "sec-boolean.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "20.3.3.2",
+          "Boolean.prototype.toString ( )",
+          "sec-boolean.prototype.tostring",
+          "Возвращает строку true или false для логического значения получателя."
+        ],
+        [
+          "20.3.3.3",
+          "Boolean.prototype.valueOf ( )",
+          "sec-boolean.prototype.valueof",
+          "Извлекает соответствующее примитивное значение получателя."
+        ],
+        [
+          "20.3.3.3.1",
+          "ThisBooleanValue ( value )",
+          "sec-thisbooleanvalue"
+        ],
+        [
+          "20.3.4",
+          "Properties of Boolean Instances",
+          "sec-properties-of-boolean-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "20.4",
+      "title": "Symbol",
+      "text": "Символ служит ключом свойства с собственной идентичностью. Хорошо известные символы связывают пользовательские объекты с протоколами языка.",
+      "anchor": "sec-symbol-objects",
+      "entries": [
+        [
+          "20.4.1",
+          "The Symbol Constructor",
+          "sec-symbol-constructor"
+        ],
+        [
+          "20.4.1.1",
+          "Symbol ( [ description ] )",
+          "sec-symbol-description"
+        ],
+        [
+          "20.4.2",
+          "Properties of the Symbol Constructor",
+          "sec-properties-of-the-symbol-constructor"
+        ],
+        [
+          "20.4.2.1",
+          "Symbol.asyncIterator",
+          "sec-symbol.asynciterator",
+          "Ключ метода получения асинхронного итератора."
+        ],
+        [
+          "20.4.2.2",
+          "Symbol.for ( key )",
+          "sec-symbol.for",
+          "Возвращает символ из глобального реестра по строковому ключу, создавая его при первом обращении."
+        ],
+        [
+          "20.4.2.3",
+          "Symbol.hasInstance",
+          "sec-symbol.hasinstance",
+          "Ключ метода, который может определять результат проверки instanceof."
+        ],
+        [
+          "20.4.2.4",
+          "Symbol.isConcatSpreadable",
+          "sec-symbol.isconcatspreadable",
+          "Ключ свойства, управляющего разворачиванием объекта в Array.prototype.concat."
+        ],
+        [
+          "20.4.2.5",
+          "Symbol.iterator",
+          "sec-symbol.iterator",
+          "Ключ метода получения итератора, используемого в том числе for…of и разворотом итерируемого источника."
+        ],
+        [
+          "20.4.2.6",
+          "Symbol.keyFor ( sym )",
+          "sec-symbol.keyfor",
+          "Находит строковый ключ зарегистрированного символа. Для символа вне реестра возвращает undefined."
+        ],
+        [
+          "20.4.2.7",
+          "Symbol.match",
+          "sec-symbol.match",
+          "Ключ метода сопоставления строки с шаблоном; значение свойства также участвует в распознавании RegExp."
+        ],
+        [
+          "20.4.2.8",
+          "Symbol.matchAll",
+          "sec-symbol.matchall",
+          "Ключ метода получения итератора всех совпадений шаблона."
+        ],
+        [
+          "20.4.2.9",
+          "Symbol.prototype",
+          "sec-symbol.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "20.4.2.10",
+          "Symbol.replace",
+          "sec-symbol.replace",
+          "Ключ метода замены совпадений в строке."
+        ],
+        [
+          "20.4.2.11",
+          "Symbol.search",
+          "sec-symbol.search",
+          "Ключ метода поиска шаблона в строке."
+        ],
+        [
+          "20.4.2.12",
+          "Symbol.species",
+          "sec-symbol.species",
+          "Ключ свойства, с помощью которого некоторые методы выбирают конструктор производного результата."
+        ],
+        [
+          "20.4.2.13",
+          "Symbol.split",
+          "sec-symbol.split",
+          "Ключ метода разбиения строки по шаблону."
+        ],
+        [
+          "20.4.2.14",
+          "Symbol.toPrimitive",
+          "sec-symbol.toprimitive",
+          "Ключ метода преобразования объекта в примитив с подсказкой о предпочтительном типе."
+        ],
+        [
+          "20.4.2.15",
+          "Symbol.toStringTag",
+          "sec-symbol.tostringtag",
+          "Ключ свойства с именем типа для Object.prototype.toString."
+        ],
+        [
+          "20.4.2.16",
+          "Symbol.unscopables",
+          "sec-symbol.unscopables",
+          "Ключ свойства, определяющего имена, исключённые из поиска внутри with."
+        ],
+        [
+          "20.4.3",
+          "Properties of the Symbol Prototype Object",
+          "sec-properties-of-the-symbol-prototype-object"
+        ],
+        [
+          "20.4.3.1",
+          "Symbol.prototype.constructor",
+          "sec-symbol.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "20.4.3.2",
+          "get Symbol.prototype.description",
+          "sec-symbol.prototype.description",
+          "Возвращает описание символа или undefined, если описание не было задано."
+        ],
+        [
+          "20.4.3.3",
+          "Symbol.prototype.toString ( )",
+          "sec-symbol.prototype.tostring",
+          "Возвращает описательную строку символа."
+        ],
+        [
+          "20.4.3.3.1",
+          "SymbolDescriptiveString ( sym )",
+          "sec-symboldescriptivestring"
+        ],
+        [
+          "20.4.3.4",
+          "Symbol.prototype.valueOf ( )",
+          "sec-symbol.prototype.valueof",
+          "Извлекает соответствующее примитивное значение получателя."
+        ],
+        [
+          "20.4.3.4.1",
+          "ThisSymbolValue ( value )",
+          "sec-thissymbolvalue"
+        ],
+        [
+          "20.4.3.5",
+          "Symbol.prototype [ %Symbol.toPrimitive% ] ( hint )",
+          "sec-symbol.prototype-%symbol.toprimitive%",
+          "Извлекает примитивный символ из получателя."
+        ],
+        [
+          "20.4.3.6",
+          "Symbol.prototype [ %Symbol.toStringTag% ]",
+          "sec-symbol.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "20.4.4",
+          "Properties of Symbol Instances",
+          "sec-properties-of-symbol-instances"
+        ],
+        [
+          "20.4.5",
+          "Abstract Operations for Symbols",
+          "sec-abstract-operations-for-symbols"
+        ],
+        [
+          "20.4.5.1",
+          "KeyForSymbol ( sym )",
+          "sec-keyforsymbol"
+        ]
+      ]
+    },
+    {
+      "clause": "20.5",
+      "title": "Ошибки",
+      "text": "Семейство Error включает специализированные типы, например TypeError и RangeError. Свойства объекта ошибки и само действие throw описываются раздельно.",
+      "anchor": "sec-error-objects",
+      "entries": [
+        [
+          "20.5.1",
+          "The Error Constructor",
+          "sec-error-constructor"
+        ],
+        [
+          "20.5.1.1",
+          "Error ( message [ , options ] )",
+          "sec-error-message"
+        ],
+        [
+          "20.5.2",
+          "Properties of the Error Constructor",
+          "sec-properties-of-the-error-constructor"
+        ],
+        [
+          "20.5.2.1",
+          "Error.prototype",
+          "sec-error.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "20.5.3",
+          "Properties of the Error Prototype Object",
+          "sec-properties-of-the-error-prototype-object"
+        ],
+        [
+          "20.5.3.1",
+          "Error.prototype.constructor",
+          "sec-error.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "20.5.3.2",
+          "Error.prototype.message",
+          "sec-error.prototype.message",
+          "Исходное значение — пустая строка."
+        ],
+        [
+          "20.5.3.3",
+          "Error.prototype.name",
+          "sec-error.prototype.name",
+          "Исходное значение — строка Error."
+        ],
+        [
+          "20.5.3.4",
+          "Error.prototype.toString ( )",
+          "sec-error.prototype.tostring",
+          "Соединяет имя и сообщение ошибки по правилам метода."
+        ],
+        [
+          "20.5.4",
+          "Properties of Error Instances",
+          "sec-properties-of-error-instances"
+        ],
+        [
+          "20.5.5",
+          "Native Error Types Used in This Standard",
+          "sec-native-error-types-used-in-this-standard"
+        ],
+        [
+          "20.5.5.1",
+          "EvalError",
+          "sec-native-error-types-used-in-this-standard-evalerror"
+        ],
+        [
+          "20.5.5.2",
+          "RangeError",
+          "sec-native-error-types-used-in-this-standard-rangeerror"
+        ],
+        [
+          "20.5.5.3",
+          "ReferenceError",
+          "sec-native-error-types-used-in-this-standard-referenceerror"
+        ],
+        [
+          "20.5.5.4",
+          "SyntaxError",
+          "sec-native-error-types-used-in-this-standard-syntaxerror"
+        ],
+        [
+          "20.5.5.5",
+          "TypeError",
+          "sec-native-error-types-used-in-this-standard-typeerror"
+        ],
+        [
+          "20.5.5.6",
+          "URIError",
+          "sec-native-error-types-used-in-this-standard-urierror"
+        ],
+        [
+          "20.5.6",
+          "NativeError Object Structure",
+          "sec-nativeerror-object-structure"
+        ],
+        [
+          "20.5.6.1",
+          "The NativeError Constructors",
+          "sec-nativeerror-constructors"
+        ],
+        [
+          "20.5.6.1.1",
+          "NativeError ( message [ , options ] )",
+          "sec-nativeerror"
+        ],
+        [
+          "20.5.6.2",
+          "Properties of the NativeError Constructors",
+          "sec-properties-of-the-nativeerror-constructors"
+        ],
+        [
+          "20.5.6.2.1",
+          "NativeError.prototype",
+          "sec-nativeerror.prototype"
+        ],
+        [
+          "20.5.6.3",
+          "Properties of the NativeError Prototype Objects",
+          "sec-properties-of-the-nativeerror-prototype-objects"
+        ],
+        [
+          "20.5.6.3.1",
+          "NativeError.prototype.constructor",
+          "sec-nativeerror.prototype.constructor"
+        ],
+        [
+          "20.5.6.3.2",
+          "NativeError.prototype.message",
+          "sec-nativeerror.prototype.message"
+        ],
+        [
+          "20.5.6.3.3",
+          "NativeError.prototype.name",
+          "sec-nativeerror.prototype.name"
+        ],
+        [
+          "20.5.6.4",
+          "Properties of NativeError Instances",
+          "sec-properties-of-nativeerror-instances"
+        ],
+        [
+          "20.5.7",
+          "AggregateError Objects",
+          "sec-aggregate-error-objects"
+        ],
+        [
+          "20.5.7.1",
+          "The AggregateError Constructor",
+          "sec-aggregate-error-constructor"
+        ],
+        [
+          "20.5.7.1.1",
+          "AggregateError ( errors, message [ , options ] )",
+          "sec-aggregate-error"
+        ],
+        [
+          "20.5.7.2",
+          "Properties of the AggregateError Constructor",
+          "sec-properties-of-the-aggregate-error-constructors"
+        ],
+        [
+          "20.5.7.2.1",
+          "AggregateError.prototype",
+          "sec-aggregate-error.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "20.5.7.3",
+          "Properties of the AggregateError Prototype Object",
+          "sec-properties-of-the-aggregate-error-prototype-objects"
+        ],
+        [
+          "20.5.7.3.1",
+          "AggregateError.prototype.constructor",
+          "sec-aggregate-error.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "20.5.7.3.2",
+          "AggregateError.prototype.message",
+          "sec-aggregate-error.prototype.message"
+        ],
+        [
+          "20.5.7.3.3",
+          "AggregateError.prototype.name",
+          "sec-aggregate-error.prototype.name"
+        ],
+        [
+          "20.5.7.4",
+          "Properties of AggregateError Instances",
+          "sec-properties-of-aggregate-error-instances"
+        ],
+        [
+          "20.5.8",
+          "Abstract Operations for Error Objects",
+          "sec-abstract-operations-for-error-objects"
+        ],
+        [
+          "20.5.8.1",
+          "InstallErrorCause ( O, options )",
+          "sec-installerrorcause"
+        ]
+      ]
+    }
+  ]
+}

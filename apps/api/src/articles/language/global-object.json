@@ -1,0 +1,383 @@
+{
+  "title": "Глобальный объект",
+  "summary": "Глобальный объект предоставляет встроенные функции, конструкторы и значения. Обращение к глобальному имени также зависит от устройства глобального окружения.",
+  "details": "Сюда относятся undefined, NaN, Infinity, globalThis, eval, parseInt и функции преобразования URI. Глобальная функция isNaN сначала преобразует аргумент к числу. У Number.isNaN другое условие проверки.",
+  "example": {
+    "title": "Две проверки на NaN",
+    "text": "Глобальная isNaN получает NaN после преобразования строки. Number.isNaN для того же аргумента сразу возвращает false, поскольку передана строка.",
+    "code": "console.log([isNaN(\"abc\"), Number.isNaN(\"abc\"), Number.isNaN(NaN)])",
+    "output": "[true,false,true]"
+  },
+  "clause": "19",
+  "source": "https://tc39.es/ecma262/2025/multipage/global-object.html#sec-global-object",
+  "slug": "global-object",
+  "sections": [
+    {
+      "clause": "19.1",
+      "title": "Глобальные значения",
+      "text": "Infinity, NaN и undefined являются свойствами глобального объекта с заданными дескрипторами. globalThis даёт доступ к глобальному значению this.",
+      "anchor": "sec-value-properties-of-the-global-object",
+      "entries": [
+        [
+          "19.1.1",
+          "globalThis",
+          "sec-globalthis"
+        ],
+        [
+          "19.1.2",
+          "Infinity",
+          "sec-value-properties-of-the-global-object-infinity"
+        ],
+        [
+          "19.1.3",
+          "NaN",
+          "sec-value-properties-of-the-global-object-nan"
+        ],
+        [
+          "19.1.4",
+          "undefined",
+          "sec-undefined"
+        ]
+      ]
+    },
+    {
+      "clause": "19.2",
+      "title": "Глобальные функции",
+      "text": "Здесь определены eval, разбор чисел, числовые проверки, кодирование и декодирование URI. Каждая функция имеет собственные правила приведения входа.",
+      "anchor": "sec-function-properties-of-the-global-object",
+      "entries": [
+        [
+          "19.2.1",
+          "eval ( x )",
+          "sec-eval-x",
+          "Разбирает и выполняет строку как код. При прямом и непрямом вызове различаются доступные привязки."
+        ],
+        [
+          "19.2.1.1",
+          "PerformEval ( x, strictCaller, direct )",
+          "sec-performeval"
+        ],
+        [
+          "19.2.1.2",
+          "HostEnsureCanCompileStrings ( calleeRealm, parameterStrings, bodyString, direct )",
+          "sec-hostensurecancompilestrings"
+        ],
+        [
+          "19.2.1.3",
+          "EvalDeclarationInstantiation ( body, varEnv, lexEnv, privateEnv, strict )",
+          "sec-evaldeclarationinstantiation"
+        ],
+        [
+          "19.2.2",
+          "isFinite ( number )",
+          "sec-isfinite-number",
+          "Преобразует аргумент к Number и проверяет, что получилось конечное число."
+        ],
+        [
+          "19.2.3",
+          "isNaN ( number )",
+          "sec-isnan-number",
+          "Преобразует аргумент к Number и проверяет, получено ли NaN."
+        ],
+        [
+          "19.2.4",
+          "parseFloat ( string )",
+          "sec-parsefloat-string",
+          "Читает начальную допустимую запись десятичного числа в строке."
+        ],
+        [
+          "19.2.5",
+          "parseInt ( string, radix )",
+          "sec-parseint-string-radix",
+          "Читает целое по цифрам выбранного основания до первого недопустимого символа."
+        ],
+        [
+          "19.2.6",
+          "URI Handling Functions",
+          "sec-uri-handling-functions"
+        ],
+        [
+          "19.2.6.1",
+          "decodeURI ( encodedURI )",
+          "sec-decodeuri-encodeduri"
+        ],
+        [
+          "19.2.6.2",
+          "decodeURIComponent ( encodedURIComponent )",
+          "sec-decodeuricomponent-encodeduricomponent"
+        ],
+        [
+          "19.2.6.3",
+          "encodeURI ( uri )",
+          "sec-encodeuri-uri"
+        ],
+        [
+          "19.2.6.4",
+          "encodeURIComponent ( uriComponent )",
+          "sec-encodeuricomponent-uricomponent"
+        ],
+        [
+          "19.2.6.5",
+          "Encode ( string, extraUnescaped )",
+          "sec-encode"
+        ],
+        [
+          "19.2.6.6",
+          "Decode ( string, preserveEscapeSet )",
+          "sec-decode"
+        ],
+        [
+          "19.2.6.7",
+          "ParseHexOctet ( string, position )",
+          "sec-parsehexoctet"
+        ]
+      ]
+    },
+    {
+      "clause": "19.3",
+      "title": "Глобальные конструкторы",
+      "text": "Стандарт задаёт, какие встроенные конструкторы доступны через глобальные свойства, и отсылает к алгоритмам соответствующих объектов.",
+      "anchor": "sec-constructor-properties-of-the-global-object",
+      "entries": [
+        [
+          "19.3.1",
+          "AggregateError ( . . . )",
+          "sec-constructor-properties-of-the-global-object-aggregate-error"
+        ],
+        [
+          "19.3.2",
+          "Array ( . . . )",
+          "sec-constructor-properties-of-the-global-object-array"
+        ],
+        [
+          "19.3.3",
+          "ArrayBuffer ( . . . )",
+          "sec-constructor-properties-of-the-global-object-arraybuffer"
+        ],
+        [
+          "19.3.4",
+          "BigInt ( . . . )",
+          "sec-constructor-properties-of-the-global-object-bigint"
+        ],
+        [
+          "19.3.5",
+          "BigInt64Array ( . . . )",
+          "sec-constructor-properties-of-the-global-object-bigint64array"
+        ],
+        [
+          "19.3.6",
+          "BigUint64Array ( . . . )",
+          "sec-constructor-properties-of-the-global-object-biguint64array"
+        ],
+        [
+          "19.3.7",
+          "Boolean ( . . . )",
+          "sec-constructor-properties-of-the-global-object-boolean"
+        ],
+        [
+          "19.3.8",
+          "DataView ( . . . )",
+          "sec-constructor-properties-of-the-global-object-dataview"
+        ],
+        [
+          "19.3.9",
+          "Date ( . . . )",
+          "sec-constructor-properties-of-the-global-object-date"
+        ],
+        [
+          "19.3.10",
+          "Error ( . . . )",
+          "sec-constructor-properties-of-the-global-object-error"
+        ],
+        [
+          "19.3.11",
+          "EvalError ( . . . )",
+          "sec-constructor-properties-of-the-global-object-evalerror"
+        ],
+        [
+          "19.3.12",
+          "FinalizationRegistry ( . . . )",
+          "sec-constructor-properties-of-the-global-object-finalization-registry"
+        ],
+        [
+          "19.3.13",
+          "Float16Array ( . . . )",
+          "sec-float16array"
+        ],
+        [
+          "19.3.14",
+          "Float32Array ( . . . )",
+          "sec-float32array"
+        ],
+        [
+          "19.3.15",
+          "Float64Array ( . . . )",
+          "sec-float64array"
+        ],
+        [
+          "19.3.16",
+          "Function ( . . . )",
+          "sec-constructor-properties-of-the-global-object-function"
+        ],
+        [
+          "19.3.17",
+          "Int8Array ( . . . )",
+          "sec-int8array"
+        ],
+        [
+          "19.3.18",
+          "Int16Array ( . . . )",
+          "sec-int16array"
+        ],
+        [
+          "19.3.19",
+          "Int32Array ( . . . )",
+          "sec-int32array"
+        ],
+        [
+          "19.3.20",
+          "Iterator ( . . . )",
+          "sec-constructor-properties-of-the-global-object-iterator"
+        ],
+        [
+          "19.3.21",
+          "Map ( . . . )",
+          "sec-map"
+        ],
+        [
+          "19.3.22",
+          "Number ( . . . )",
+          "sec-constructor-properties-of-the-global-object-number"
+        ],
+        [
+          "19.3.23",
+          "Object ( . . . )",
+          "sec-constructor-properties-of-the-global-object-object"
+        ],
+        [
+          "19.3.24",
+          "Promise ( . . . )",
+          "sec-constructor-properties-of-the-global-object-promise"
+        ],
+        [
+          "19.3.25",
+          "Proxy ( . . . )",
+          "sec-constructor-properties-of-the-global-object-proxy"
+        ],
+        [
+          "19.3.26",
+          "RangeError ( . . . )",
+          "sec-constructor-properties-of-the-global-object-rangeerror"
+        ],
+        [
+          "19.3.27",
+          "ReferenceError ( . . . )",
+          "sec-constructor-properties-of-the-global-object-referenceerror"
+        ],
+        [
+          "19.3.28",
+          "RegExp ( . . . )",
+          "sec-constructor-properties-of-the-global-object-regexp"
+        ],
+        [
+          "19.3.29",
+          "Set ( . . . )",
+          "sec-set"
+        ],
+        [
+          "19.3.30",
+          "SharedArrayBuffer ( . . . )",
+          "sec-constructor-properties-of-the-global-object-sharedarraybuffer"
+        ],
+        [
+          "19.3.31",
+          "String ( . . . )",
+          "sec-constructor-properties-of-the-global-object-string"
+        ],
+        [
+          "19.3.32",
+          "Symbol ( . . . )",
+          "sec-constructor-properties-of-the-global-object-symbol"
+        ],
+        [
+          "19.3.33",
+          "SyntaxError ( . . . )",
+          "sec-constructor-properties-of-the-global-object-syntaxerror"
+        ],
+        [
+          "19.3.34",
+          "TypeError ( . . . )",
+          "sec-constructor-properties-of-the-global-object-typeerror"
+        ],
+        [
+          "19.3.35",
+          "Uint8Array ( . . . )",
+          "sec-uint8array"
+        ],
+        [
+          "19.3.36",
+          "Uint8ClampedArray ( . . . )",
+          "sec-uint8clampedarray"
+        ],
+        [
+          "19.3.37",
+          "Uint16Array ( . . . )",
+          "sec-uint16array"
+        ],
+        [
+          "19.3.38",
+          "Uint32Array ( . . . )",
+          "sec-uint32array"
+        ],
+        [
+          "19.3.39",
+          "URIError ( . . . )",
+          "sec-constructor-properties-of-the-global-object-urierror"
+        ],
+        [
+          "19.3.40",
+          "WeakMap ( . . . )",
+          "sec-constructor-properties-of-the-global-object-weakmap"
+        ],
+        [
+          "19.3.41",
+          "WeakRef ( . . . )",
+          "sec-constructor-properties-of-the-global-object-weakref"
+        ],
+        [
+          "19.3.42",
+          "WeakSet ( . . . )",
+          "sec-constructor-properties-of-the-global-object-weakset"
+        ]
+      ]
+    },
+    {
+      "clause": "19.4",
+      "title": "Прочие глобальные свойства",
+      "text": "Math, JSON, Reflect и Atomics предоставляют группы операций через объекты с методами.",
+      "anchor": "sec-other-properties-of-the-global-object",
+      "entries": [
+        [
+          "19.4.1",
+          "Atomics",
+          "sec-atomics"
+        ],
+        [
+          "19.4.2",
+          "JSON",
+          "sec-json"
+        ],
+        [
+          "19.4.3",
+          "Math",
+          "sec-math"
+        ],
+        [
+          "19.4.4",
+          "Reflect",
+          "sec-reflect"
+        ]
+      ]
+    }
+  ]
+}

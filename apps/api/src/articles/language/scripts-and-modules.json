@@ -1,0 +1,362 @@
+{
+  "title": "Скрипты и модули",
+  "summary": "У скриптов и модулей разные правила разбора, связывания имён и выполнения. Модуль выполняется в строгом режиме.",
+  "details": "Модули связываются до вычисления их тел. Именованный импорт наблюдает текущую экспортируемую привязку. Циклические зависимости допустимы, но чтение ещё не инициализированного лексического имени может привести к ReferenceError. Загрузку и поиск модулей обеспечивает хост.",
+  "example": {
+    "title": "Строгий режим и вызов функции",
+    "text": "Строгая обычная функция при отдельном вызове получает undefined в качестве this. Для воспроизведения этого правила в редакторе строгий режим указан явно; в модуле он действует автоматически.",
+    "code": "function receiver() {\n  \"use strict\"\n  return this\n}\nconsole.log(receiver() === undefined)",
+    "output": "true"
+  },
+  "clause": "16",
+  "source": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-scripts-and-modules.html#sec-ecmascript-language-scripts-and-modules",
+  "slug": "scripts-and-modules",
+  "sections": [
+    {
+      "clause": "16.1",
+      "title": "Скрипты",
+      "text": "Перед вычислением скрипт разбирается и подготавливает глобальные объявления. Конфликты объявлений способны помешать выполнению тела.",
+      "anchor": "sec-scripts",
+      "entries": [
+        [
+          "16.1.1",
+          "Static Semantics: Early Errors",
+          "sec-scripts-static-semantics-early-errors"
+        ],
+        [
+          "16.1.2",
+          "Static Semantics: ScriptIsStrict",
+          "sec-scriptisstrict"
+        ],
+        [
+          "16.1.3",
+          "Runtime Semantics: Evaluation",
+          "sec-script-semantics-runtime-semantics-evaluation"
+        ],
+        [
+          "16.1.4",
+          "Script Records",
+          "sec-script-records"
+        ],
+        [
+          "16.1.5",
+          "ParseScript ( sourceText, realm, hostDefined )",
+          "sec-parse-script"
+        ],
+        [
+          "16.1.6",
+          "ScriptEvaluation ( scriptRecord )",
+          "sec-runtime-semantics-scriptevaluation"
+        ],
+        [
+          "16.1.7",
+          "GlobalDeclarationInstantiation ( script, env )",
+          "sec-globaldeclarationinstantiation"
+        ]
+      ]
+    },
+    {
+      "clause": "16.2",
+      "title": "Модули",
+      "text": "Запись модуля хранит зависимости и экспортируемые привязки. Связывание предшествует вычислению; зависимости с top-level await могут отсрочить завершение.",
+      "anchor": "sec-modules",
+      "entries": [
+        [
+          "16.2.1",
+          "Module Semantics",
+          "sec-module-semantics"
+        ],
+        [
+          "16.2.1.1",
+          "Static Semantics: Early Errors",
+          "sec-module-semantics-static-semantics-early-errors"
+        ],
+        [
+          "16.2.1.2",
+          "Static Semantics: ImportedLocalNames ( importEntries )",
+          "sec-importedlocalnames"
+        ],
+        [
+          "16.2.1.3",
+          "ModuleRequest Records",
+          "sec-modulerequest-record"
+        ],
+        [
+          "16.2.1.3.1",
+          "ModuleRequestsEqual ( left, right )",
+          "sec-ModuleRequestsEqual"
+        ],
+        [
+          "16.2.1.4",
+          "Static Semantics: ModuleRequests",
+          "sec-static-semantics-modulerequests"
+        ],
+        [
+          "16.2.1.5",
+          "Abstract Module Records",
+          "sec-abstract-module-records"
+        ],
+        [
+          "16.2.1.6",
+          "Cyclic Module Records",
+          "sec-cyclic-module-records"
+        ],
+        [
+          "16.2.1.6.1",
+          "Implementation of Module Record Abstract Methods",
+          "sec-cyclic-module-record-module-record-methods"
+        ],
+        [
+          "16.2.1.6.1.1",
+          "LoadRequestedModules ( [ hostDefined ] )",
+          "sec-LoadRequestedModules"
+        ],
+        [
+          "16.2.1.6.1.1.1",
+          "InnerModuleLoading ( state, module )",
+          "sec-InnerModuleLoading"
+        ],
+        [
+          "16.2.1.6.1.1.2",
+          "ContinueModuleLoading ( state, moduleCompletion )",
+          "sec-ContinueModuleLoading"
+        ],
+        [
+          "16.2.1.6.1.2",
+          "Link ( )",
+          "sec-moduledeclarationlinking"
+        ],
+        [
+          "16.2.1.6.1.2.1",
+          "InnerModuleLinking ( module, stack, index )",
+          "sec-InnerModuleLinking"
+        ],
+        [
+          "16.2.1.6.1.3",
+          "Evaluate ( )",
+          "sec-moduleevaluation"
+        ],
+        [
+          "16.2.1.6.1.3.1",
+          "InnerModuleEvaluation ( module, stack, index )",
+          "sec-innermoduleevaluation"
+        ],
+        [
+          "16.2.1.6.1.3.2",
+          "ExecuteAsyncModule ( module )",
+          "sec-execute-async-module"
+        ],
+        [
+          "16.2.1.6.1.3.3",
+          "GatherAvailableAncestors ( module, execList )",
+          "sec-gather-available-ancestors"
+        ],
+        [
+          "16.2.1.6.1.3.4",
+          "AsyncModuleExecutionFulfilled ( module )",
+          "sec-async-module-execution-fulfilled"
+        ],
+        [
+          "16.2.1.6.1.3.5",
+          "AsyncModuleExecutionRejected ( module, error )",
+          "sec-async-module-execution-rejected"
+        ],
+        [
+          "16.2.1.6.2",
+          "Example Cyclic Module Record Graphs",
+          "sec-example-cyclic-module-record-graphs"
+        ],
+        [
+          "16.2.1.7",
+          "Source Text Module Records",
+          "sec-source-text-module-records"
+        ],
+        [
+          "16.2.1.7.1",
+          "ParseModule ( sourceText, realm, hostDefined )",
+          "sec-parsemodule"
+        ],
+        [
+          "16.2.1.7.2",
+          "Implementation of Module Record Abstract Methods",
+          "sec-source-text-module-record-module-record-methods"
+        ],
+        [
+          "16.2.1.7.2.1",
+          "GetExportedNames ( [ exportStarSet ] )",
+          "sec-getexportednames"
+        ],
+        [
+          "16.2.1.7.2.2",
+          "ResolveExport ( exportName [ , resolveSet ] )",
+          "sec-resolveexport"
+        ],
+        [
+          "16.2.1.7.3",
+          "Implementation of Cyclic Module Record Abstract Methods",
+          "sec-source-text-module-record-cyclic-module-record-methods"
+        ],
+        [
+          "16.2.1.7.3.1",
+          "InitializeEnvironment ( )",
+          "sec-source-text-module-record-initialize-environment"
+        ],
+        [
+          "16.2.1.7.3.2",
+          "ExecuteModule ( [ capability ] )",
+          "sec-source-text-module-record-execute-module"
+        ],
+        [
+          "16.2.1.8",
+          "Synthetic Module Records",
+          "sec-synthetic-module-records"
+        ],
+        [
+          "16.2.1.8.1",
+          "CreateDefaultExportSyntheticModule ( defaultExport )",
+          "sec-create-default-export-synthetic-module"
+        ],
+        [
+          "16.2.1.8.2",
+          "ParseJSONModule ( source )",
+          "sec-parse-json-module"
+        ],
+        [
+          "16.2.1.8.3",
+          "SetSyntheticModuleExport ( module, exportName, exportValue )",
+          "sec-setsyntheticmoduleexport"
+        ],
+        [
+          "16.2.1.8.4",
+          "Implementation of Module Record Abstract Methods",
+          "sec-smr-module-record-methods"
+        ],
+        [
+          "16.2.1.8.4.1",
+          "LoadRequestedModules ( )",
+          "sec-smr-LoadRequestedModules"
+        ],
+        [
+          "16.2.1.8.4.2",
+          "GetExportedNames ( )",
+          "sec-smr-getexportednames"
+        ],
+        [
+          "16.2.1.8.4.3",
+          "ResolveExport ( exportName )",
+          "sec-smr-resolveexport"
+        ],
+        [
+          "16.2.1.8.4.4",
+          "Link ( )",
+          "sec-smr-Link"
+        ],
+        [
+          "16.2.1.8.4.5",
+          "Evaluate ( )",
+          "sec-smr-Evaluate"
+        ],
+        [
+          "16.2.1.9",
+          "GetImportedModule ( referrer, request )",
+          "sec-GetImportedModule"
+        ],
+        [
+          "16.2.1.10",
+          "HostLoadImportedModule ( referrer, moduleRequest, hostDefined, payload )",
+          "sec-HostLoadImportedModule"
+        ],
+        [
+          "16.2.1.11",
+          "FinishLoadingImportedModule ( referrer, moduleRequest, payload, result )",
+          "sec-FinishLoadingImportedModule"
+        ],
+        [
+          "16.2.1.12",
+          "AllImportAttributesSupported ( attributes )",
+          "sec-AllImportAttributesSupported"
+        ],
+        [
+          "16.2.1.12.1",
+          "HostGetSupportedImportAttributes ( )",
+          "sec-hostgetsupportedimportattributes"
+        ],
+        [
+          "16.2.1.13",
+          "GetModuleNamespace ( module )",
+          "sec-getmodulenamespace"
+        ],
+        [
+          "16.2.1.14",
+          "Runtime Semantics: Evaluation",
+          "sec-module-semantics-runtime-semantics-evaluation"
+        ],
+        [
+          "16.2.2",
+          "Imports",
+          "sec-imports"
+        ],
+        [
+          "16.2.2.1",
+          "Static Semantics: Early Errors",
+          "sec-imports-static-semantics-early-errors"
+        ],
+        [
+          "16.2.2.2",
+          "Static Semantics: ImportEntries",
+          "sec-static-semantics-importentries"
+        ],
+        [
+          "16.2.2.3",
+          "Static Semantics: ImportEntriesForModule",
+          "sec-static-semantics-importentriesformodule"
+        ],
+        [
+          "16.2.2.4",
+          "Static Semantics: WithClauseToAttributes",
+          "sec-withclausetoattributes"
+        ],
+        [
+          "16.2.3",
+          "Exports",
+          "sec-exports"
+        ],
+        [
+          "16.2.3.1",
+          "Static Semantics: Early Errors",
+          "sec-exports-static-semantics-early-errors"
+        ],
+        [
+          "16.2.3.2",
+          "Static Semantics: ExportedBindings",
+          "sec-static-semantics-exportedbindings"
+        ],
+        [
+          "16.2.3.3",
+          "Static Semantics: ExportedNames",
+          "sec-static-semantics-exportednames"
+        ],
+        [
+          "16.2.3.4",
+          "Static Semantics: ExportEntries",
+          "sec-static-semantics-exportentries"
+        ],
+        [
+          "16.2.3.5",
+          "Static Semantics: ExportEntriesForModule",
+          "sec-static-semantics-exportentriesformodule"
+        ],
+        [
+          "16.2.3.6",
+          "Static Semantics: ReferencedBindings",
+          "sec-static-semantics-referencedbindings"
+        ],
+        [
+          "16.2.3.7",
+          "Runtime Semantics: Evaluation",
+          "sec-exports-runtime-semantics-evaluation"
+        ]
+      ]
+    }
+  ]
+}

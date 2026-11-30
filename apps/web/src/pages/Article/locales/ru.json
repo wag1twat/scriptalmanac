@@ -13,7 +13,7 @@
   "error": "Не удалось загрузить статью.",
   "missing": "Статья не найдена",
   "retry": "Повторить",
-  "language": "JavaScript",
+  "language": "Язык JavaScript",
   "edition": "ECMAScript 2025",
   "edit": "Редактировать",
   "editor": "Код примера",
@@ -27,5 +27,8 @@
   "timeout": "Превышено время выполнения.",
   "outputLimit": "Достигнут лимит вывода.",
   "sourceLimit": "Код слишком длинный.",
-  "runnerError": "Не удалось выполнить пример."
+  "runnerError": "Не удалось выполнить пример.",
+  "overview": "О разделе",
+  "topics": "Темы раздела",
+  "clauses": "Пункты ECMA-262"
 }

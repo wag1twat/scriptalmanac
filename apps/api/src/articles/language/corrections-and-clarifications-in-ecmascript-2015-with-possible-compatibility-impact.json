@@ -1,0 +1,15 @@
+{
+  "title": "Совместимость при переходе на ECMAScript 2015",
+  "summary": "Приложение перечисляет уточнения редакции 2015 года, которые могли изменить наблюдаемое поведение прежних программ.",
+  "details": "При разборе исторического случая сравнивайте конкретную операцию в двух редакциях. Например, изменение обработки примитивных аргументов у ряда функций Object влияет на то, вернётся ли обычное значение или возникнет исключение.",
+  "example": {
+    "title": "Собственные ключи строки",
+    "text": "В современной редакции Object.keys принимает строку и возвращает имена её перечислимых индексных свойств.",
+    "code": "console.log(Object.keys(\"ab\"))",
+    "output": "[\"0\",\"1\"]"
+  },
+  "clause": "E",
+  "source": "https://tc39.es/ecma262/2025/multipage/corrections-and-clarifications-in-ecmascript-2015-with-possible-compatibility-impact.html#sec-corrections-and-clarifications-in-ecmascript-2015-with-possible-compatibility-impact",
+  "slug": "corrections-and-clarifications-in-ecmascript-2015-with-possible-compatibility-impact",
+  "sections": []
+}

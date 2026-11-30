@@ -1,0 +1,198 @@
+{
+  "title": "Как смысл выражения зависит от синтаксиса",
+  "summary": "Некоторые операции стандарт связывает с конкретным правилом грамматики. Так определяются вычисление выражений, поиск объявленных имён и вывод имени функции.",
+  "details": "При обработке программы часть вопросов можно решить до запуска, например определить имена лексических объявлений в блоке. Во время выполнения похожие на вид выражения могут вызывать разные алгоритмы.",
+  "example": {
+    "title": "Откуда у стрелки имя",
+    "text": "При инициализации переменной анонимной стрелочной функцией язык выводит имя функции из имени привязки. Это имя можно прочитать через свойство name.",
+    "code": "const double = value => value * 2\nconsole.log(double.name)",
+    "output": "\"double\""
+  },
+  "clause": "8",
+  "source": "https://tc39.es/ecma262/2025/multipage/syntax-directed-operations.html#sec-syntax-directed-operations",
+  "slug": "syntax-directed-operations",
+  "sections": [
+    {
+      "clause": "8.1",
+      "title": "Вычисление синтаксического узла",
+      "text": "Алгоритм Evaluation определяется формой исходной конструкции. Полученный результат может ещё требовать чтения через GetValue.",
+      "anchor": "sec-evaluation",
+      "entries": []
+    },
+    {
+      "clause": "8.2",
+      "title": "Анализ объявлений",
+      "text": "Статические операции собирают имена и объявления внутри области. По этим сведениям обнаруживаются конфликты и подготавливаются привязки.",
+      "anchor": "sec-syntax-directed-operations-scope-analysis",
+      "entries": [
+        [
+          "8.2.1",
+          "Static Semantics: BoundNames",
+          "sec-static-semantics-boundnames"
+        ],
+        [
+          "8.2.2",
+          "Static Semantics: DeclarationPart",
+          "sec-static-semantics-declarationpart"
+        ],
+        [
+          "8.2.3",
+          "Static Semantics: IsConstantDeclaration",
+          "sec-static-semantics-isconstantdeclaration"
+        ],
+        [
+          "8.2.4",
+          "Static Semantics: LexicallyDeclaredNames",
+          "sec-static-semantics-lexicallydeclarednames"
+        ],
+        [
+          "8.2.5",
+          "Static Semantics: LexicallyScopedDeclarations",
+          "sec-static-semantics-lexicallyscopeddeclarations"
+        ],
+        [
+          "8.2.6",
+          "Static Semantics: VarDeclaredNames",
+          "sec-static-semantics-vardeclarednames"
+        ],
+        [
+          "8.2.7",
+          "Static Semantics: VarScopedDeclarations",
+          "sec-static-semantics-varscopeddeclarations"
+        ],
+        [
+          "8.2.8",
+          "Static Semantics: TopLevelLexicallyDeclaredNames",
+          "sec-static-semantics-toplevellexicallydeclarednames"
+        ],
+        [
+          "8.2.9",
+          "Static Semantics: TopLevelLexicallyScopedDeclarations",
+          "sec-static-semantics-toplevellexicallyscopeddeclarations"
+        ],
+        [
+          "8.2.10",
+          "Static Semantics: TopLevelVarDeclaredNames",
+          "sec-static-semantics-toplevelvardeclarednames"
+        ],
+        [
+          "8.2.11",
+          "Static Semantics: TopLevelVarScopedDeclarations",
+          "sec-static-semantics-toplevelvarscopeddeclarations"
+        ]
+      ]
+    },
+    {
+      "clause": "8.3",
+      "title": "Цели переходов",
+      "text": "При разборе проверяется, существует ли подходящая цель для break или continue и допустима ли указанная метка.",
+      "anchor": "sec-syntax-directed-operations-labels",
+      "entries": [
+        [
+          "8.3.1",
+          "Static Semantics: ContainsDuplicateLabels",
+          "sec-static-semantics-containsduplicatelabels"
+        ],
+        [
+          "8.3.2",
+          "Static Semantics: ContainsUndefinedBreakTarget",
+          "sec-static-semantics-containsundefinedbreaktarget"
+        ],
+        [
+          "8.3.3",
+          "Static Semantics: ContainsUndefinedContinueTarget",
+          "sec-static-semantics-containsundefinedcontinuetarget"
+        ]
+      ]
+    },
+    {
+      "clause": "8.4",
+      "title": "Вывод имени функции",
+      "text": "Контекст объявления или присваивания может дать имя анонимной функции. Это имя доступно в её свойстве name.",
+      "anchor": "sec-syntax-directed-operations-function-name-inference",
+      "entries": [
+        [
+          "8.4.1",
+          "Static Semantics: HasName",
+          "sec-static-semantics-hasname"
+        ],
+        [
+          "8.4.2",
+          "Static Semantics: IsFunctionDefinition",
+          "sec-static-semantics-isfunctiondefinition"
+        ],
+        [
+          "8.4.3",
+          "Static Semantics: IsAnonymousFunctionDefinition ( expr )",
+          "sec-isanonymousfunctiondefinition"
+        ],
+        [
+          "8.4.4",
+          "Static Semantics: IsIdentifierRef",
+          "sec-static-semantics-isidentifierref"
+        ],
+        [
+          "8.4.5",
+          "Runtime Semantics: NamedEvaluation",
+          "sec-runtime-semantics-namedevaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "8.5",
+      "title": "Поиск конструкции в синтаксическом дереве",
+      "text": "Операция Contains проверяет наличие определённого вида узла. Правила указывают, какие вложенные части следует обходить.",
+      "anchor": "sec-syntax-directed-operations-contains",
+      "entries": [
+        [
+          "8.5.1",
+          "Static Semantics: Contains",
+          "sec-static-semantics-contains"
+        ],
+        [
+          "8.5.2",
+          "Static Semantics: ComputedPropertyContains",
+          "sec-static-semantics-computedpropertycontains"
+        ]
+      ]
+    },
+    {
+      "clause": "8.6",
+      "title": "Вспомогательные синтаксические проверки",
+      "text": "Вспомогательные операции распознают формы выражений и определяют свойства конструкций, нужные в нескольких правилах грамматики.",
+      "anchor": "sec-syntax-directed-operations-miscellaneous",
+      "entries": [
+        [
+          "8.6.1",
+          "Runtime Semantics: InstantiateFunctionObject",
+          "sec-runtime-semantics-instantiatefunctionobject"
+        ],
+        [
+          "8.6.2",
+          "Runtime Semantics: BindingInitialization",
+          "sec-runtime-semantics-bindinginitialization"
+        ],
+        [
+          "8.6.2.1",
+          "InitializeBoundName ( name, value, environment )",
+          "sec-initializeboundname"
+        ],
+        [
+          "8.6.3",
+          "Runtime Semantics: IteratorBindingInitialization",
+          "sec-runtime-semantics-iteratorbindinginitialization"
+        ],
+        [
+          "8.6.4",
+          "Static Semantics: AssignmentTargetType",
+          "sec-static-semantics-assignmenttargettype"
+        ],
+        [
+          "8.6.5",
+          "Static Semantics: PropName",
+          "sec-static-semantics-propname"
+        ]
+      ]
+    }
+  ]
+}

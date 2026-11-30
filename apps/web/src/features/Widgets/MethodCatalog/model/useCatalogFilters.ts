@@ -10,9 +10,10 @@ export function useCatalogFilters() {
   const catalog = useCatalog()
   const params = computed(() => catalogQuerySchema.parse(route.query))
   const query = computed(() => params.value.q)
-  const groups = computed(() => [...new Set(catalog.data.value?.map((item) => item.group))])
+  const methods = computed(() => (catalog.data.value ?? []).filter((item) => item.kind !== 'chapter'))
+  const groups = computed(() => [...new Set(methods.value.map((item) => item.group))])
   const filtered = computed(() =>
-    (catalog.data.value ?? []).filter((item) =>
+    methods.value.filter((item) =>
       [item.title, shortTitle(item.title), item.summary, item.group]
         .join(' ')
         .toLowerCase()

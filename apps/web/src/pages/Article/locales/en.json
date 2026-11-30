@@ -13,7 +13,7 @@
   "error": "Could not load the article.",
   "missing": "Article not found",
   "retry": "Retry",
-  "language": "JavaScript",
+  "language": "JavaScript language",
   "edition": "ECMAScript 2025",
   "edit": "Edit",
   "editor": "Example code",
@@ -27,5 +27,8 @@
   "timeout": "Execution timed out.",
   "outputLimit": "Output limit reached.",
   "sourceLimit": "Source code is too long.",
-  "runnerError": "Could not run this example."
+  "runnerError": "Could not run this example.",
+  "overview": "Overview",
+  "topics": "Topics",
+  "clauses": "ECMA-262 clauses"
 }

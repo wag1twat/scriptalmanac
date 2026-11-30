@@ -14,7 +14,7 @@
         @click="select($event, id, navigate)"
         :aria-current="active === id ? 'location' : undefined"
         :href="href"
-        >{{ t(id === 'examples' ? 'example' : id) }}</a
+        >{{ t(labels[id]) }}</a
       >
     </RouterLink>
   </nav>
@@ -23,7 +23,10 @@
   import { useRoute } from 'vue-router'
   import { useTranslation } from '@process/i18next/useTranslation'
   import { articleSections, type ArticleSection } from '@process/router/articlePosition'
-  defineProps<{ active: ArticleSection }>()
+  defineProps<{
+    active: ArticleSection
+    labels: { syntax: 'syntax' | 'overview'; behavior: 'behavior' | 'topics'; examples: 'example' }
+  }>()
   const emit = defineEmits<{ select: [] }>()
   const route = useRoute()
   const { t } = useTranslation('pages_article')

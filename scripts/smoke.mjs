@@ -10,6 +10,8 @@ const articles = JSON.parse(await read('/api/articles'))
 assert.ok(articles.length > 0)
 const home = await read('/')
 const sitemap = await read('/sitemap.xml')
+const language = await read('/language')
+assert.ok(home.includes('href="/language"') && sitemap.includes('/language</loc>'))
 const environments = await read('/environments')
 assert.ok(home.includes('href="/environments"'))
 assert.ok(sitemap.includes('/environments</loc>'))
@@ -17,7 +19,7 @@ assert.match(environments, /<h1[^>]*>Среды выполнения JavaScript<
 assert.ok(environments.includes('sec-hosts-and-implementations'))
 for (const item of articles) {
   const path = '/articles/' + encodeURIComponent(item.slug)
-  assert.ok(home.includes('href="' + path + '"'))
+  assert.ok((item.kind === 'chapter' ? language : home).includes('href="' + path + '"'))
   assert.ok(sitemap.includes(path + '</loc>'))
   const html = await read(path)
   const heading = html.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1]

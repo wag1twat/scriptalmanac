@@ -1,0 +1,474 @@
+{
+  "title": "Объявления и управление выполнением",
+  "summary": "Блоки, условия, циклы и переходы задают порядок выполнения программы. Объявления создают привязки имён.",
+  "details": "let и const имеют блочную область видимости. var в теле функции относится к окружению переменных функции. break, continue, return и throw меняют ход выполнения, а finally выполняется при выходе из try и может изменить его результат.",
+  "example": {
+    "title": "Как finally влияет на return",
+    "text": "Если блок finally завершается собственным return, это завершение определяет результат вызова. Обычное завершение finally сохранило бы ранее вычисленный результат.",
+    "code": "function pick() {\n  try { return 1 } finally { return 2 }\n}\nconsole.log(pick())",
+    "output": "2"
+  },
+  "clause": "14",
+  "source": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-statements-and-declarations.html#sec-ecmascript-language-statements-and-declarations",
+  "slug": "statements-and-declarations",
+  "sections": [
+    {
+      "clause": "14.1",
+      "title": "Завершение инструкции",
+      "text": "Внутренний результат выполнения передаёт информацию как о нормальном продолжении, так и о переходах или исключениях.",
+      "anchor": "sec-statement-semantics",
+      "entries": [
+        [
+          "14.1.1",
+          "Runtime Semantics: Evaluation",
+          "sec-statement-semantics-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.2",
+      "title": "Блок",
+      "text": "Блок группирует инструкции и может создать новое лексическое окружение для объявлений внутри фигурных скобок.",
+      "anchor": "sec-block",
+      "entries": [
+        [
+          "14.2.1",
+          "Static Semantics: Early Errors",
+          "sec-block-static-semantics-early-errors"
+        ],
+        [
+          "14.2.2",
+          "Runtime Semantics: Evaluation",
+          "sec-block-runtime-semantics-evaluation"
+        ],
+        [
+          "14.2.3",
+          "BlockDeclarationInstantiation ( code, env )",
+          "sec-blockdeclarationinstantiation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.3",
+      "title": "Объявления",
+      "text": "let и const вводят лексические привязки. Правила инициализации и повторного объявления у var отличаются.",
+      "anchor": "sec-declarations-and-the-variable-statement",
+      "entries": [
+        [
+          "14.3.1",
+          "Let and Const Declarations",
+          "sec-let-and-const-declarations"
+        ],
+        [
+          "14.3.1.1",
+          "Static Semantics: Early Errors",
+          "sec-let-and-const-declarations-static-semantics-early-errors"
+        ],
+        [
+          "14.3.1.2",
+          "Runtime Semantics: Evaluation",
+          "sec-let-and-const-declarations-runtime-semantics-evaluation"
+        ],
+        [
+          "14.3.2",
+          "Variable Statement",
+          "sec-variable-statement"
+        ],
+        [
+          "14.3.2.1",
+          "Runtime Semantics: Evaluation",
+          "sec-variable-statement-runtime-semantics-evaluation"
+        ],
+        [
+          "14.3.3",
+          "Destructuring Binding Patterns",
+          "sec-destructuring-binding-patterns"
+        ],
+        [
+          "14.3.3.1",
+          "Runtime Semantics: PropertyBindingInitialization",
+          "sec-destructuring-binding-patterns-runtime-semantics-propertybindinginitialization"
+        ],
+        [
+          "14.3.3.2",
+          "Runtime Semantics: RestBindingInitialization",
+          "sec-destructuring-binding-patterns-runtime-semantics-restbindinginitialization"
+        ],
+        [
+          "14.3.3.3",
+          "Runtime Semantics: KeyedBindingInitialization",
+          "sec-runtime-semantics-keyedbindinginitialization"
+        ]
+      ]
+    },
+    {
+      "clause": "14.4",
+      "title": "Пустая инструкция",
+      "text": "Одиночная точка с запятой образует пустую инструкцию. Например, она может оказаться всем телом цикла.",
+      "anchor": "sec-empty-statement",
+      "entries": [
+        [
+          "14.4.1",
+          "Runtime Semantics: Evaluation",
+          "sec-empty-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.5",
+      "title": "Инструкция-выражение",
+      "text": "Выражение можно вычислить ради его эффекта, например для вызова функции. Для начала такой инструкции действуют синтаксические ограничения.",
+      "anchor": "sec-expression-statement",
+      "entries": [
+        [
+          "14.5.1",
+          "Runtime Semantics: Evaluation",
+          "sec-expression-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.6",
+      "title": "Ветвление if",
+      "text": "Условие обрабатывается операцией ToBoolean. Выполняется выбранная ветвь, а при ложном условии и отсутствии else управление идёт дальше.",
+      "anchor": "sec-if-statement",
+      "entries": [
+        [
+          "14.6.1",
+          "Static Semantics: Early Errors",
+          "sec-if-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.6.2",
+          "Runtime Semantics: Evaluation",
+          "sec-if-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.7",
+      "title": "Циклы",
+      "text": "while, do и for управляют повторением. for…in перечисляет строковые ключи, for…of получает значения из итератора, for await…of ожидает асинхронные шаги.",
+      "anchor": "sec-iteration-statements",
+      "entries": [
+        [
+          "14.7.1",
+          "Semantics",
+          "sec-iteration-statements-semantics"
+        ],
+        [
+          "14.7.1.1",
+          "LoopContinues ( completion, labelSet )",
+          "sec-loopcontinues"
+        ],
+        [
+          "14.7.1.2",
+          "Runtime Semantics: LoopEvaluation",
+          "sec-runtime-semantics-loopevaluation"
+        ],
+        [
+          "14.7.2",
+          "The do-while Statement",
+          "sec-do-while-statement"
+        ],
+        [
+          "14.7.2.1",
+          "Static Semantics: Early Errors",
+          "sec-do-while-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.7.2.2",
+          "Runtime Semantics: DoWhileLoopEvaluation",
+          "sec-runtime-semantics-dowhileloopevaluation"
+        ],
+        [
+          "14.7.3",
+          "The while Statement",
+          "sec-while-statement"
+        ],
+        [
+          "14.7.3.1",
+          "Static Semantics: Early Errors",
+          "sec-while-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.7.3.2",
+          "Runtime Semantics: WhileLoopEvaluation",
+          "sec-runtime-semantics-whileloopevaluation"
+        ],
+        [
+          "14.7.4",
+          "The for Statement",
+          "sec-for-statement"
+        ],
+        [
+          "14.7.4.1",
+          "Static Semantics: Early Errors",
+          "sec-for-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.7.4.2",
+          "Runtime Semantics: ForLoopEvaluation",
+          "sec-runtime-semantics-forloopevaluation"
+        ],
+        [
+          "14.7.4.3",
+          "ForBodyEvaluation ( test, increment, stmt, perIterationBindings, labelSet )",
+          "sec-forbodyevaluation"
+        ],
+        [
+          "14.7.4.4",
+          "CreatePerIterationEnvironment ( perIterationBindings )",
+          "sec-createperiterationenvironment"
+        ],
+        [
+          "14.7.5",
+          "The for-in, for-of, and for-await-of Statements",
+          "sec-for-in-and-for-of-statements"
+        ],
+        [
+          "14.7.5.1",
+          "Static Semantics: Early Errors",
+          "sec-for-in-and-for-of-statements-static-semantics-early-errors"
+        ],
+        [
+          "14.7.5.2",
+          "Static Semantics: IsDestructuring",
+          "sec-static-semantics-isdestructuring"
+        ],
+        [
+          "14.7.5.3",
+          "Runtime Semantics: ForDeclarationBindingInitialization",
+          "sec-runtime-semantics-fordeclarationbindinginitialization"
+        ],
+        [
+          "14.7.5.4",
+          "Runtime Semantics: ForDeclarationBindingInstantiation",
+          "sec-runtime-semantics-fordeclarationbindinginstantiation"
+        ],
+        [
+          "14.7.5.5",
+          "Runtime Semantics: ForInOfLoopEvaluation",
+          "sec-runtime-semantics-forinofloopevaluation"
+        ],
+        [
+          "14.7.5.6",
+          "ForIn/OfHeadEvaluation ( uninitializedBoundNames, expr, iterationKind )",
+          "sec-runtime-semantics-forinofheadevaluation"
+        ],
+        [
+          "14.7.5.7",
+          "ForIn/OfBodyEvaluation ( lhs, stmt, iteratorRecord, iterationKind, lhsKind, labelSet [ , iteratorKind ] )",
+          "sec-runtime-semantics-forin-div-ofbodyevaluation-lhs-stmt-iterator-lhskind-labelset"
+        ],
+        [
+          "14.7.5.8",
+          "Runtime Semantics: Evaluation",
+          "sec-for-in-and-for-of-statements-runtime-semantics-evaluation"
+        ],
+        [
+          "14.7.5.9",
+          "EnumerateObjectProperties ( O )",
+          "sec-enumerate-object-properties"
+        ],
+        [
+          "14.7.5.10",
+          "For-In Iterator Objects",
+          "sec-for-in-iterator-objects"
+        ],
+        [
+          "14.7.5.10.1",
+          "CreateForInIterator ( object )",
+          "sec-createforiniterator"
+        ],
+        [
+          "14.7.5.10.2",
+          "The %ForInIteratorPrototype% Object",
+          "sec-%foriniteratorprototype%-object"
+        ],
+        [
+          "14.7.5.10.2.1",
+          "%ForInIteratorPrototype%.next ( )",
+          "sec-%foriniteratorprototype%.next"
+        ],
+        [
+          "14.7.5.10.3",
+          "Properties of For-In Iterator Instances",
+          "sec-properties-of-for-in-iterator-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "14.8",
+      "title": "Продолжение цикла",
+      "text": "continue передаёт управление следующей итерации допустимого цикла. Метка может выбрать внешний цикл.",
+      "anchor": "sec-continue-statement",
+      "entries": [
+        [
+          "14.8.1",
+          "Static Semantics: Early Errors",
+          "sec-continue-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.8.2",
+          "Runtime Semantics: Evaluation",
+          "sec-continue-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.9",
+      "title": "Выход из конструкции",
+      "text": "break завершает ближайшую подходящую конструкцию либо указанную метку.",
+      "anchor": "sec-break-statement",
+      "entries": [
+        [
+          "14.9.1",
+          "Static Semantics: Early Errors",
+          "sec-break-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.9.2",
+          "Runtime Semantics: Evaluation",
+          "sec-break-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.10",
+      "title": "Возврат из функции",
+      "text": "return передаёт результат вызывающему коду. При выходе через try сначала выполняется соответствующий finally.",
+      "anchor": "sec-return-statement",
+      "entries": [
+        [
+          "14.10.1",
+          "Runtime Semantics: Evaluation",
+          "sec-return-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.11",
+      "title": "Историческая инструкция with",
+      "text": "with добавляет объект в цепочку поиска имён. В строгом коде такая инструкция является синтаксической ошибкой.",
+      "anchor": "sec-with-statement",
+      "entries": [
+        [
+          "14.11.1",
+          "Static Semantics: Early Errors",
+          "sec-with-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.11.2",
+          "Runtime Semantics: Evaluation",
+          "sec-with-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.12",
+      "title": "Выбор switch",
+      "text": "Выбор начальной ветви использует строгое сравнение. После совпадения выполнение может перейти в следующую ветвь без дополнительной проверки.",
+      "anchor": "sec-switch-statement",
+      "entries": [
+        [
+          "14.12.1",
+          "Static Semantics: Early Errors",
+          "sec-switch-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.12.2",
+          "Runtime Semantics: CaseBlockEvaluation",
+          "sec-runtime-semantics-caseblockevaluation"
+        ],
+        [
+          "14.12.3",
+          "CaseClauseIsSelected ( C, input )",
+          "sec-runtime-semantics-caseclauseisselected"
+        ],
+        [
+          "14.12.4",
+          "Runtime Semantics: Evaluation",
+          "sec-switch-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.13",
+      "title": "Метки",
+      "text": "Метка даёт имя инструкции для допустимого перехода. Возможность использовать continue зависит от того, обозначает ли метка цикл.",
+      "anchor": "sec-labelled-statements",
+      "entries": [
+        [
+          "14.13.1",
+          "Static Semantics: Early Errors",
+          "sec-labelled-statements-static-semantics-early-errors"
+        ],
+        [
+          "14.13.2",
+          "Static Semantics: IsLabelledFunction ( stmt )",
+          "sec-islabelledfunction"
+        ],
+        [
+          "14.13.3",
+          "Runtime Semantics: Evaluation",
+          "sec-labelled-statements-runtime-semantics-evaluation"
+        ],
+        [
+          "14.13.4",
+          "Runtime Semantics: LabelledEvaluation",
+          "sec-runtime-semantics-labelledevaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.14",
+      "title": "Исключения throw",
+      "text": "Бросить можно любое значение. Оно передаётся по цепочке выполнения до обработчика либо приводит к необработанному завершению.",
+      "anchor": "sec-throw-statement",
+      "entries": [
+        [
+          "14.14.1",
+          "Runtime Semantics: Evaluation",
+          "sec-throw-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.15",
+      "title": "Обработка try, catch и finally",
+      "text": "catch обрабатывает исключение, а finally выполняется при выходе. Резкое завершение самого finally может заменить прежнее.",
+      "anchor": "sec-try-statement",
+      "entries": [
+        [
+          "14.15.1",
+          "Static Semantics: Early Errors",
+          "sec-try-statement-static-semantics-early-errors"
+        ],
+        [
+          "14.15.2",
+          "Runtime Semantics: CatchClauseEvaluation",
+          "sec-runtime-semantics-catchclauseevaluation"
+        ],
+        [
+          "14.15.3",
+          "Runtime Semantics: Evaluation",
+          "sec-try-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    },
+    {
+      "clause": "14.16",
+      "title": "Инструкция debugger",
+      "text": "Её действие связано с доступными средствами отладки. При отсутствии активной отладки выполнение может продолжиться обычным образом.",
+      "anchor": "sec-debugger-statement",
+      "entries": [
+        [
+          "14.16.1",
+          "Runtime Semantics: Evaluation",
+          "sec-debugger-statement-runtime-semantics-evaluation"
+        ]
+      ]
+    }
+  ]
+}

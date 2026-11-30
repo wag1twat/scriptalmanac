@@ -1,0 +1,167 @@
+{
+  "title": "Как читать алгоритмы спецификации",
+  "summary": "Грамматика показывает, какой текст допустим. Алгоритм раскрывает, что происходит при выполнении конкретной конструкции.",
+  "details": "Вызовы абстрактных операций в тексте стандарта обозначают шаги вычисления. Знак вопроса перед таким шагом предписывает передать возникшее резкое завершение дальше. Поэтому исключение из пользовательского метода может прервать внешнее выражение.",
+  "example": {
+    "title": "Где остановится вычисление",
+    "text": "Для унарного плюса требуется преобразование к числу. Если в ходе преобразования valueOf бросает исключение, сложение с единицей уже не выполняется.",
+    "code": "const item = { valueOf() { throw new Error(\"stop\") } }\ntry { console.log(+item + 1) } catch (error) { console.log(error.message) }",
+    "output": "\"stop\""
+  },
+  "clause": "5",
+  "source": "https://tc39.es/ecma262/2025/multipage/notational-conventions.html#sec-notational-conventions",
+  "slug": "notational-conventions",
+  "sections": [
+    {
+      "clause": "5.1",
+      "title": "Как читать грамматику",
+      "text": "Продукция указывает, из каких частей строится конструкция. Ограничения просмотра вперёд и запреты переноса строки уточняют, в каком контексте она допустима.",
+      "anchor": "sec-syntactic-and-lexical-grammars",
+      "entries": [
+        [
+          "5.1.1",
+          "Context-Free Grammars",
+          "sec-context-free-grammars"
+        ],
+        [
+          "5.1.2",
+          "The Lexical and RegExp Grammars",
+          "sec-lexical-and-regexp-grammars"
+        ],
+        [
+          "5.1.3",
+          "The Numeric String Grammar",
+          "sec-numeric-string-grammar"
+        ],
+        [
+          "5.1.4",
+          "The Syntactic Grammar",
+          "sec-syntactic-grammar"
+        ],
+        [
+          "5.1.5",
+          "Grammar Notation",
+          "sec-grammar-notation"
+        ],
+        [
+          "5.1.5.1",
+          "Terminal Symbols",
+          "sec-terminal-symbols"
+        ],
+        [
+          "5.1.5.2",
+          "Nonterminal Symbols and Productions",
+          "sec-nonterminal-symbols-and-productions"
+        ],
+        [
+          "5.1.5.3",
+          "Optional Symbols",
+          "sec-optional-symbols"
+        ],
+        [
+          "5.1.5.4",
+          "Grammatical Parameters",
+          "sec-grammatical-parameters"
+        ],
+        [
+          "5.1.5.5",
+          "one of",
+          "sec-one-of"
+        ],
+        [
+          "5.1.5.6",
+          "[empty]",
+          "sec-empty"
+        ],
+        [
+          "5.1.5.7",
+          "Lookahead Restrictions",
+          "sec-lookahead-restrictions"
+        ],
+        [
+          "5.1.5.8",
+          "[no LineTerminator here]",
+          "sec-no-lineterminator-here"
+        ],
+        [
+          "5.1.5.9",
+          "but not",
+          "sec-but-not"
+        ],
+        [
+          "5.1.5.10",
+          "Descriptive Phrases",
+          "sec-descriptive-phrases"
+        ]
+      ]
+    },
+    {
+      "clause": "5.2",
+      "title": "Как читать шаги алгоритма",
+      "text": "Операции принимают параметры и возвращают результат. Запись Completion описывает нормальное завершение или передачу управления, например из-за исключения.",
+      "anchor": "sec-algorithm-conventions",
+      "entries": [
+        [
+          "5.2.1",
+          "Abstract Operations",
+          "sec-algorithm-conventions-abstract-operations"
+        ],
+        [
+          "5.2.2",
+          "Syntax-Directed Operations",
+          "sec-algorithm-conventions-syntax-directed-operations"
+        ],
+        [
+          "5.2.3",
+          "Runtime Semantics",
+          "sec-runtime-semantics"
+        ],
+        [
+          "5.2.3.1",
+          "Completion ( completionRecord )",
+          "sec-completion-ao"
+        ],
+        [
+          "5.2.3.2",
+          "Throw an Exception",
+          "sec-throw-an-exception"
+        ],
+        [
+          "5.2.3.3",
+          "ReturnIfAbrupt",
+          "sec-returnifabrupt"
+        ],
+        [
+          "5.2.3.4",
+          "ReturnIfAbrupt Shorthands",
+          "sec-returnifabrupt-shorthands"
+        ],
+        [
+          "5.2.3.5",
+          "Implicit Normal Completion",
+          "sec-implicit-normal-completion"
+        ],
+        [
+          "5.2.4",
+          "Static Semantics",
+          "sec-static-semantic-rules"
+        ],
+        [
+          "5.2.5",
+          "Mathematical Operations",
+          "sec-mathematical-operations"
+        ],
+        [
+          "5.2.6",
+          "Value Notation",
+          "sec-value-notation"
+        ],
+        [
+          "5.2.7",
+          "Identity",
+          "sec-identity"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,977 @@
+{
+  "title": "Итераторы, генераторы, Promise и async",
+  "summary": "Итератор выдаёт шаги последовательности, генератор сохраняет состояние между шагами, а Promise представляет исход вычисления.",
+  "details": "Метод next возвращает объект со свойствами value и done. Асинхронный итератор возвращает обещание такого объекта. Обработчики Promise выполняются через задания. await приостанавливает продолжение async-функции до обработки результата.",
+  "example": {
+    "title": "Чем завершение отличается от yield",
+    "text": "Первый next останавливается на yield. Второй доходит до return и выдаёт завершающий результат. Цикл for…of не передаёт завершающее значение в тело цикла.",
+    "code": "function* steps() { yield 1; return 9 }\nconst it = steps()\nconsole.log([it.next().value, it.next().done, [...steps()]])",
+    "output": "[1,true,[1]]"
+  },
+  "clause": "27",
+  "source": "https://tc39.es/ecma262/2025/multipage/control-abstraction-objects.html#sec-control-abstraction-objects",
+  "slug": "control-abstraction-objects",
+  "sections": [
+    {
+      "clause": "27.1",
+      "title": "Протокол итерации",
+      "text": "Итерируемый объект предоставляет способ получить итератор. Итератор выдаёт результаты с done и value. Для досрочного закрытия может использоваться return.",
+      "anchor": "sec-iteration",
+      "entries": [
+        [
+          "27.1.1",
+          "Common Iteration Interfaces",
+          "sec-common-iteration-interfaces"
+        ],
+        [
+          "27.1.1.1",
+          "The Iterable Interface",
+          "sec-iterable-interface"
+        ],
+        [
+          "27.1.1.2",
+          "The Iterator Interface",
+          "sec-iterator-interface"
+        ],
+        [
+          "27.1.1.3",
+          "The Async Iterable Interface",
+          "sec-asynciterable-interface"
+        ],
+        [
+          "27.1.1.4",
+          "The Async Iterator Interface",
+          "sec-asynciterator-interface"
+        ],
+        [
+          "27.1.1.5",
+          "The IteratorResult Interface",
+          "sec-iteratorresult-interface"
+        ],
+        [
+          "27.1.2",
+          "Iterator Helper Objects",
+          "sec-iterator-helper-objects"
+        ],
+        [
+          "27.1.2.1",
+          "The %IteratorHelperPrototype% Object",
+          "sec-%iteratorhelperprototype%-object"
+        ],
+        [
+          "27.1.2.1.1",
+          "%IteratorHelperPrototype%.next ( )",
+          "sec-%iteratorhelperprototype%.next",
+          "Запрашивает следующий шаг и при возможности возобновляет выполнение. У асинхронного итератора результат передаётся через Promise."
+        ],
+        [
+          "27.1.2.1.2",
+          "%IteratorHelperPrototype%.return ( )",
+          "sec-%iteratorhelperprototype%.return",
+          "Запрашивает завершение и позволяет выполнить предусмотренную очистку."
+        ],
+        [
+          "27.1.2.1.3",
+          "%IteratorHelperPrototype% [ %Symbol.toStringTag% ]",
+          "sec-%iteratorhelperprototype%-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.1.3",
+          "Iterator Objects",
+          "sec-iterator-objects"
+        ],
+        [
+          "27.1.3.1",
+          "The Iterator Constructor",
+          "sec-iterator-constructor"
+        ],
+        [
+          "27.1.3.1.1",
+          "Iterator ( )",
+          "sec-iterator"
+        ],
+        [
+          "27.1.3.2",
+          "Properties of the Iterator Constructor",
+          "sec-properties-of-the-iterator-constructor"
+        ],
+        [
+          "27.1.3.2.1",
+          "Iterator.from ( O )",
+          "sec-iterator.from",
+          "Возвращает подходящий итератор или оборачивает входной итератор так, чтобы он предоставлял методы Iterator."
+        ],
+        [
+          "27.1.3.2.1.1",
+          "The %WrapForValidIteratorPrototype% Object",
+          "sec-%wrapforvaliditeratorprototype%-object"
+        ],
+        [
+          "27.1.3.2.1.1.1",
+          "%WrapForValidIteratorPrototype%.next ( )",
+          "sec-%wrapforvaliditeratorprototype%.next",
+          "Запрашивает следующий шаг и при возможности возобновляет выполнение. У асинхронного итератора результат передаётся через Promise."
+        ],
+        [
+          "27.1.3.2.1.1.2",
+          "%WrapForValidIteratorPrototype%.return ( )",
+          "sec-%wrapforvaliditeratorprototype%.return",
+          "Запрашивает завершение и позволяет выполнить предусмотренную очистку."
+        ],
+        [
+          "27.1.3.2.2",
+          "Iterator.prototype",
+          "sec-iterator.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "27.1.4",
+          "The %Iterator.prototype% Object",
+          "sec-%iterator.prototype%-object"
+        ],
+        [
+          "27.1.4.1",
+          "Iterator.prototype.constructor",
+          "sec-iterator.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "27.1.4.1.1",
+          "get Iterator.prototype.constructor",
+          "sec-get-iterator.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "27.1.4.1.2",
+          "set Iterator.prototype.constructor",
+          "sec-set-iterator.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "27.1.4.2",
+          "Iterator.prototype.drop ( limit )",
+          "sec-iterator.prototype.drop",
+          "Создаёт ленивый итератор, пропускающий начальное количество значений."
+        ],
+        [
+          "27.1.4.3",
+          "Iterator.prototype.every ( predicate )",
+          "sec-iterator.prototype.every",
+          "Потребляет итератор до первого ложного результата или завершения."
+        ],
+        [
+          "27.1.4.4",
+          "Iterator.prototype.filter ( predicate )",
+          "sec-iterator.prototype.filter",
+          "Лениво выдаёт значения, прошедшие проверку."
+        ],
+        [
+          "27.1.4.5",
+          "Iterator.prototype.find ( predicate )",
+          "sec-iterator.prototype.find",
+          "Возвращает первое подходящее значение и завершает поиск."
+        ],
+        [
+          "27.1.4.6",
+          "Iterator.prototype.flatMap ( mapper )",
+          "sec-iterator.prototype.flatmap",
+          "Лениво применяет функцию и последовательно выдаёт значения полученных вложенных источников."
+        ],
+        [
+          "27.1.4.7",
+          "Iterator.prototype.forEach ( procedure )",
+          "sec-iterator.prototype.foreach",
+          "Потребляет итератор, вызывая функцию для каждого выданного значения."
+        ],
+        [
+          "27.1.4.8",
+          "Iterator.prototype.map ( mapper )",
+          "sec-iterator.prototype.map",
+          "Лениво преобразует значения по мере продвижения возвращённого итератора."
+        ],
+        [
+          "27.1.4.9",
+          "Iterator.prototype.reduce ( reducer [ , initialValue ] )",
+          "sec-iterator.prototype.reduce",
+          "Потребляет итератор и сворачивает его значения в аккумулятор."
+        ],
+        [
+          "27.1.4.10",
+          "Iterator.prototype.some ( predicate )",
+          "sec-iterator.prototype.some",
+          "Потребляет итератор до первого истинного результата или завершения."
+        ],
+        [
+          "27.1.4.11",
+          "Iterator.prototype.take ( limit )",
+          "sec-iterator.prototype.take",
+          "Лениво выдаёт не более указанного количества значений."
+        ],
+        [
+          "27.1.4.12",
+          "Iterator.prototype.toArray ( )",
+          "sec-iterator.prototype.toarray",
+          "Потребляет итератор и собирает значения в массив."
+        ],
+        [
+          "27.1.4.13",
+          "Iterator.prototype [ %Symbol.iterator% ] ( )",
+          "sec-iterator.prototype-%symbol.iterator%",
+          "Возвращает сам итератор, позволяя использовать его как итерируемый объект."
+        ],
+        [
+          "27.1.4.14",
+          "Iterator.prototype [ %Symbol.toStringTag% ]",
+          "sec-iterator.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.1.4.14.1",
+          "get Iterator.prototype [ %Symbol.toStringTag% ]",
+          "sec-get-iterator.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.1.4.14.2",
+          "set Iterator.prototype [ %Symbol.toStringTag% ]",
+          "sec-set-iterator.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.1.5",
+          "The %AsyncIteratorPrototype% Object",
+          "sec-asynciteratorprototype"
+        ],
+        [
+          "27.1.5.1",
+          "%AsyncIteratorPrototype% [ %Symbol.asyncIterator% ] ( )",
+          "sec-%asynciteratorprototype%-%symbol.asynciterator%",
+          "Возвращает получателя для асинхронного протокола итерации."
+        ],
+        [
+          "27.1.6",
+          "Async-from-Sync Iterator Objects",
+          "sec-async-from-sync-iterator-objects"
+        ],
+        [
+          "27.1.6.1",
+          "CreateAsyncFromSyncIterator ( syncIteratorRecord )",
+          "sec-createasyncfromsynciterator"
+        ],
+        [
+          "27.1.6.2",
+          "The %AsyncFromSyncIteratorPrototype% Object",
+          "sec-%asyncfromsynciteratorprototype%-object"
+        ],
+        [
+          "27.1.6.2.1",
+          "%AsyncFromSyncIteratorPrototype%.next ( [ value ] )",
+          "sec-%asyncfromsynciteratorprototype%.next",
+          "Запрашивает следующий шаг и при возможности возобновляет выполнение. У асинхронного итератора результат передаётся через Promise."
+        ],
+        [
+          "27.1.6.2.2",
+          "%AsyncFromSyncIteratorPrototype%.return ( [ value ] )",
+          "sec-%asyncfromsynciteratorprototype%.return",
+          "Запрашивает завершение и позволяет выполнить предусмотренную очистку."
+        ],
+        [
+          "27.1.6.2.3",
+          "%AsyncFromSyncIteratorPrototype%.throw ( [ value ] )",
+          "sec-%asyncfromsynciteratorprototype%.throw",
+          "Передаёт исключение в приостановленное вычисление или соответствующую операцию обёрнутого итератора."
+        ],
+        [
+          "27.1.6.3",
+          "Properties of Async-from-Sync Iterator Instances",
+          "sec-properties-of-async-from-sync-iterator-instances"
+        ],
+        [
+          "27.1.6.4",
+          "AsyncFromSyncIteratorContinuation ( result, promiseCapability, syncIteratorRecord, closeOnRejection )",
+          "sec-asyncfromsynciteratorcontinuation"
+        ]
+      ]
+    },
+    {
+      "clause": "27.2",
+      "title": "Promise",
+      "text": "Обещание бывает ожидающим, выполненным или отклонённым. При разрешении другим thenable обещание может ещё оставаться ожидающим. then создаёт цепочку обработки исхода.",
+      "anchor": "sec-promise-objects",
+      "entries": [
+        [
+          "27.2.1",
+          "Promise Abstract Operations",
+          "sec-promise-abstract-operations"
+        ],
+        [
+          "27.2.1.1",
+          "PromiseCapability Records",
+          "sec-promisecapability-records"
+        ],
+        [
+          "27.2.1.1.1",
+          "IfAbruptRejectPromise ( value, capability )",
+          "sec-ifabruptrejectpromise"
+        ],
+        [
+          "27.2.1.2",
+          "PromiseReaction Records",
+          "sec-promisereaction-records"
+        ],
+        [
+          "27.2.1.3",
+          "CreateResolvingFunctions ( promise )",
+          "sec-createresolvingfunctions"
+        ],
+        [
+          "27.2.1.3.1",
+          "Promise Reject Functions",
+          "sec-promise-reject-functions"
+        ],
+        [
+          "27.2.1.3.2",
+          "Promise Resolve Functions",
+          "sec-promise-resolve-functions"
+        ],
+        [
+          "27.2.1.4",
+          "FulfillPromise ( promise, value )",
+          "sec-fulfillpromise"
+        ],
+        [
+          "27.2.1.5",
+          "NewPromiseCapability ( C )",
+          "sec-newpromisecapability"
+        ],
+        [
+          "27.2.1.6",
+          "IsPromise ( x )",
+          "sec-ispromise"
+        ],
+        [
+          "27.2.1.7",
+          "RejectPromise ( promise, reason )",
+          "sec-rejectpromise"
+        ],
+        [
+          "27.2.1.8",
+          "TriggerPromiseReactions ( reactions, argument )",
+          "sec-triggerpromisereactions"
+        ],
+        [
+          "27.2.1.9",
+          "HostPromiseRejectionTracker ( promise, operation )",
+          "sec-host-promise-rejection-tracker"
+        ],
+        [
+          "27.2.2",
+          "Promise Jobs",
+          "sec-promise-jobs"
+        ],
+        [
+          "27.2.2.1",
+          "NewPromiseReactionJob ( reaction, argument )",
+          "sec-newpromisereactionjob"
+        ],
+        [
+          "27.2.2.2",
+          "NewPromiseResolveThenableJob ( promiseToResolve, thenable, then )",
+          "sec-newpromiseresolvethenablejob"
+        ],
+        [
+          "27.2.3",
+          "The Promise Constructor",
+          "sec-promise-constructor"
+        ],
+        [
+          "27.2.3.1",
+          "Promise ( executor )",
+          "sec-promise-executor"
+        ],
+        [
+          "27.2.4",
+          "Properties of the Promise Constructor",
+          "sec-properties-of-the-promise-constructor"
+        ],
+        [
+          "27.2.4.1",
+          "Promise.all ( iterable )",
+          "sec-promise.all",
+          "Выполняется массивом результатов в порядке входа, когда выполнены все входные обещания; отклоняется при первом обработанном отклонении."
+        ],
+        [
+          "27.2.4.1.1",
+          "GetPromiseResolve ( promiseConstructor )",
+          "sec-getpromiseresolve"
+        ],
+        [
+          "27.2.4.1.2",
+          "PerformPromiseAll ( iteratorRecord, constructor, resultCapability, promiseResolve )",
+          "sec-performpromiseall"
+        ],
+        [
+          "27.2.4.1.3",
+          "Promise.all Resolve Element Functions",
+          "sec-promise.all-resolve-element-functions"
+        ],
+        [
+          "27.2.4.2",
+          "Promise.allSettled ( iterable )",
+          "sec-promise.allsettled",
+          "Ждёт исхода всех элементов и возвращает записи со status и value либо reason в порядке входа."
+        ],
+        [
+          "27.2.4.2.1",
+          "PerformPromiseAllSettled ( iteratorRecord, constructor, resultCapability, promiseResolve )",
+          "sec-performpromiseallsettled"
+        ],
+        [
+          "27.2.4.2.2",
+          "Promise.allSettled Resolve Element Functions",
+          "sec-promise.allsettled-resolve-element-functions"
+        ],
+        [
+          "27.2.4.2.3",
+          "Promise.allSettled Reject Element Functions",
+          "sec-promise.allsettled-reject-element-functions"
+        ],
+        [
+          "27.2.4.3",
+          "Promise.any ( iterable )",
+          "sec-promise.any",
+          "Выполняется первым полученным успешным значением. Когда все входы отклонены, отклоняется с AggregateError."
+        ],
+        [
+          "27.2.4.3.1",
+          "PerformPromiseAny ( iteratorRecord, constructor, resultCapability, promiseResolve )",
+          "sec-performpromiseany"
+        ],
+        [
+          "27.2.4.3.2",
+          "Promise.any Reject Element Functions",
+          "sec-promise.any-reject-element-functions"
+        ],
+        [
+          "27.2.4.4",
+          "Promise.prototype",
+          "sec-promise.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "27.2.4.5",
+          "Promise.race ( iterable )",
+          "sec-promise.race",
+          "Принимает исход первого обработанного входного обещания. Для пустого источника остаётся ожидающим."
+        ],
+        [
+          "27.2.4.5.1",
+          "PerformPromiseRace ( iteratorRecord, constructor, resultCapability, promiseResolve )",
+          "sec-performpromiserace"
+        ],
+        [
+          "27.2.4.6",
+          "Promise.reject ( r )",
+          "sec-promise.reject",
+          "Создаёт отклонённое обещание с указанной причиной."
+        ],
+        [
+          "27.2.4.7",
+          "Promise.resolve ( x )",
+          "sec-promise.resolve",
+          "Разрешает обещание переданным значением с обработкой thenable. При подходящем конструкторе существующее обещание может быть возвращено напрямую."
+        ],
+        [
+          "27.2.4.7.1",
+          "PromiseResolve ( C, x )",
+          "sec-promise-resolve"
+        ],
+        [
+          "27.2.4.8",
+          "Promise.try ( callback, ...args )",
+          "sec-promise.try",
+          "Вызывает функцию с переданными аргументами; результат разрешает новое обещание, а исключение отклоняет его."
+        ],
+        [
+          "27.2.4.9",
+          "Promise.withResolvers ( )",
+          "sec-promise.withResolvers",
+          "Возвращает новый Promise и функции resolve и reject, связанные с ним."
+        ],
+        [
+          "27.2.4.10",
+          "get Promise [ %Symbol.species% ]",
+          "sec-get-promise-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "27.2.5",
+          "Properties of the Promise Prototype Object",
+          "sec-properties-of-the-promise-prototype-object"
+        ],
+        [
+          "27.2.5.1",
+          "Promise.prototype.catch ( onRejected )",
+          "sec-promise.prototype.catch",
+          "Устанавливает обработчик отклонения через then."
+        ],
+        [
+          "27.2.5.2",
+          "Promise.prototype.constructor",
+          "sec-promise.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "27.2.5.3",
+          "Promise.prototype.finally ( onFinally )",
+          "sec-promise.prototype.finally",
+          "Регистрирует обработку обоих исходов. При обычном завершении сохраняет первоначальное значение или причину; ошибка обработчика может изменить исход."
+        ],
+        [
+          "27.2.5.4",
+          "Promise.prototype.then ( onFulfilled, onRejected )",
+          "sec-promise.prototype.then",
+          "Регистрирует реакции на выполнение и отклонение и возвращает обещание для следующего шага цепочки."
+        ],
+        [
+          "27.2.5.4.1",
+          "PerformPromiseThen ( promise, onFulfilled, onRejected [ , resultCapability ] )",
+          "sec-performpromisethen"
+        ],
+        [
+          "27.2.5.5",
+          "Promise.prototype [ %Symbol.toStringTag% ]",
+          "sec-promise.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.2.6",
+          "Properties of Promise Instances",
+          "sec-properties-of-promise-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "27.3",
+      "title": "Конструктор генераторных функций",
+      "text": "Создаёт генераторную функцию из частей исходного текста. Сама функция при последующем вызове возвращает генератор.",
+      "anchor": "sec-generatorfunction-objects",
+      "entries": [
+        [
+          "27.3.1",
+          "The GeneratorFunction Constructor",
+          "sec-generatorfunction-constructor"
+        ],
+        [
+          "27.3.1.1",
+          "GeneratorFunction ( ...parameterArgs, bodyArg )",
+          "sec-generatorfunction"
+        ],
+        [
+          "27.3.2",
+          "Properties of the GeneratorFunction Constructor",
+          "sec-properties-of-the-generatorfunction-constructor"
+        ],
+        [
+          "27.3.2.1",
+          "GeneratorFunction.prototype",
+          "sec-generatorfunction.prototype"
+        ],
+        [
+          "27.3.3",
+          "Properties of the GeneratorFunction Prototype Object",
+          "sec-properties-of-the-generatorfunction-prototype-object"
+        ],
+        [
+          "27.3.3.1",
+          "GeneratorFunction.prototype.constructor",
+          "sec-generatorfunction.prototype.constructor",
+          "Исходная ссылка на конструктор функций соответствующего вида."
+        ],
+        [
+          "27.3.3.2",
+          "GeneratorFunction.prototype.prototype",
+          "sec-generatorfunction.prototype.prototype",
+          "Общий прототип, участвующий в цепочке объектов генераторов соответствующего вида."
+        ],
+        [
+          "27.3.3.3",
+          "GeneratorFunction.prototype [ %Symbol.toStringTag% ]",
+          "sec-generatorfunction.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.3.4",
+          "GeneratorFunction Instances",
+          "sec-generatorfunction-instances"
+        ],
+        [
+          "27.3.4.1",
+          "length",
+          "sec-generatorfunction-instances-length"
+        ],
+        [
+          "27.3.4.2",
+          "name",
+          "sec-generatorfunction-instances-name"
+        ],
+        [
+          "27.3.4.3",
+          "prototype",
+          "sec-generatorfunction-instances-prototype"
+        ]
+      ]
+    },
+    {
+      "clause": "27.4",
+      "title": "Конструктор асинхронных генераторных функций",
+      "text": "Динамически строит асинхронную генераторную функцию. Её вызов создаёт объект с асинхронным протоколом итерации.",
+      "anchor": "sec-asyncgeneratorfunction-objects",
+      "entries": [
+        [
+          "27.4.1",
+          "The AsyncGeneratorFunction Constructor",
+          "sec-asyncgeneratorfunction-constructor"
+        ],
+        [
+          "27.4.1.1",
+          "AsyncGeneratorFunction ( ...parameterArgs, bodyArg )",
+          "sec-asyncgeneratorfunction"
+        ],
+        [
+          "27.4.2",
+          "Properties of the AsyncGeneratorFunction Constructor",
+          "sec-properties-of-asyncgeneratorfunction"
+        ],
+        [
+          "27.4.2.1",
+          "AsyncGeneratorFunction.prototype",
+          "sec-asyncgeneratorfunction-prototype"
+        ],
+        [
+          "27.4.3",
+          "Properties of the AsyncGeneratorFunction Prototype Object",
+          "sec-properties-of-asyncgeneratorfunction-prototype"
+        ],
+        [
+          "27.4.3.1",
+          "AsyncGeneratorFunction.prototype.constructor",
+          "sec-asyncgeneratorfunction-prototype-constructor",
+          "Исходная ссылка на конструктор функций соответствующего вида."
+        ],
+        [
+          "27.4.3.2",
+          "AsyncGeneratorFunction.prototype.prototype",
+          "sec-asyncgeneratorfunction-prototype-prototype",
+          "Общий прототип, участвующий в цепочке объектов генераторов соответствующего вида."
+        ],
+        [
+          "27.4.3.3",
+          "AsyncGeneratorFunction.prototype [ %Symbol.toStringTag% ]",
+          "sec-asyncgeneratorfunction-prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.4.4",
+          "AsyncGeneratorFunction Instances",
+          "sec-asyncgeneratorfunction-instances"
+        ],
+        [
+          "27.4.4.1",
+          "length",
+          "sec-asyncgeneratorfunction-instance-length"
+        ],
+        [
+          "27.4.4.2",
+          "name",
+          "sec-asyncgeneratorfunction-instance-name"
+        ],
+        [
+          "27.4.4.3",
+          "prototype",
+          "sec-asyncgeneratorfunction-instance-prototype"
+        ]
+      ]
+    },
+    {
+      "clause": "27.5",
+      "title": "Генераторы",
+      "text": "next, return и throw взаимодействуют с приостановленным вычислением. Переданное в next значение может стать результатом выражения yield внутри генератора.",
+      "anchor": "sec-generator-objects",
+      "entries": [
+        [
+          "27.5.1",
+          "The %GeneratorPrototype% Object",
+          "sec-properties-of-generator-prototype"
+        ],
+        [
+          "27.5.1.1",
+          "%GeneratorPrototype%.constructor",
+          "sec-generator.prototype.constructor"
+        ],
+        [
+          "27.5.1.2",
+          "%GeneratorPrototype%.next ( value )",
+          "sec-generator.prototype.next",
+          "Запрашивает следующий шаг и при возможности возобновляет выполнение. У асинхронного итератора результат передаётся через Promise."
+        ],
+        [
+          "27.5.1.3",
+          "%GeneratorPrototype%.return ( value )",
+          "sec-generator.prototype.return",
+          "Запрашивает завершение и позволяет выполнить предусмотренную очистку."
+        ],
+        [
+          "27.5.1.4",
+          "%GeneratorPrototype%.throw ( exception )",
+          "sec-generator.prototype.throw",
+          "Передаёт исключение в приостановленное вычисление или соответствующую операцию обёрнутого итератора."
+        ],
+        [
+          "27.5.1.5",
+          "%GeneratorPrototype% [ %Symbol.toStringTag% ]",
+          "sec-generator.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.5.2",
+          "Properties of Generator Instances",
+          "sec-properties-of-generator-instances"
+        ],
+        [
+          "27.5.3",
+          "Generator Abstract Operations",
+          "sec-generator-abstract-operations"
+        ],
+        [
+          "27.5.3.1",
+          "GeneratorStart ( generator, generatorBody )",
+          "sec-generatorstart"
+        ],
+        [
+          "27.5.3.2",
+          "GeneratorValidate ( generator, generatorBrand )",
+          "sec-generatorvalidate"
+        ],
+        [
+          "27.5.3.3",
+          "GeneratorResume ( generator, value, generatorBrand )",
+          "sec-generatorresume"
+        ],
+        [
+          "27.5.3.4",
+          "GeneratorResumeAbrupt ( generator, abruptCompletion, generatorBrand )",
+          "sec-generatorresumeabrupt"
+        ],
+        [
+          "27.5.3.5",
+          "GetGeneratorKind ( )",
+          "sec-getgeneratorkind"
+        ],
+        [
+          "27.5.3.6",
+          "GeneratorYield ( iteratorResult )",
+          "sec-generatoryield"
+        ],
+        [
+          "27.5.3.7",
+          "Yield ( value )",
+          "sec-yield"
+        ],
+        [
+          "27.5.3.8",
+          "CreateIteratorFromClosure ( closure, generatorBrand, generatorPrototype [ , extraSlots ] )",
+          "sec-createiteratorfromclosure"
+        ]
+      ]
+    },
+    {
+      "clause": "27.6",
+      "title": "Асинхронные генераторы",
+      "text": "Запросы к генератору обрабатываются через очередь. Каждый вызов next, return или throw возвращает свой Promise.",
+      "anchor": "sec-asyncgenerator-objects",
+      "entries": [
+        [
+          "27.6.1",
+          "The %AsyncGeneratorPrototype% Object",
+          "sec-properties-of-asyncgenerator-prototype"
+        ],
+        [
+          "27.6.1.1",
+          "%AsyncGeneratorPrototype%.constructor",
+          "sec-asyncgenerator-prototype-constructor"
+        ],
+        [
+          "27.6.1.2",
+          "%AsyncGeneratorPrototype%.next ( value )",
+          "sec-asyncgenerator-prototype-next",
+          "Запрашивает следующий шаг и при возможности возобновляет выполнение. У асинхронного итератора результат передаётся через Promise."
+        ],
+        [
+          "27.6.1.3",
+          "%AsyncGeneratorPrototype%.return ( value )",
+          "sec-asyncgenerator-prototype-return",
+          "Запрашивает завершение и позволяет выполнить предусмотренную очистку."
+        ],
+        [
+          "27.6.1.4",
+          "%AsyncGeneratorPrototype%.throw ( exception )",
+          "sec-asyncgenerator-prototype-throw",
+          "Передаёт исключение в приостановленное вычисление или соответствующую операцию обёрнутого итератора."
+        ],
+        [
+          "27.6.1.5",
+          "%AsyncGeneratorPrototype% [ %Symbol.toStringTag% ]",
+          "sec-asyncgenerator-prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.6.2",
+          "Properties of AsyncGenerator Instances",
+          "sec-properties-of-asyncgenerator-intances"
+        ],
+        [
+          "27.6.3",
+          "AsyncGenerator Abstract Operations",
+          "sec-asyncgenerator-abstract-operations"
+        ],
+        [
+          "27.6.3.1",
+          "AsyncGeneratorRequest Records",
+          "sec-asyncgeneratorrequest-records"
+        ],
+        [
+          "27.6.3.2",
+          "AsyncGeneratorStart ( generator, generatorBody )",
+          "sec-asyncgeneratorstart"
+        ],
+        [
+          "27.6.3.3",
+          "AsyncGeneratorValidate ( generator, generatorBrand )",
+          "sec-asyncgeneratorvalidate"
+        ],
+        [
+          "27.6.3.4",
+          "AsyncGeneratorEnqueue ( generator, completion, promiseCapability )",
+          "sec-asyncgeneratorenqueue"
+        ],
+        [
+          "27.6.3.5",
+          "AsyncGeneratorCompleteStep ( generator, completion, done [ , realm ] )",
+          "sec-asyncgeneratorcompletestep"
+        ],
+        [
+          "27.6.3.6",
+          "AsyncGeneratorResume ( generator, completion )",
+          "sec-asyncgeneratorresume"
+        ],
+        [
+          "27.6.3.7",
+          "AsyncGeneratorUnwrapYieldResumption ( resumptionValue )",
+          "sec-asyncgeneratorunwrapyieldresumption"
+        ],
+        [
+          "27.6.3.8",
+          "AsyncGeneratorYield ( value )",
+          "sec-asyncgeneratoryield"
+        ],
+        [
+          "27.6.3.9",
+          "AsyncGeneratorAwaitReturn ( generator )",
+          "sec-asyncgeneratorawaitreturn"
+        ],
+        [
+          "27.6.3.10",
+          "AsyncGeneratorDrainQueue ( generator )",
+          "sec-asyncgeneratordrainqueue"
+        ],
+        [
+          "27.6.3.11",
+          "CreateAsyncIteratorFromClosure ( closure, generatorBrand, generatorPrototype )",
+          "sec-createasynciteratorfromclosure"
+        ]
+      ]
+    },
+    {
+      "clause": "27.7",
+      "title": "Конструктор асинхронных функций",
+      "text": "Создаёт async-функцию из текста. Результат последующего вызова такой функции наблюдается через Promise.",
+      "anchor": "sec-async-function-objects",
+      "entries": [
+        [
+          "27.7.1",
+          "The AsyncFunction Constructor",
+          "sec-async-function-constructor"
+        ],
+        [
+          "27.7.1.1",
+          "AsyncFunction ( ...parameterArgs, bodyArg )",
+          "sec-async-function-constructor-arguments"
+        ],
+        [
+          "27.7.2",
+          "Properties of the AsyncFunction Constructor",
+          "sec-async-function-constructor-properties"
+        ],
+        [
+          "27.7.2.1",
+          "AsyncFunction.prototype",
+          "sec-async-function-constructor-prototype"
+        ],
+        [
+          "27.7.3",
+          "Properties of the AsyncFunction Prototype Object",
+          "sec-async-function-prototype-properties"
+        ],
+        [
+          "27.7.3.1",
+          "AsyncFunction.prototype.constructor",
+          "sec-async-function-prototype-properties-constructor",
+          "Исходная ссылка на конструктор функций соответствующего вида."
+        ],
+        [
+          "27.7.3.2",
+          "AsyncFunction.prototype [ %Symbol.toStringTag% ]",
+          "sec-async-function-prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "27.7.4",
+          "AsyncFunction Instances",
+          "sec-async-function-instances"
+        ],
+        [
+          "27.7.4.1",
+          "length",
+          "sec-async-function-instances-length"
+        ],
+        [
+          "27.7.4.2",
+          "name",
+          "sec-async-function-instances-name"
+        ],
+        [
+          "27.7.5",
+          "Async Functions Abstract Operations",
+          "sec-async-functions-abstract-operations"
+        ],
+        [
+          "27.7.5.1",
+          "AsyncFunctionStart ( promiseCapability, asyncFunctionBody )",
+          "sec-async-functions-abstract-operations-async-function-start"
+        ],
+        [
+          "27.7.5.2",
+          "AsyncBlockStart ( promiseCapability, asyncBody, asyncContext )",
+          "sec-asyncblockstart"
+        ],
+        [
+          "27.7.5.3",
+          "Await ( value )",
+          "await"
+        ]
+      ]
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "title": "JavaScript language",
+  "intro": "Every chapter and annex of ECMA-262 2025 with explanations in Russian, code examples and links to individual clauses.",
+  "loading": "Loading topics…",
+  "error": "Topics could not be loaded.",
+  "retry": "Try again",
+  "search": "Search by topic, name or clause",
+  "placeholder": "For example, Promise.allSettled or 13.15",
+  "results": "Matching clauses",
+  "empty": "No matches. Try another name or clause number.",
+  "notice": "ECMA-262 table of contents · © Ecma International 2025. License notice"
+}

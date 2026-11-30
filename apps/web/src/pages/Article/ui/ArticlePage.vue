@@ -32,7 +32,19 @@
       >
         <template v-if="summary">
           <div class="article-meta">{{ summary.group }} <span>/</span> §&nbsp;{{ summary.clause }}</div>
-          <h1 data-testid="article-title"><MethodName :name="summary.title" /></h1>
+          <RouterLink
+            v-if="isChapter"
+            :to="{ name: 'language' }"
+            class="chapter-link"
+            >{{ t('language') }}</RouterLink
+          >
+          <h1 data-testid="article-title">
+            <template v-if="isChapter">{{ summary.title }}</template
+            ><MethodName
+              v-else
+              :name="summary.title"
+            />
+          </h1>
           <p class="lead">{{ summary.summary }}</p>
         </template>
         <div
@@ -55,7 +67,7 @@
         >
           <summary>
             <span>{{ t('content') }}</span
-            ><strong>{{ t(active === 'examples' ? 'example' : active) }}</strong
+            ><strong>{{ t(labels[active]) }}</strong
             ><i
               aria-hidden="true"
               class="pi pi-chevron-down"
@@ -64,16 +76,18 @@
           <ArticleContents
             @select="closeContents"
             :active="active"
+            :labels="labels"
           />
         </details>
         <h2
           tabindex="-1"
           id="syntax"
         >
-          {{ t('syntax') }}
+          {{ t(labels.syntax) }}
         </h2>
+        <p v-if="data && isChapter">{{ data.details }}</p>
         <pre
-          v-if="data"
+          v-else-if="data"
           :aria-label="t('syntax')"
           class="syntax"
           role="region"
@@ -87,9 +101,13 @@
           tabindex="-1"
           id="behavior"
         >
-          {{ t('behavior') }}
+          {{ t(labels.behavior) }}
         </h2>
-        <p v-if="data">{{ data.details }}</p>
+        <ChapterSections
+          v-if="isChapter && data"
+          :sections="data.sections ?? []"
+        />
+        <p v-else-if="data">{{ data.details }}</p>
         <div
           v-else
           class="body-loading"
@@ -159,7 +177,10 @@
       </article>
       <aside>
         <h3>{{ t('content') }}</h3>
-        <ArticleContents :active="active" />
+        <ArticleContents
+          :active="active"
+          :labels="labels"
+        />
         <hr />
         <a
           v-if="data"
@@ -193,6 +214,7 @@
   import { useTranslation } from '@process/i18next/useTranslation'
   import MethodName from '@shared/ui/MethodName.vue'
   import ArticleContents from './ArticleContents.vue'
+  import ChapterSections from './ChapterSections.vue'
   import ExamplePlayground from './ExamplePlayground.vue'
   import { useArticleContents } from '../model/useArticleContents'
   const { t } = useTranslation('pages_article')
@@ -213,6 +235,15 @@
   const active = useArticleContents(articleElement, ready)
   const catalog = useCatalog()
   const summary = computed(() => data.value ?? catalog.data.value?.find((item) => item.slug === slug.value))
+  const isChapter = computed(() => summary.value?.kind === 'chapter')
+  const labels = computed(
+    () =>
+      ({
+        syntax: isChapter.value ? 'overview' : 'syntax',
+        behavior: isChapter.value ? 'topics' : 'behavior',
+        examples: 'example',
+      }) as const,
+  )
   const exampleId = ref(0)
   const example = computed(() => data.value?.examples[exampleId.value])
   watch(

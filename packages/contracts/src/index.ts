@@ -1,4 +1,6 @@
 export interface ArticleSummary {
+  headings?: { clause: string; title: string }[]
+  kind?: 'method' | 'chapter'
   slug: string
   title: string
   group: string
@@ -12,6 +14,13 @@ export interface ArticleSpecNote {
 }
 
 export interface Article extends ArticleSummary {
+  sections?: {
+    clause: string
+    title: string
+    text: string
+    url: string
+    entries: { clause: string; title: string; url: string; text?: string }[]
+  }[]
   source: string
   syntax: string
   details: string
@@ -19,4 +28,10 @@ export interface Article extends ArticleSummary {
   /** Present in articles saved before structured notes were introduced. */
   specNote?: string
   examples: { title: string; code: string; output: string }[]
+}
+
+export interface ClauseMatch {
+  slug: string
+  clause: string
+  title: string
 }

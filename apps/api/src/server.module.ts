@@ -52,9 +52,20 @@ class PagesController {
           '/',
           data,
           'Справочник JavaScript — Script Almanac',
-          'Методы JavaScript с примерами кода, результатами и ссылками на ECMAScript.',
+          'Язык JavaScript с примерами кода, результатами и ссылками на ECMAScript.',
         ),
       )
+  }
+
+  @Get('language')
+  async language(@Req() req: { originalUrl: string }) {
+    return this.page(
+      req.originalUrl,
+      '/language',
+      await this.articles.list(),
+      'Язык JavaScript — Script Almanac',
+      'Темы ECMAScript 2025 с объяснениями, примерами кода и ссылками на пункты стандарта.',
+    )
   }
 
   @Get('environments')
@@ -97,7 +108,12 @@ class PagesController {
   @Header('Content-Type', 'application/xml')
   async sitemap() {
     const articles = await this.articles.list()
-    const paths = ['/', '/environments', ...articles.map((article) => '/articles/' + encodeURIComponent(article.slug))]
+    const paths = [
+      '/',
+      '/language',
+      '/environments',
+      ...articles.map((article) => '/articles/' + encodeURIComponent(article.slug)),
+    ]
     return (
       '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       paths.map((path) => '<url><loc>' + escape(origin + path) + '</loc></url>').join('') +

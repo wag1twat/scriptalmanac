@@ -1,0 +1,544 @@
+{
+  "title": "Области видимости и контекст выполнения",
+  "summary": "Поиск переменной идёт через записи окружений. Функция сохраняет связь с окружением, в котором была создана.",
+  "details": "Контекст выполнения хранит сведения, необходимые для продолжения вычисления. Realm объединяет глобальное окружение и набор встроенных объектов. Jobs позволяют выполнять работу позже, а агенты описывают независимые последовательности выполнения.",
+  "example": {
+    "title": "Что сохраняет замыкание",
+    "text": "Вызовы одной возвращённой функции обращаются к одной привязке count. Новый вызов make создаёт отдельное окружение со своим счётчиком.",
+    "code": "function make() {\n  let count = 0\n  return () => ++count\n}\nconst next = make()\nconsole.log([next(), next(), make()()])",
+    "output": "[1,2,1]"
+  },
+  "clause": "9",
+  "source": "https://tc39.es/ecma262/2025/multipage/executable-code-and-execution-contexts.html#sec-executable-code-and-execution-contexts",
+  "slug": "executable-code-and-execution-contexts",
+  "sections": [
+    {
+      "clause": "9.1",
+      "title": "Записи окружений",
+      "text": "Они хранят привязки имён и позволяют искать имя во внешнем окружении. У функций, модулей и глобального кода набор необходимых операций различается.",
+      "anchor": "sec-environment-records",
+      "entries": [
+        [
+          "9.1.1",
+          "The Environment Record Type Hierarchy",
+          "sec-the-environment-record-type-hierarchy"
+        ],
+        [
+          "9.1.1.1",
+          "Declarative Environment Records",
+          "sec-declarative-environment-records"
+        ],
+        [
+          "9.1.1.1.1",
+          "HasBinding ( N )",
+          "sec-declarative-environment-records-hasbinding-n"
+        ],
+        [
+          "9.1.1.1.2",
+          "CreateMutableBinding ( N, D )",
+          "sec-declarative-environment-records-createmutablebinding-n-d"
+        ],
+        [
+          "9.1.1.1.3",
+          "CreateImmutableBinding ( N, S )",
+          "sec-declarative-environment-records-createimmutablebinding-n-s"
+        ],
+        [
+          "9.1.1.1.4",
+          "InitializeBinding ( N, V )",
+          "sec-declarative-environment-records-initializebinding-n-v"
+        ],
+        [
+          "9.1.1.1.5",
+          "SetMutableBinding ( N, V, S )",
+          "sec-declarative-environment-records-setmutablebinding-n-v-s"
+        ],
+        [
+          "9.1.1.1.6",
+          "GetBindingValue ( N, S )",
+          "sec-declarative-environment-records-getbindingvalue-n-s"
+        ],
+        [
+          "9.1.1.1.7",
+          "DeleteBinding ( N )",
+          "sec-declarative-environment-records-deletebinding-n"
+        ],
+        [
+          "9.1.1.1.8",
+          "HasThisBinding ( )",
+          "sec-declarative-environment-records-hasthisbinding"
+        ],
+        [
+          "9.1.1.1.9",
+          "HasSuperBinding ( )",
+          "sec-declarative-environment-records-hassuperbinding"
+        ],
+        [
+          "9.1.1.1.10",
+          "WithBaseObject ( )",
+          "sec-declarative-environment-records-withbaseobject"
+        ],
+        [
+          "9.1.1.2",
+          "Object Environment Records",
+          "sec-object-environment-records"
+        ],
+        [
+          "9.1.1.2.1",
+          "HasBinding ( N )",
+          "sec-object-environment-records-hasbinding-n"
+        ],
+        [
+          "9.1.1.2.2",
+          "CreateMutableBinding ( N, D )",
+          "sec-object-environment-records-createmutablebinding-n-d"
+        ],
+        [
+          "9.1.1.2.3",
+          "CreateImmutableBinding ( N, S )",
+          "sec-object-environment-records-createimmutablebinding-n-s"
+        ],
+        [
+          "9.1.1.2.4",
+          "InitializeBinding ( N, V )",
+          "sec-object-environment-records-initializebinding-n-v"
+        ],
+        [
+          "9.1.1.2.5",
+          "SetMutableBinding ( N, V, S )",
+          "sec-object-environment-records-setmutablebinding-n-v-s"
+        ],
+        [
+          "9.1.1.2.6",
+          "GetBindingValue ( N, S )",
+          "sec-object-environment-records-getbindingvalue-n-s"
+        ],
+        [
+          "9.1.1.2.7",
+          "DeleteBinding ( N )",
+          "sec-object-environment-records-deletebinding-n"
+        ],
+        [
+          "9.1.1.2.8",
+          "HasThisBinding ( )",
+          "sec-object-environment-records-hasthisbinding"
+        ],
+        [
+          "9.1.1.2.9",
+          "HasSuperBinding ( )",
+          "sec-object-environment-records-hassuperbinding"
+        ],
+        [
+          "9.1.1.2.10",
+          "WithBaseObject ( )",
+          "sec-object-environment-records-withbaseobject"
+        ],
+        [
+          "9.1.1.3",
+          "Function Environment Records",
+          "sec-function-environment-records"
+        ],
+        [
+          "9.1.1.3.1",
+          "BindThisValue ( envRec, V )",
+          "sec-bindthisvalue"
+        ],
+        [
+          "9.1.1.3.2",
+          "HasThisBinding ( )",
+          "sec-function-environment-records-hasthisbinding"
+        ],
+        [
+          "9.1.1.3.3",
+          "HasSuperBinding ( )",
+          "sec-function-environment-records-hassuperbinding"
+        ],
+        [
+          "9.1.1.3.4",
+          "GetThisBinding ( )",
+          "sec-function-environment-records-getthisbinding"
+        ],
+        [
+          "9.1.1.3.5",
+          "GetSuperBase ( envRec )",
+          "sec-getsuperbase"
+        ],
+        [
+          "9.1.1.4",
+          "Global Environment Records",
+          "sec-global-environment-records"
+        ],
+        [
+          "9.1.1.4.1",
+          "HasBinding ( N )",
+          "sec-global-environment-records-hasbinding-n"
+        ],
+        [
+          "9.1.1.4.2",
+          "CreateMutableBinding ( N, D )",
+          "sec-global-environment-records-createmutablebinding-n-d"
+        ],
+        [
+          "9.1.1.4.3",
+          "CreateImmutableBinding ( N, S )",
+          "sec-global-environment-records-createimmutablebinding-n-s"
+        ],
+        [
+          "9.1.1.4.4",
+          "InitializeBinding ( N, V )",
+          "sec-global-environment-records-initializebinding-n-v"
+        ],
+        [
+          "9.1.1.4.5",
+          "SetMutableBinding ( N, V, S )",
+          "sec-global-environment-records-setmutablebinding-n-v-s"
+        ],
+        [
+          "9.1.1.4.6",
+          "GetBindingValue ( N, S )",
+          "sec-global-environment-records-getbindingvalue-n-s"
+        ],
+        [
+          "9.1.1.4.7",
+          "DeleteBinding ( N )",
+          "sec-global-environment-records-deletebinding-n"
+        ],
+        [
+          "9.1.1.4.8",
+          "HasThisBinding ( )",
+          "sec-global-environment-records-hasthisbinding"
+        ],
+        [
+          "9.1.1.4.9",
+          "HasSuperBinding ( )",
+          "sec-global-environment-records-hassuperbinding"
+        ],
+        [
+          "9.1.1.4.10",
+          "WithBaseObject ( )",
+          "sec-global-environment-records-withbaseobject"
+        ],
+        [
+          "9.1.1.4.11",
+          "GetThisBinding ( )",
+          "sec-global-environment-records-getthisbinding"
+        ],
+        [
+          "9.1.1.4.12",
+          "HasLexicalDeclaration ( envRec, N )",
+          "sec-haslexicaldeclaration"
+        ],
+        [
+          "9.1.1.4.13",
+          "HasRestrictedGlobalProperty ( envRec, N )",
+          "sec-hasrestrictedglobalproperty"
+        ],
+        [
+          "9.1.1.4.14",
+          "CanDeclareGlobalVar ( envRec, N )",
+          "sec-candeclareglobalvar"
+        ],
+        [
+          "9.1.1.4.15",
+          "CanDeclareGlobalFunction ( envRec, N )",
+          "sec-candeclareglobalfunction"
+        ],
+        [
+          "9.1.1.4.16",
+          "CreateGlobalVarBinding ( envRec, N, D )",
+          "sec-createglobalvarbinding"
+        ],
+        [
+          "9.1.1.4.17",
+          "CreateGlobalFunctionBinding ( envRec, N, V, D )",
+          "sec-createglobalfunctionbinding"
+        ],
+        [
+          "9.1.1.5",
+          "Module Environment Records",
+          "sec-module-environment-records"
+        ],
+        [
+          "9.1.1.5.1",
+          "GetBindingValue ( N, S )",
+          "sec-module-environment-records-getbindingvalue-n-s"
+        ],
+        [
+          "9.1.1.5.2",
+          "DeleteBinding ( N )",
+          "sec-module-environment-records-deletebinding-n"
+        ],
+        [
+          "9.1.1.5.3",
+          "HasThisBinding ( )",
+          "sec-module-environment-records-hasthisbinding"
+        ],
+        [
+          "9.1.1.5.4",
+          "GetThisBinding ( )",
+          "sec-module-environment-records-getthisbinding"
+        ],
+        [
+          "9.1.1.5.5",
+          "CreateImportBinding ( envRec, N, M, N2 )",
+          "sec-createimportbinding"
+        ],
+        [
+          "9.1.2",
+          "Environment Record Operations",
+          "sec-environment-record-operations"
+        ],
+        [
+          "9.1.2.1",
+          "GetIdentifierReference ( env, name, strict )",
+          "sec-getidentifierreference"
+        ],
+        [
+          "9.1.2.2",
+          "NewDeclarativeEnvironment ( E )",
+          "sec-newdeclarativeenvironment"
+        ],
+        [
+          "9.1.2.3",
+          "NewObjectEnvironment ( O, W, E )",
+          "sec-newobjectenvironment"
+        ],
+        [
+          "9.1.2.4",
+          "NewFunctionEnvironment ( F, newTarget )",
+          "sec-newfunctionenvironment"
+        ],
+        [
+          "9.1.2.5",
+          "NewGlobalEnvironment ( G, thisValue )",
+          "sec-newglobalenvironment"
+        ],
+        [
+          "9.1.2.6",
+          "NewModuleEnvironment ( E )",
+          "sec-newmoduleenvironment"
+        ]
+      ]
+    },
+    {
+      "clause": "9.2",
+      "title": "Окружения приватных имён",
+      "text": "Запись приватного окружения связывает написанное в классе имя с конкретным приватным именем. Одинаковое написание в разных классах не объединяет поля.",
+      "anchor": "sec-privateenvironment-records",
+      "entries": [
+        [
+          "9.2.1",
+          "PrivateEnvironment Record Operations",
+          "sec-privateenvironment-record-operations"
+        ],
+        [
+          "9.2.1.1",
+          "NewPrivateEnvironment ( outerPrivateEnv )",
+          "sec-newprivateenvironment"
+        ],
+        [
+          "9.2.1.2",
+          "ResolvePrivateIdentifier ( privateEnv, identifier )",
+          "sec-resolve-private-identifier"
+        ]
+      ]
+    },
+    {
+      "clause": "9.3",
+      "title": "Realm",
+      "text": "Realm включает набор встроенных объектов и глобальное окружение. У значений из разных realm могут быть разные прототипы встроенных типов.",
+      "anchor": "sec-code-realms",
+      "entries": [
+        [
+          "9.3.1",
+          "InitializeHostDefinedRealm ( )",
+          "sec-initializehostdefinedrealm"
+        ],
+        [
+          "9.3.2",
+          "CreateIntrinsics ( realmRec )",
+          "sec-createintrinsics"
+        ],
+        [
+          "9.3.3",
+          "SetDefaultGlobalBindings ( realmRec )",
+          "sec-setdefaultglobalbindings"
+        ]
+      ]
+    },
+    {
+      "clause": "9.4",
+      "title": "Контексты выполнения",
+      "text": "При вызове функции активным становится её контекст. После завершения управление может вернуться к приостановленному вызывающему коду.",
+      "anchor": "sec-execution-contexts",
+      "entries": [
+        [
+          "9.4.1",
+          "GetActiveScriptOrModule ( )",
+          "sec-getactivescriptormodule"
+        ],
+        [
+          "9.4.2",
+          "ResolveBinding ( name [ , env ] )",
+          "sec-resolvebinding"
+        ],
+        [
+          "9.4.3",
+          "GetThisEnvironment ( )",
+          "sec-getthisenvironment"
+        ],
+        [
+          "9.4.4",
+          "ResolveThisBinding ( )",
+          "sec-resolvethisbinding"
+        ],
+        [
+          "9.4.5",
+          "GetNewTarget ( )",
+          "sec-getnewtarget"
+        ],
+        [
+          "9.4.6",
+          "GetGlobalObject ( )",
+          "sec-getglobalobject"
+        ]
+      ]
+    },
+    {
+      "clause": "9.5",
+      "title": "Задания и постановка в очередь",
+      "text": "Job представляет вычисление, которое будет запущено отдельно. Хосту передаётся, например, задание реакции Promise.",
+      "anchor": "sec-jobs",
+      "entries": [
+        [
+          "9.5.1",
+          "JobCallback Records",
+          "sec-jobcallback-records"
+        ],
+        [
+          "9.5.2",
+          "HostMakeJobCallback ( callback )",
+          "sec-hostmakejobcallback"
+        ],
+        [
+          "9.5.3",
+          "HostCallJobCallback ( jobCallback, V, argumentsList )",
+          "sec-hostcalljobcallback"
+        ],
+        [
+          "9.5.4",
+          "HostEnqueueGenericJob ( job, realm )",
+          "sec-hostenqueuegenericjob"
+        ],
+        [
+          "9.5.5",
+          "HostEnqueuePromiseJob ( job, realm )",
+          "sec-hostenqueuepromisejob"
+        ],
+        [
+          "9.5.6",
+          "HostEnqueueTimeoutJob ( timeoutJob, realm, milliseconds )",
+          "sec-hostenqueuetimeoutjob"
+        ]
+      ]
+    },
+    {
+      "clause": "9.6",
+      "title": "Агенты",
+      "text": "Агент выполняет последовательность шагов кода. Разные агенты могут взаимодействовать через разделяемую память, если это допускает их окружение.",
+      "anchor": "sec-agents",
+      "entries": [
+        [
+          "9.6.1",
+          "AgentSignifier ( )",
+          "sec-agentsignifier"
+        ],
+        [
+          "9.6.2",
+          "AgentCanSuspend ( )",
+          "sec-agentcansuspend"
+        ],
+        [
+          "9.6.3",
+          "IncrementModuleAsyncEvaluationCount ( )",
+          "sec-IncrementModuleAsyncEvaluationCount"
+        ]
+      ]
+    },
+    {
+      "clause": "9.7",
+      "title": "Кластеры агентов",
+      "text": "Кластер определяет множество агентов, для которых возможно совместное использование общей памяти.",
+      "anchor": "sec-agent-clusters",
+      "entries": []
+    },
+    {
+      "clause": "9.8",
+      "title": "Продвижение выполнения",
+      "text": "Правила forward progress описывают требования к возможности агента продолжить работу. Они не задают прикладное расписание выполнения задач.",
+      "anchor": "sec-forward-progress",
+      "entries": []
+    },
+    {
+      "clause": "9.9",
+      "title": "Удержание целей слабых ссылок",
+      "text": "Наблюдаемость цели WeakRef ограничена правилами живости и временного удержания. Логика программы не должна требовать немедленной финализации.",
+      "anchor": "sec-weakref-processing-model",
+      "entries": [
+        [
+          "9.9.1",
+          "Objectives",
+          "sec-weakref-invariants"
+        ],
+        [
+          "9.9.2",
+          "Liveness",
+          "sec-liveness"
+        ],
+        [
+          "9.9.3",
+          "Execution",
+          "sec-weakref-execution"
+        ],
+        [
+          "9.9.4",
+          "Host Hooks",
+          "sec-weakref-host-hooks"
+        ],
+        [
+          "9.9.4.1",
+          "HostEnqueueFinalizationRegistryCleanupJob ( finalizationRegistry )",
+          "sec-host-cleanup-finalization-registry"
+        ]
+      ]
+    },
+    {
+      "clause": "9.10",
+      "title": "Очистка списка удерживаемых объектов",
+      "text": "ClearKeptObjects освобождает временное удержание целей. Это даёт реализации возможность дальнейшей сборки, но не задаёт её момент.",
+      "anchor": "sec-clear-kept-objects",
+      "entries": []
+    },
+    {
+      "clause": "9.11",
+      "title": "Добавление цели в список удержания",
+      "text": "AddToKeptObjects сохраняет доступность значения на требуемом интервале выполнения.",
+      "anchor": "sec-addtokeptobjects",
+      "entries": []
+    },
+    {
+      "clause": "9.12",
+      "title": "Очистка регистра финализации",
+      "text": "CleanupFinalizationRegistry вызывает доступные обработчики очистки по правилам реестра. Регистрация цели не обещает вызов к определённому сроку.",
+      "anchor": "sec-cleanup-finalization-registry",
+      "entries": []
+    },
+    {
+      "clause": "9.13",
+      "title": "Допустимые слабые цели",
+      "text": "В слабой ссылке можно удерживать объект или символ, который не находится в глобальном реестре символов.",
+      "anchor": "sec-canbeheldweakly",
+      "entries": []
+    }
+  ]
+}

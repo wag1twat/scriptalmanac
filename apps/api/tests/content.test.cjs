@@ -16,7 +16,7 @@ test('У каждой статьи уникальный адрес', () => {
 test('Каждая статья дополняет описание пояснением из спецификации', () => {
   for (const article of articles) {
     assertSpecSection(article.source)
-    assert.match(article.clause, /^\d+(?:\.\d+)+$/)
+    assert.match(article.clause, /^(?:[1-9]\d*|[A-F])(?:\.\d+)*$/)
     const notes = article.specNotes
     assert.ok(notes?.length, article.slug)
     assert.equal(new Set(notes.map((note) => note.title)).size, notes.length, article.slug)
@@ -41,3 +41,21 @@ for (const article of articles) {
     })
   }
 }
+
+test('Редакция 2025 охватывает главы, приложения и вложенные пункты', () => {
+  const chapters = articles.filter((item) => item.kind === 'chapter')
+  const expected = [...Array.from({ length: 29 }, (_, index) => String(index + 1)), ...'ABCDEF']
+  assert.deepEqual(chapters.map((chapter) => chapter.clause), expected)
+  const numbers = new Set()
+  for (const chapter of chapters) {
+    for (const section of chapter.sections) {
+      assert.ok(section.title && section.text && section.clause.startsWith(chapter.clause + '.'))
+      for (const clause of [section, ...section.entries]) {
+        assertSpecSection(clause.url)
+        assert.ok(!numbers.has(clause.clause), clause.clause)
+        numbers.add(clause.clause)
+      }
+    }
+  }
+  assert.equal(numbers.size, 2198)
+})

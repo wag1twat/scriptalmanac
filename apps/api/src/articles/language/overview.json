@@ -1,0 +1,273 @@
+{
+  "title": "Язык, движок и хост",
+  "summary": "Одна и та же программа использует правила ECMAScript и возможности окружения, в которое встроен движок.",
+  "details": "Хост предоставляет точки взаимодействия с внешним миром. Сам язык определяет значения и операции над ними. Например, браузер предоставляет document, а обращение к унаследованному свойству подчиняется правилам ECMAScript.",
+  "example": {
+    "title": "Что такое прототип",
+    "text": "У обычного объекта есть внутренняя связь с прототипом. Если собственного свойства с нужным именем нет, чтение может найти его в прототипе.",
+    "code": "const defaults = { size: 2 }\nconst options = Object.create(defaults)\nconsole.log(options.size)",
+    "output": "2"
+  },
+  "clause": "4",
+  "source": "https://tc39.es/ecma262/2025/multipage/overview.html#sec-overview",
+  "slug": "overview",
+  "sections": [
+    {
+      "clause": "4.1",
+      "title": "Скрипты в вебе",
+      "text": "Код страницы сочетает объекты самого языка и интерфейсы, которые предоставляет браузер.",
+      "anchor": "sec-web-scripting",
+      "entries": []
+    },
+    {
+      "clause": "4.2",
+      "title": "Хост и реализация",
+      "text": "Хост создаёт окружение и выполняет предусмотренные стандартом операции взаимодействия. Реализация обеспечивает выполнение правил ECMAScript в этом окружении.",
+      "anchor": "sec-hosts-and-implementations",
+      "entries": []
+    },
+    {
+      "clause": "4.3",
+      "title": "Объектная модель и строгий режим",
+      "text": "Объекты могут наследовать свойства через прототип. Для части исходного текста строгий режим задаёт дополнительные ограничения и меняет отдельные правила выполнения.",
+      "anchor": "sec-ecmascript-overview",
+      "entries": [
+        [
+          "4.3.1",
+          "Objects",
+          "sec-objects"
+        ],
+        [
+          "4.3.2",
+          "The Strict Variant of ECMAScript",
+          "sec-strict-variant-of-ecmascript"
+        ]
+      ]
+    },
+    {
+      "clause": "4.4",
+      "title": "Термины",
+      "text": "Словарь различает, например, объект и конструктор, собственное и унаследованное свойство, решения реализации и решения хоста.",
+      "anchor": "sec-terms-and-definitions",
+      "entries": [
+        [
+          "4.4.1",
+          "implementation-approximated",
+          "sec-terms-and-definitions-implementation-approximated"
+        ],
+        [
+          "4.4.2",
+          "implementation-defined",
+          "sec-terms-and-definitions-implementation-defined"
+        ],
+        [
+          "4.4.3",
+          "host-defined",
+          "sec-terms-and-definitions-host-defined"
+        ],
+        [
+          "4.4.4",
+          "type",
+          "sec-type"
+        ],
+        [
+          "4.4.5",
+          "primitive value",
+          "sec-primitive-value"
+        ],
+        [
+          "4.4.6",
+          "object",
+          "sec-terms-and-definitions-object"
+        ],
+        [
+          "4.4.7",
+          "constructor",
+          "sec-constructor"
+        ],
+        [
+          "4.4.8",
+          "prototype",
+          "sec-terms-and-definitions-prototype"
+        ],
+        [
+          "4.4.9",
+          "ordinary object",
+          "sec-ordinary-object"
+        ],
+        [
+          "4.4.10",
+          "exotic object",
+          "sec-exotic-object"
+        ],
+        [
+          "4.4.11",
+          "standard object",
+          "sec-standard-object"
+        ],
+        [
+          "4.4.12",
+          "built-in object",
+          "sec-built-in-object"
+        ],
+        [
+          "4.4.13",
+          "undefined value",
+          "sec-undefined-value"
+        ],
+        [
+          "4.4.14",
+          "Undefined type",
+          "sec-terms-and-definitions-undefined-type"
+        ],
+        [
+          "4.4.15",
+          "null value",
+          "sec-null-value"
+        ],
+        [
+          "4.4.16",
+          "Null type",
+          "sec-terms-and-definitions-null-type"
+        ],
+        [
+          "4.4.17",
+          "Boolean value",
+          "sec-terms-and-definitions-boolean-value"
+        ],
+        [
+          "4.4.18",
+          "Boolean type",
+          "sec-terms-and-definitions-boolean-type"
+        ],
+        [
+          "4.4.19",
+          "Boolean object",
+          "sec-boolean-object"
+        ],
+        [
+          "4.4.20",
+          "String value",
+          "sec-terms-and-definitions-string-value"
+        ],
+        [
+          "4.4.21",
+          "String type",
+          "sec-terms-and-definitions-string-type"
+        ],
+        [
+          "4.4.22",
+          "String object",
+          "sec-string-object"
+        ],
+        [
+          "4.4.23",
+          "Number value",
+          "sec-terms-and-definitions-number-value"
+        ],
+        [
+          "4.4.24",
+          "Number type",
+          "sec-terms-and-definitions-number-type"
+        ],
+        [
+          "4.4.25",
+          "Number object",
+          "sec-number-object"
+        ],
+        [
+          "4.4.26",
+          "Infinity",
+          "sec-terms-and-definitions-infinity"
+        ],
+        [
+          "4.4.27",
+          "NaN",
+          "sec-terms-and-definitions-nan"
+        ],
+        [
+          "4.4.28",
+          "BigInt value",
+          "sec-terms-and-definitions-bigint-value"
+        ],
+        [
+          "4.4.29",
+          "BigInt type",
+          "sec-terms-and-definitions-bigint-type"
+        ],
+        [
+          "4.4.30",
+          "BigInt object",
+          "sec-bigint-object"
+        ],
+        [
+          "4.4.31",
+          "Symbol value",
+          "sec-symbol-value"
+        ],
+        [
+          "4.4.32",
+          "Symbol type",
+          "sec-terms-and-definitions-symbol-type"
+        ],
+        [
+          "4.4.33",
+          "Symbol object",
+          "sec-symbol-object"
+        ],
+        [
+          "4.4.34",
+          "function",
+          "sec-terms-and-definitions-function"
+        ],
+        [
+          "4.4.35",
+          "built-in function",
+          "sec-built-in-function"
+        ],
+        [
+          "4.4.36",
+          "built-in constructor",
+          "sec-built-in-constructor"
+        ],
+        [
+          "4.4.37",
+          "property",
+          "sec-property"
+        ],
+        [
+          "4.4.38",
+          "method",
+          "sec-method"
+        ],
+        [
+          "4.4.39",
+          "built-in method",
+          "sec-built-in-method"
+        ],
+        [
+          "4.4.40",
+          "attribute",
+          "sec-attribute"
+        ],
+        [
+          "4.4.41",
+          "own property",
+          "sec-own-property"
+        ],
+        [
+          "4.4.42",
+          "inherited property",
+          "sec-inherited-property"
+        ]
+      ]
+    },
+    {
+      "clause": "4.5",
+      "title": "Устройство стандарта",
+      "text": "Грамматика, алгоритмы выполнения и встроенная библиотека описаны в разных главах. Одно выражение часто требует обратиться к нескольким из них.",
+      "anchor": "sec-organization-of-this-specification",
+      "entries": []
+    }
+  ]
+}

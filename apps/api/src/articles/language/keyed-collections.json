@@ -1,0 +1,548 @@
+{
+  "title": "Map, Set и слабые коллекции",
+  "summary": "Map сопоставляет ключам значения, Set хранит уникальные значения. У слабых коллекций другие ограничения на ключи и наблюдение за содержимым.",
+  "details": "Map и Set сохраняют порядок добавления при обходе. Для числовых ключей NaN совпадает с NaN, а знаки нуля не различаются. WeakMap и WeakSet допускают объекты и незарегистрированные символы как слабые ключи; перечислить их содержимое средствами этих коллекций нельзя.",
+  "example": {
+    "title": "Два разных объекта как ключи",
+    "text": "Даже при одинаковых полях объекты имеют разную идентичность. Повторное добавление того же объекта в Set не создаёт вторую запись.",
+    "code": "const item = { id: 1 }\nconsole.log(new Set([item, item, { id: 1 }, NaN, NaN]).size)",
+    "output": "3"
+  },
+  "clause": "24",
+  "source": "https://tc39.es/ecma262/2025/multipage/keyed-collections.html#sec-keyed-collections",
+  "slug": "keyed-collections",
+  "sections": [
+    {
+      "clause": "24.1",
+      "title": "Map",
+      "text": "Запись сопоставляет ключу значение. Повторная запись по существующему ключу меняет значение и сохраняет место в порядке обхода.",
+      "anchor": "sec-map-objects",
+      "entries": [
+        [
+          "24.1.1",
+          "The Map Constructor",
+          "sec-map-constructor"
+        ],
+        [
+          "24.1.1.1",
+          "Map ( [ iterable ] )",
+          "sec-map-iterable"
+        ],
+        [
+          "24.1.1.2",
+          "AddEntriesFromIterable ( target, iterable, adder )",
+          "sec-add-entries-from-iterable"
+        ],
+        [
+          "24.1.2",
+          "Properties of the Map Constructor",
+          "sec-properties-of-the-map-constructor"
+        ],
+        [
+          "24.1.2.1",
+          "Map.groupBy ( items, callback )",
+          "sec-map.groupby",
+          "Группирует входные значения в Map по результату функции. Ключ группы может быть объектом."
+        ],
+        [
+          "24.1.2.2",
+          "Map.prototype",
+          "sec-map.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "24.1.2.3",
+          "get Map [ %Symbol.species% ]",
+          "sec-get-map-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "24.1.3",
+          "Properties of the Map Prototype Object",
+          "sec-properties-of-the-map-prototype-object"
+        ],
+        [
+          "24.1.3.1",
+          "Map.prototype.clear ( )",
+          "sec-map.prototype.clear",
+          "Удаляет все записи из коллекции."
+        ],
+        [
+          "24.1.3.2",
+          "Map.prototype.constructor",
+          "sec-map.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "24.1.3.3",
+          "Map.prototype.delete ( key )",
+          "sec-map.prototype.delete",
+          "Удаляет запись и сообщает, была ли она найдена."
+        ],
+        [
+          "24.1.3.4",
+          "Map.prototype.entries ( )",
+          "sec-map.prototype.entries",
+          "Перебирает пары ключ–значение в порядке добавления."
+        ],
+        [
+          "24.1.3.5",
+          "Map.prototype.forEach ( callback [ , thisArg ] )",
+          "sec-map.prototype.foreach",
+          "Вызывает функцию для записей в порядке добавления. Изменения коллекции во время обхода могут изменить посещаемые записи."
+        ],
+        [
+          "24.1.3.6",
+          "Map.prototype.get ( key )",
+          "sec-map.prototype.get",
+          "Возвращает значение, связанное с ключом, или undefined. Метод has позволяет различить отсутствие записи и сохранённый undefined."
+        ],
+        [
+          "24.1.3.7",
+          "Map.prototype.has ( key )",
+          "sec-map.prototype.has",
+          "Проверяет присутствие указанного ключа или элемента."
+        ],
+        [
+          "24.1.3.8",
+          "Map.prototype.keys ( )",
+          "sec-map.prototype.keys",
+          "Перебирает ключи в порядке добавления."
+        ],
+        [
+          "24.1.3.9",
+          "Map.prototype.set ( key, value )",
+          "sec-map.prototype.set",
+          "Создаёт или обновляет связь ключа со значением и возвращает коллекцию."
+        ],
+        [
+          "24.1.3.10",
+          "get Map.prototype.size",
+          "sec-get-map.prototype.size",
+          "Возвращает текущее число записей."
+        ],
+        [
+          "24.1.3.11",
+          "Map.prototype.values ( )",
+          "sec-map.prototype.values",
+          "Перебирает значения в порядке добавления."
+        ],
+        [
+          "24.1.3.12",
+          "Map.prototype [ %Symbol.iterator% ] ( )",
+          "sec-map.prototype-%symbol.iterator%",
+          "По умолчанию перебирает пары ключ–значение в порядке добавления."
+        ],
+        [
+          "24.1.3.13",
+          "Map.prototype [ %Symbol.toStringTag% ]",
+          "sec-map.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "24.1.4",
+          "Properties of Map Instances",
+          "sec-properties-of-map-instances"
+        ],
+        [
+          "24.1.5",
+          "Map Iterator Objects",
+          "sec-map-iterator-objects"
+        ],
+        [
+          "24.1.5.1",
+          "CreateMapIterator ( map, kind )",
+          "sec-createmapiterator"
+        ],
+        [
+          "24.1.5.2",
+          "The %MapIteratorPrototype% Object",
+          "sec-%mapiteratorprototype%-object"
+        ],
+        [
+          "24.1.5.2.1",
+          "%MapIteratorPrototype%.next ( )",
+          "sec-%mapiteratorprototype%.next"
+        ],
+        [
+          "24.1.5.2.2",
+          "%MapIteratorPrototype% [ %Symbol.toStringTag% ]",
+          "sec-%mapiteratorprototype%-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    },
+    {
+      "clause": "24.2",
+      "title": "Set",
+      "text": "Коллекция сохраняет уникальные значения. Добавление существующего значения не меняет размер и его место в порядке обхода.",
+      "anchor": "sec-set-objects",
+      "entries": [
+        [
+          "24.2.1",
+          "Abstract Operations For Set Objects",
+          "sec-abstract-operations-for-set-objects"
+        ],
+        [
+          "24.2.1.1",
+          "Set Records",
+          "sec-set-records"
+        ],
+        [
+          "24.2.1.2",
+          "GetSetRecord ( obj )",
+          "sec-getsetrecord"
+        ],
+        [
+          "24.2.1.3",
+          "SetDataHas ( setData, value )",
+          "sec-setdatahas"
+        ],
+        [
+          "24.2.1.4",
+          "SetDataIndex ( setData, value )",
+          "sec-setdataindex"
+        ],
+        [
+          "24.2.1.5",
+          "SetDataSize ( setData )",
+          "sec-setdatasize"
+        ],
+        [
+          "24.2.2",
+          "The Set Constructor",
+          "sec-set-constructor"
+        ],
+        [
+          "24.2.2.1",
+          "Set ( [ iterable ] )",
+          "sec-set-iterable"
+        ],
+        [
+          "24.2.3",
+          "Properties of the Set Constructor",
+          "sec-properties-of-the-set-constructor"
+        ],
+        [
+          "24.2.3.1",
+          "Set.prototype",
+          "sec-set.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "24.2.3.2",
+          "get Set [ %Symbol.species% ]",
+          "sec-get-set-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "24.2.4",
+          "Properties of the Set Prototype Object",
+          "sec-properties-of-the-set-prototype-object"
+        ],
+        [
+          "24.2.4.1",
+          "Set.prototype.add ( value )",
+          "sec-set.prototype.add",
+          "Добавляет элемент и возвращает коллекцию. Повторное добавление того же элемента не создаёт ещё одну запись."
+        ],
+        [
+          "24.2.4.2",
+          "Set.prototype.clear ( )",
+          "sec-set.prototype.clear",
+          "Удаляет все записи из коллекции."
+        ],
+        [
+          "24.2.4.3",
+          "Set.prototype.constructor",
+          "sec-set.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "24.2.4.4",
+          "Set.prototype.delete ( value )",
+          "sec-set.prototype.delete",
+          "Удаляет запись и сообщает, была ли она найдена."
+        ],
+        [
+          "24.2.4.5",
+          "Set.prototype.difference ( other )",
+          "sec-set.prototype.difference",
+          "Создаёт множество значений получателя, отсутствующих у второго множествоподобного объекта."
+        ],
+        [
+          "24.2.4.6",
+          "Set.prototype.entries ( )",
+          "sec-set.prototype.entries",
+          "Возвращает итератор пар, где оба значения равны самому элементу."
+        ],
+        [
+          "24.2.4.7",
+          "Set.prototype.forEach ( callback [ , thisArg ] )",
+          "sec-set.prototype.foreach",
+          "Вызывает функцию для записей в порядке добавления. Изменения коллекции во время обхода могут изменить посещаемые записи."
+        ],
+        [
+          "24.2.4.8",
+          "Set.prototype.has ( value )",
+          "sec-set.prototype.has",
+          "Проверяет присутствие указанного ключа или элемента."
+        ],
+        [
+          "24.2.4.9",
+          "Set.prototype.intersection ( other )",
+          "sec-set.prototype.intersection",
+          "Создаёт множество общих значений."
+        ],
+        [
+          "24.2.4.10",
+          "Set.prototype.isDisjointFrom ( other )",
+          "sec-set.prototype.isdisjointfrom",
+          "Проверяет, отсутствуют ли общие элементы."
+        ],
+        [
+          "24.2.4.11",
+          "Set.prototype.isSubsetOf ( other )",
+          "sec-set.prototype.issubsetof",
+          "Проверяет, есть ли каждый элемент получателя во втором множествоподобном объекте."
+        ],
+        [
+          "24.2.4.12",
+          "Set.prototype.isSupersetOf ( other )",
+          "sec-set.prototype.issupersetof",
+          "Проверяет, содержит ли получатель все элементы второго множествоподобного объекта."
+        ],
+        [
+          "24.2.4.13",
+          "Set.prototype.keys ( )",
+          "sec-set.prototype.keys",
+          "Перебирает значения множества. Первоначально ссылается на ту же функцию, что и values."
+        ],
+        [
+          "24.2.4.14",
+          "get Set.prototype.size",
+          "sec-get-set.prototype.size",
+          "Возвращает текущее число записей."
+        ],
+        [
+          "24.2.4.15",
+          "Set.prototype.symmetricDifference ( other )",
+          "sec-set.prototype.symmetricdifference",
+          "Возвращает значения, присутствующие ровно в одном из двух множеств."
+        ],
+        [
+          "24.2.4.16",
+          "Set.prototype.union ( other )",
+          "sec-set.prototype.union",
+          "Возвращает объединение значений обоих множеств."
+        ],
+        [
+          "24.2.4.17",
+          "Set.prototype.values ( )",
+          "sec-set.prototype.values",
+          "Перебирает значения в порядке добавления."
+        ],
+        [
+          "24.2.4.18",
+          "Set.prototype [ %Symbol.iterator% ] ( )",
+          "sec-set.prototype-%symbol.iterator%",
+          "По умолчанию создаёт итератор значений."
+        ],
+        [
+          "24.2.4.19",
+          "Set.prototype [ %Symbol.toStringTag% ]",
+          "sec-set.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "24.2.5",
+          "Properties of Set Instances",
+          "sec-properties-of-set-instances"
+        ],
+        [
+          "24.2.6",
+          "Set Iterator Objects",
+          "sec-set-iterator-objects"
+        ],
+        [
+          "24.2.6.1",
+          "CreateSetIterator ( set, kind )",
+          "sec-createsetiterator"
+        ],
+        [
+          "24.2.6.2",
+          "The %SetIteratorPrototype% Object",
+          "sec-%setiteratorprototype%-object"
+        ],
+        [
+          "24.2.6.2.1",
+          "%SetIteratorPrototype%.next ( )",
+          "sec-%setiteratorprototype%.next"
+        ],
+        [
+          "24.2.6.2.2",
+          "%SetIteratorPrototype% [ %Symbol.toStringTag% ]",
+          "sec-%setiteratorprototype%-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    },
+    {
+      "clause": "24.3",
+      "title": "WeakMap",
+      "text": "Слабые ключи позволяют связывать с объектом данные без самостоятельного удержания ключа через эту связь. Методов перечисления ключей нет.",
+      "anchor": "sec-weakmap-objects",
+      "entries": [
+        [
+          "24.3.1",
+          "The WeakMap Constructor",
+          "sec-weakmap-constructor"
+        ],
+        [
+          "24.3.1.1",
+          "WeakMap ( [ iterable ] )",
+          "sec-weakmap-iterable"
+        ],
+        [
+          "24.3.2",
+          "Properties of the WeakMap Constructor",
+          "sec-properties-of-the-weakmap-constructor"
+        ],
+        [
+          "24.3.2.1",
+          "WeakMap.prototype",
+          "sec-weakmap.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "24.3.3",
+          "Properties of the WeakMap Prototype Object",
+          "sec-properties-of-the-weakmap-prototype-object"
+        ],
+        [
+          "24.3.3.1",
+          "WeakMap.prototype.constructor",
+          "sec-weakmap.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "24.3.3.2",
+          "WeakMap.prototype.delete ( key )",
+          "sec-weakmap.prototype.delete",
+          "Удаляет запись и сообщает, была ли она найдена."
+        ],
+        [
+          "24.3.3.3",
+          "WeakMap.prototype.get ( key )",
+          "sec-weakmap.prototype.get",
+          "Возвращает значение, связанное с ключом, или undefined. Метод has позволяет различить отсутствие записи и сохранённый undefined."
+        ],
+        [
+          "24.3.3.4",
+          "WeakMap.prototype.has ( key )",
+          "sec-weakmap.prototype.has",
+          "Проверяет присутствие указанного ключа или элемента."
+        ],
+        [
+          "24.3.3.5",
+          "WeakMap.prototype.set ( key, value )",
+          "sec-weakmap.prototype.set",
+          "Создаёт или обновляет связь ключа со значением и возвращает коллекцию."
+        ],
+        [
+          "24.3.3.6",
+          "WeakMap.prototype [ %Symbol.toStringTag% ]",
+          "sec-weakmap.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "24.3.4",
+          "Properties of WeakMap Instances",
+          "sec-properties-of-weakmap-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "24.4",
+      "title": "WeakSet",
+      "text": "Слабое множество проверяет присутствие допустимой цели по идентичности. Узнать список всех живых элементов через WeakSet нельзя.",
+      "anchor": "sec-weakset-objects",
+      "entries": [
+        [
+          "24.4.1",
+          "The WeakSet Constructor",
+          "sec-weakset-constructor"
+        ],
+        [
+          "24.4.1.1",
+          "WeakSet ( [ iterable ] )",
+          "sec-weakset-iterable"
+        ],
+        [
+          "24.4.2",
+          "Properties of the WeakSet Constructor",
+          "sec-properties-of-the-weakset-constructor"
+        ],
+        [
+          "24.4.2.1",
+          "WeakSet.prototype",
+          "sec-weakset.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "24.4.3",
+          "Properties of the WeakSet Prototype Object",
+          "sec-properties-of-the-weakset-prototype-object"
+        ],
+        [
+          "24.4.3.1",
+          "WeakSet.prototype.add ( value )",
+          "sec-weakset.prototype.add",
+          "Добавляет элемент и возвращает коллекцию. Повторное добавление того же элемента не создаёт ещё одну запись."
+        ],
+        [
+          "24.4.3.2",
+          "WeakSet.prototype.constructor",
+          "sec-weakset.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "24.4.3.3",
+          "WeakSet.prototype.delete ( value )",
+          "sec-weakset.prototype.delete",
+          "Удаляет запись и сообщает, была ли она найдена."
+        ],
+        [
+          "24.4.3.4",
+          "WeakSet.prototype.has ( value )",
+          "sec-weakset.prototype.has",
+          "Проверяет присутствие указанного ключа или элемента."
+        ],
+        [
+          "24.4.3.5",
+          "WeakSet.prototype [ %Symbol.toStringTag% ]",
+          "sec-weakset.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "24.4.4",
+          "Properties of WeakSet Instances",
+          "sec-properties-of-weakset-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "24.5",
+      "title": "Общие операции коллекций",
+      "text": "Алгоритмы описывают канонизацию ключей и работу с данными коллекций, чтобы методы согласованно обрабатывали повторяющиеся значения.",
+      "anchor": "sec-abstract-operations-for-keyed-collections",
+      "entries": [
+        [
+          "24.5.1",
+          "CanonicalizeKeyedCollectionKey ( key )",
+          "sec-canonicalizekeyedcollectionkey"
+        ]
+      ]
+    }
+  ]
+}

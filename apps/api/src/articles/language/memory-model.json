@@ -1,0 +1,176 @@
+{
+  "title": "Модель общей памяти",
+  "summary": "Когда агенты обращаются к одной области разделяемой памяти, спецификация определяет допустимые наблюдения через события и отношения между ними.",
+  "details": "Атомарные операции позволяют согласовать доступ к общей памяти. При анализе нескольких агентов важны порядок событий внутри агента и связи синхронизации между агентами. Порядок строк в двух разных программах сам по себе не устанавливает такую связь.",
+  "example": {
+    "title": "Два представления общей памяти",
+    "text": "Оба представления используют один SharedArrayBuffer. Чтение после записи в том же агенте даёт 7. Чтобы перенести этот вывод на несколько агентов, нужно установить порядок между записью и чтением.",
+    "code": "const buffer = new SharedArrayBuffer(1)\nconst left = new Uint8Array(buffer)\nconst right = new Uint8Array(buffer)\nleft[0] = 7\nconsole.log(right[0])",
+    "output": "7"
+  },
+  "clause": "29",
+  "source": "https://tc39.es/ecma262/2025/multipage/memory-model.html#sec-memory-model",
+  "slug": "memory-model",
+  "sections": [
+    {
+      "clause": "29.1",
+      "title": "Основы модели",
+      "text": "Модель рассматривает доступ к общей памяти как набор событий и устанавливает, какие наблюдаемые результаты допустимы.",
+      "anchor": "sec-memory-model-fundamentals",
+      "entries": []
+    },
+    {
+      "clause": "29.2",
+      "title": "События агента",
+      "text": "Для чтения, записи, атомарных действий и синхронизации фиксируются сведения, необходимые для сравнения действий агентов.",
+      "anchor": "sec-agent-event-records",
+      "entries": []
+    },
+    {
+      "clause": "29.3",
+      "title": "Выбранные значения",
+      "text": "Запись выбранного значения помогает описать, какое значение получило чтение в рассматриваемом выполнении.",
+      "anchor": "sec-chosen-value-records",
+      "entries": []
+    },
+    {
+      "clause": "29.4",
+      "title": "Возможное выполнение",
+      "text": "Стандарт рассматривает кандидата с конкретными событиями и наблюдениями, затем проверяет его на допустимость.",
+      "anchor": "sec-candidate-executions",
+      "entries": []
+    },
+    {
+      "clause": "29.5",
+      "title": "Операции модели памяти",
+      "text": "Вспомогательные алгоритмы связывают операции над байтами с событиями общей памяти и их результатами.",
+      "anchor": "sec-abstract-operations-for-the-memory-model",
+      "entries": [
+        [
+          "29.5.1",
+          "EventSet ( execution )",
+          "sec-event-set"
+        ],
+        [
+          "29.5.2",
+          "SharedDataBlockEventSet ( execution )",
+          "sec-sharedatablockeventset"
+        ],
+        [
+          "29.5.3",
+          "HostEventSet ( execution )",
+          "sec-hosteventset"
+        ],
+        [
+          "29.5.4",
+          "ComposeWriteEventBytes ( execution, byteIndex, Ws )",
+          "sec-composewriteeventbytes"
+        ],
+        [
+          "29.5.5",
+          "ValueOfReadEvent ( execution, R )",
+          "sec-valueofreadevent"
+        ]
+      ]
+    },
+    {
+      "clause": "29.6",
+      "title": "Отношения между событиями",
+      "text": "Порядок внутри агента и отношения синхронизации участвуют в построении happens-before. Через них можно рассуждать о видимости записей.",
+      "anchor": "sec-relations-of-candidate-executions",
+      "entries": [
+        [
+          "29.6.1",
+          "is-agent-order-before",
+          "sec-agent-order"
+        ],
+        [
+          "29.6.2",
+          "reads-bytes-from",
+          "sec-reads-bytes-from"
+        ],
+        [
+          "29.6.3",
+          "reads-from",
+          "sec-reads-from"
+        ],
+        [
+          "29.6.4",
+          "host-synchronizes-with",
+          "sec-host-synchronizes-with"
+        ],
+        [
+          "29.6.5",
+          "synchronizes-with",
+          "sec-synchronizes-with"
+        ],
+        [
+          "29.6.6",
+          "happens-before",
+          "sec-happens-before"
+        ]
+      ]
+    },
+    {
+      "clause": "29.7",
+      "title": "Допустимость выполнения",
+      "text": "Наблюдаемый результат должен удовлетворять ограничениям стандарта на совокупность событий, связей и выбранных значений.",
+      "anchor": "sec-properties-of-valid-executions",
+      "entries": [
+        [
+          "29.7.1",
+          "Valid Chosen Reads",
+          "sec-valid-chosen-reads"
+        ],
+        [
+          "29.7.2",
+          "Coherent Reads",
+          "sec-coherent-reads"
+        ],
+        [
+          "29.7.3",
+          "Tear Free Reads",
+          "sec-tear-free-aligned-reads"
+        ],
+        [
+          "29.7.4",
+          "Sequentially Consistent Atomics",
+          "sec-memory-order"
+        ],
+        [
+          "29.7.5",
+          "Valid Executions",
+          "sec-valid-executions"
+        ]
+      ]
+    },
+    {
+      "clause": "29.8",
+      "title": "Конфликтующие события",
+      "text": "Для анализа гонок учитываются обращения к пересекающимся участкам памяти, их виды и порядок между ними.",
+      "anchor": "sec-races",
+      "entries": []
+    },
+    {
+      "clause": "29.9",
+      "title": "Гонки данных",
+      "text": "Несогласованные конкурентные обращения могут образовать гонку данных. Результат всё равно ограничен моделью памяти ECMAScript.",
+      "anchor": "sec-data-races",
+      "entries": []
+    },
+    {
+      "clause": "29.10",
+      "title": "Отсутствие гонок данных",
+      "text": "Для программ, удовлетворяющих условиям отсутствия гонок, стандарт даёт более сильные гарантии о допустимых наблюдениях.",
+      "anchor": "sec-data-race-freedom",
+      "entries": []
+    },
+    {
+      "clause": "29.11",
+      "title": "Работа с общей памятью",
+      "text": "Разделяйте области ответственности агентов и устанавливайте порядок передачи данных с помощью подходящей синхронизации.",
+      "anchor": "sec-shared-memory-guidelines",
+      "entries": []
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import type { Article } from '@scriptalmanac/contracts'
 
+import { languageChapters } from './language'
+
 export const articles: Article[] = [
   {
     slug: 'array-map',
@@ -504,4 +506,5 @@ export const articles: Article[] = [
       },
     ],
   },
+  ...languageChapters,
 ]

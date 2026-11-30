@@ -1,0 +1,681 @@
+{
+  "title": "Обычные и экзотические объекты",
+  "summary": "Чтение, запись и поиск свойств выражены через внутренние методы объектов. У массивов, прокси и некоторых других объектов отдельные методы имеют особое поведение.",
+  "details": "Для обычного объекта важны дескрипторы и цепочка прототипов. У массива запись индексного свойства может увеличить length, а уменьшение length может удалить элементы. Объект с числовыми ключами сам по себе такого поведения не получает.",
+  "example": {
+    "title": "Что делает запись по индексу",
+    "text": "При записи по ключу «3» пустой массив получает длину 4. Обычный объект сохраняет своё прежнее свойство length.",
+    "code": "const a = [], b = { length: 0 }\na[3] = b[3] = 7\nconsole.log([a.length, b.length])",
+    "output": "[4,0]"
+  },
+  "clause": "10",
+  "source": "https://tc39.es/ecma262/2025/multipage/ordinary-and-exotic-objects-behaviours.html#sec-ordinary-and-exotic-objects-behaviours",
+  "slug": "ordinary-and-exotic-objects-behaviours",
+  "sections": [
+    {
+      "clause": "10.1",
+      "title": "Обычные объекты",
+      "text": "Внутренние методы описывают чтение и изменение свойств и прототипа с учётом дескрипторов, унаследованных свойств и получателя операции.",
+      "anchor": "sec-ordinary-object-internal-methods-and-internal-slots",
+      "entries": [
+        [
+          "10.1.1",
+          "[[GetPrototypeOf]] ( )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-getprototypeof"
+        ],
+        [
+          "10.1.1.1",
+          "OrdinaryGetPrototypeOf ( O )",
+          "sec-ordinarygetprototypeof"
+        ],
+        [
+          "10.1.2",
+          "[[SetPrototypeOf]] ( V )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-setprototypeof-v"
+        ],
+        [
+          "10.1.2.1",
+          "OrdinarySetPrototypeOf ( O, V )",
+          "sec-ordinarysetprototypeof"
+        ],
+        [
+          "10.1.3",
+          "[[IsExtensible]] ( )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-isextensible"
+        ],
+        [
+          "10.1.3.1",
+          "OrdinaryIsExtensible ( O )",
+          "sec-ordinaryisextensible"
+        ],
+        [
+          "10.1.4",
+          "[[PreventExtensions]] ( )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-preventextensions"
+        ],
+        [
+          "10.1.4.1",
+          "OrdinaryPreventExtensions ( O )",
+          "sec-ordinarypreventextensions"
+        ],
+        [
+          "10.1.5",
+          "[[GetOwnProperty]] ( P )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-getownproperty-p"
+        ],
+        [
+          "10.1.5.1",
+          "OrdinaryGetOwnProperty ( O, P )",
+          "sec-ordinarygetownproperty"
+        ],
+        [
+          "10.1.6",
+          "[[DefineOwnProperty]] ( P, Desc )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-defineownproperty-p-desc"
+        ],
+        [
+          "10.1.6.1",
+          "OrdinaryDefineOwnProperty ( O, P, Desc )",
+          "sec-ordinarydefineownproperty"
+        ],
+        [
+          "10.1.6.2",
+          "IsCompatiblePropertyDescriptor ( Extensible, Desc, Current )",
+          "sec-iscompatiblepropertydescriptor"
+        ],
+        [
+          "10.1.6.3",
+          "ValidateAndApplyPropertyDescriptor ( O, P, extensible, Desc, current )",
+          "sec-validateandapplypropertydescriptor"
+        ],
+        [
+          "10.1.7",
+          "[[HasProperty]] ( P )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-hasproperty-p"
+        ],
+        [
+          "10.1.7.1",
+          "OrdinaryHasProperty ( O, P )",
+          "sec-ordinaryhasproperty"
+        ],
+        [
+          "10.1.8",
+          "[[Get]] ( P, Receiver )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-get-p-receiver"
+        ],
+        [
+          "10.1.8.1",
+          "OrdinaryGet ( O, P, Receiver )",
+          "sec-ordinaryget"
+        ],
+        [
+          "10.1.9",
+          "[[Set]] ( P, V, Receiver )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-set-p-v-receiver"
+        ],
+        [
+          "10.1.9.1",
+          "OrdinarySet ( O, P, V, Receiver )",
+          "sec-ordinaryset"
+        ],
+        [
+          "10.1.9.2",
+          "OrdinarySetWithOwnDescriptor ( O, P, V, Receiver, ownDesc )",
+          "sec-ordinarysetwithowndescriptor"
+        ],
+        [
+          "10.1.10",
+          "[[Delete]] ( P )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-delete-p"
+        ],
+        [
+          "10.1.10.1",
+          "OrdinaryDelete ( O, P )",
+          "sec-ordinarydelete"
+        ],
+        [
+          "10.1.11",
+          "[[OwnPropertyKeys]] ( )",
+          "sec-ordinary-object-internal-methods-and-internal-slots-ownpropertykeys"
+        ],
+        [
+          "10.1.11.1",
+          "OrdinaryOwnPropertyKeys ( O )",
+          "sec-ordinaryownpropertykeys"
+        ],
+        [
+          "10.1.12",
+          "OrdinaryObjectCreate ( proto [ , additionalInternalSlotsList ] )",
+          "sec-ordinaryobjectcreate"
+        ],
+        [
+          "10.1.13",
+          "OrdinaryCreateFromConstructor ( constructor, intrinsicDefaultProto [ , internalSlotsList ] )",
+          "sec-ordinarycreatefromconstructor"
+        ],
+        [
+          "10.1.14",
+          "GetPrototypeFromConstructor ( constructor, intrinsicDefaultProto )",
+          "sec-getprototypefromconstructor"
+        ],
+        [
+          "10.1.15",
+          "RequireInternalSlot ( O, internalSlot )",
+          "sec-requireinternalslot"
+        ]
+      ]
+    },
+    {
+      "clause": "10.2",
+      "title": "Функции языка",
+      "text": "Функция хранит код и окружение создания. Для вызова подготавливаются контекст, параметры и привязка this согласно виду функции.",
+      "anchor": "sec-ecmascript-function-objects",
+      "entries": [
+        [
+          "10.2.1",
+          "[[Call]] ( thisArgument, argumentsList )",
+          "sec-ecmascript-function-objects-call-thisargument-argumentslist"
+        ],
+        [
+          "10.2.1.1",
+          "PrepareForOrdinaryCall ( F, newTarget )",
+          "sec-prepareforordinarycall"
+        ],
+        [
+          "10.2.1.2",
+          "OrdinaryCallBindThis ( F, calleeContext, thisArgument )",
+          "sec-ordinarycallbindthis"
+        ],
+        [
+          "10.2.1.3",
+          "Runtime Semantics: EvaluateBody",
+          "sec-runtime-semantics-evaluatebody"
+        ],
+        [
+          "10.2.1.4",
+          "OrdinaryCallEvaluateBody ( F, argumentsList )",
+          "sec-ordinarycallevaluatebody"
+        ],
+        [
+          "10.2.2",
+          "[[Construct]] ( argumentsList, newTarget )",
+          "sec-ecmascript-function-objects-construct-argumentslist-newtarget"
+        ],
+        [
+          "10.2.3",
+          "OrdinaryFunctionCreate ( functionPrototype, sourceText, ParameterList, Body, thisMode, env, privateEnv )",
+          "sec-ordinaryfunctioncreate"
+        ],
+        [
+          "10.2.4",
+          "AddRestrictedFunctionProperties ( F, realm )",
+          "sec-addrestrictedfunctionproperties"
+        ],
+        [
+          "10.2.4.1",
+          "%ThrowTypeError% ( )",
+          "sec-%throwtypeerror%"
+        ],
+        [
+          "10.2.5",
+          "MakeConstructor ( F [ , writablePrototype [ , prototype ] ] )",
+          "sec-makeconstructor"
+        ],
+        [
+          "10.2.6",
+          "MakeClassConstructor ( F )",
+          "sec-makeclassconstructor"
+        ],
+        [
+          "10.2.7",
+          "MakeMethod ( F, homeObject )",
+          "sec-makemethod"
+        ],
+        [
+          "10.2.8",
+          "DefineMethodProperty ( homeObject, key, closure, enumerable )",
+          "sec-definemethodproperty"
+        ],
+        [
+          "10.2.9",
+          "SetFunctionName ( F, name [ , prefix ] )",
+          "sec-setfunctionname"
+        ],
+        [
+          "10.2.10",
+          "SetFunctionLength ( F, length )",
+          "sec-setfunctionlength"
+        ],
+        [
+          "10.2.11",
+          "FunctionDeclarationInstantiation ( func, argumentsList )",
+          "sec-functiondeclarationinstantiation"
+        ]
+      ]
+    },
+    {
+      "clause": "10.3",
+      "title": "Встроенные функции",
+      "text": "Их поведение задаётся алгоритмами стандарта. Возможности вызова и конструирования у конкретной встроенной функции определяются раздельно.",
+      "anchor": "sec-built-in-function-objects",
+      "entries": [
+        [
+          "10.3.1",
+          "[[Call]] ( thisArgument, argumentsList )",
+          "sec-built-in-function-objects-call-thisargument-argumentslist"
+        ],
+        [
+          "10.3.2",
+          "[[Construct]] ( argumentsList, newTarget )",
+          "sec-built-in-function-objects-construct-argumentslist-newtarget"
+        ],
+        [
+          "10.3.3",
+          "BuiltinCallOrConstruct ( F, thisArgument, argumentsList, newTarget )",
+          "sec-builtincallorconstruct"
+        ],
+        [
+          "10.3.4",
+          "CreateBuiltinFunction ( behaviour, length, name, additionalInternalSlotsList [ , realm [ , prototype [ , prefix ] ] ] )",
+          "sec-createbuiltinfunction"
+        ]
+      ]
+    },
+    {
+      "clause": "10.4",
+      "title": "Экзотические объекты",
+      "text": "У массивов, строковых обёрток, arguments и других специальных объектов отдельные внутренние методы отличаются от обычных.",
+      "anchor": "sec-built-in-exotic-object-internal-methods-and-slots",
+      "entries": [
+        [
+          "10.4.1",
+          "Bound Function Exotic Objects",
+          "sec-bound-function-exotic-objects"
+        ],
+        [
+          "10.4.1.1",
+          "[[Call]] ( thisArgument, argumentsList )",
+          "sec-bound-function-exotic-objects-call-thisargument-argumentslist"
+        ],
+        [
+          "10.4.1.2",
+          "[[Construct]] ( argumentsList, newTarget )",
+          "sec-bound-function-exotic-objects-construct-argumentslist-newtarget"
+        ],
+        [
+          "10.4.1.3",
+          "BoundFunctionCreate ( targetFunction, boundThis, boundArgs )",
+          "sec-boundfunctioncreate"
+        ],
+        [
+          "10.4.2",
+          "Array Exotic Objects",
+          "sec-array-exotic-objects"
+        ],
+        [
+          "10.4.2.1",
+          "[[DefineOwnProperty]] ( P, Desc )",
+          "sec-array-exotic-objects-defineownproperty-p-desc"
+        ],
+        [
+          "10.4.2.2",
+          "ArrayCreate ( length [ , proto ] )",
+          "sec-arraycreate"
+        ],
+        [
+          "10.4.2.3",
+          "ArraySpeciesCreate ( originalArray, length )",
+          "sec-arrayspeciescreate"
+        ],
+        [
+          "10.4.2.4",
+          "ArraySetLength ( A, Desc )",
+          "sec-arraysetlength"
+        ],
+        [
+          "10.4.3",
+          "String Exotic Objects",
+          "sec-string-exotic-objects"
+        ],
+        [
+          "10.4.3.1",
+          "[[GetOwnProperty]] ( P )",
+          "sec-string-exotic-objects-getownproperty-p"
+        ],
+        [
+          "10.4.3.2",
+          "[[DefineOwnProperty]] ( P, Desc )",
+          "sec-string-exotic-objects-defineownproperty-p-desc"
+        ],
+        [
+          "10.4.3.3",
+          "[[OwnPropertyKeys]] ( )",
+          "sec-string-exotic-objects-ownpropertykeys"
+        ],
+        [
+          "10.4.3.4",
+          "StringCreate ( value, prototype )",
+          "sec-stringcreate"
+        ],
+        [
+          "10.4.3.5",
+          "StringGetOwnProperty ( S, P )",
+          "sec-stringgetownproperty"
+        ],
+        [
+          "10.4.4",
+          "Arguments Exotic Objects",
+          "sec-arguments-exotic-objects"
+        ],
+        [
+          "10.4.4.1",
+          "[[GetOwnProperty]] ( P )",
+          "sec-arguments-exotic-objects-getownproperty-p"
+        ],
+        [
+          "10.4.4.2",
+          "[[DefineOwnProperty]] ( P, Desc )",
+          "sec-arguments-exotic-objects-defineownproperty-p-desc"
+        ],
+        [
+          "10.4.4.3",
+          "[[Get]] ( P, Receiver )",
+          "sec-arguments-exotic-objects-get-p-receiver"
+        ],
+        [
+          "10.4.4.4",
+          "[[Set]] ( P, V, Receiver )",
+          "sec-arguments-exotic-objects-set-p-v-receiver"
+        ],
+        [
+          "10.4.4.5",
+          "[[Delete]] ( P )",
+          "sec-arguments-exotic-objects-delete-p"
+        ],
+        [
+          "10.4.4.6",
+          "CreateUnmappedArgumentsObject ( argumentsList )",
+          "sec-createunmappedargumentsobject"
+        ],
+        [
+          "10.4.4.7",
+          "CreateMappedArgumentsObject ( func, formals, argumentsList, env )",
+          "sec-createmappedargumentsobject"
+        ],
+        [
+          "10.4.4.7.1",
+          "MakeArgGetter ( name, env )",
+          "sec-makearggetter"
+        ],
+        [
+          "10.4.4.7.2",
+          "MakeArgSetter ( name, env )",
+          "sec-makeargsetter"
+        ],
+        [
+          "10.4.5",
+          "TypedArray Exotic Objects",
+          "sec-typedarray-exotic-objects"
+        ],
+        [
+          "10.4.5.1",
+          "[[PreventExtensions]] ( )",
+          "sec-typedarray-preventextensions"
+        ],
+        [
+          "10.4.5.2",
+          "[[GetOwnProperty]] ( P )",
+          "sec-typedarray-getownproperty"
+        ],
+        [
+          "10.4.5.3",
+          "[[HasProperty]] ( P )",
+          "sec-typedarray-hasproperty"
+        ],
+        [
+          "10.4.5.4",
+          "[[DefineOwnProperty]] ( P, Desc )",
+          "sec-typedarray-defineownproperty"
+        ],
+        [
+          "10.4.5.5",
+          "[[Get]] ( P, Receiver )",
+          "sec-typedarray-get"
+        ],
+        [
+          "10.4.5.6",
+          "[[Set]] ( P, V, Receiver )",
+          "sec-typedarray-set"
+        ],
+        [
+          "10.4.5.7",
+          "[[Delete]] ( P )",
+          "sec-typedarray-delete"
+        ],
+        [
+          "10.4.5.8",
+          "[[OwnPropertyKeys]] ( )",
+          "sec-typedarray-ownpropertykeys"
+        ],
+        [
+          "10.4.5.9",
+          "TypedArray With Buffer Witness Records",
+          "sec-typedarray-with-buffer-witness-records"
+        ],
+        [
+          "10.4.5.10",
+          "MakeTypedArrayWithBufferWitnessRecord ( obj, order )",
+          "sec-maketypedarraywithbufferwitnessrecord"
+        ],
+        [
+          "10.4.5.11",
+          "TypedArrayCreate ( prototype )",
+          "sec-typedarraycreate"
+        ],
+        [
+          "10.4.5.12",
+          "TypedArrayByteLength ( taRecord )",
+          "sec-typedarraybytelength"
+        ],
+        [
+          "10.4.5.13",
+          "TypedArrayLength ( taRecord )",
+          "sec-typedarraylength"
+        ],
+        [
+          "10.4.5.14",
+          "IsTypedArrayOutOfBounds ( taRecord )",
+          "sec-istypedarrayoutofbounds"
+        ],
+        [
+          "10.4.5.15",
+          "IsTypedArrayFixedLength ( O )",
+          "sec-istypedarrayfixedlength"
+        ],
+        [
+          "10.4.5.16",
+          "IsValidIntegerIndex ( O, index )",
+          "sec-isvalidintegerindex"
+        ],
+        [
+          "10.4.5.17",
+          "TypedArrayGetElement ( O, index )",
+          "sec-typedarraygetelement"
+        ],
+        [
+          "10.4.5.18",
+          "TypedArraySetElement ( O, index, value )",
+          "sec-typedarraysetelement"
+        ],
+        [
+          "10.4.5.19",
+          "IsArrayBufferViewOutOfBounds ( O )",
+          "sec-isarraybufferviewoutofbounds"
+        ],
+        [
+          "10.4.6",
+          "Module Namespace Exotic Objects",
+          "sec-module-namespace-exotic-objects"
+        ],
+        [
+          "10.4.6.1",
+          "[[GetPrototypeOf]] ( )",
+          "sec-module-namespace-exotic-objects-getprototypeof"
+        ],
+        [
+          "10.4.6.2",
+          "[[SetPrototypeOf]] ( V )",
+          "sec-module-namespace-exotic-objects-setprototypeof-v"
+        ],
+        [
+          "10.4.6.3",
+          "[[IsExtensible]] ( )",
+          "sec-module-namespace-exotic-objects-isextensible"
+        ],
+        [
+          "10.4.6.4",
+          "[[PreventExtensions]] ( )",
+          "sec-module-namespace-exotic-objects-preventextensions"
+        ],
+        [
+          "10.4.6.5",
+          "[[GetOwnProperty]] ( P )",
+          "sec-module-namespace-exotic-objects-getownproperty-p"
+        ],
+        [
+          "10.4.6.6",
+          "[[DefineOwnProperty]] ( P, Desc )",
+          "sec-module-namespace-exotic-objects-defineownproperty-p-desc"
+        ],
+        [
+          "10.4.6.7",
+          "[[HasProperty]] ( P )",
+          "sec-module-namespace-exotic-objects-hasproperty-p"
+        ],
+        [
+          "10.4.6.8",
+          "[[Get]] ( P, Receiver )",
+          "sec-module-namespace-exotic-objects-get-p-receiver"
+        ],
+        [
+          "10.4.6.9",
+          "[[Set]] ( P, V, Receiver )",
+          "sec-module-namespace-exotic-objects-set-p-v-receiver"
+        ],
+        [
+          "10.4.6.10",
+          "[[Delete]] ( P )",
+          "sec-module-namespace-exotic-objects-delete-p"
+        ],
+        [
+          "10.4.6.11",
+          "[[OwnPropertyKeys]] ( )",
+          "sec-module-namespace-exotic-objects-ownpropertykeys"
+        ],
+        [
+          "10.4.6.12",
+          "ModuleNamespaceCreate ( module, exports )",
+          "sec-modulenamespacecreate"
+        ],
+        [
+          "10.4.7",
+          "Immutable Prototype Exotic Objects",
+          "sec-immutable-prototype-exotic-objects"
+        ],
+        [
+          "10.4.7.1",
+          "[[SetPrototypeOf]] ( V )",
+          "sec-immutable-prototype-exotic-objects-setprototypeof-v"
+        ],
+        [
+          "10.4.7.2",
+          "SetImmutablePrototype ( O, V )",
+          "sec-set-immutable-prototype"
+        ]
+      ]
+    },
+    {
+      "clause": "10.5",
+      "title": "Прокси",
+      "text": "Ловушки обработчика могут перехватывать действия над целью. После некоторых ловушек стандарт проверяет, согласуется ли возвращённый результат с обязательными инвариантами.",
+      "anchor": "sec-proxy-object-internal-methods-and-internal-slots",
+      "entries": [
+        [
+          "10.5.1",
+          "[[GetPrototypeOf]] ( )",
+          "sec-proxy-object-internal-methods-and-internal-slots-getprototypeof"
+        ],
+        [
+          "10.5.2",
+          "[[SetPrototypeOf]] ( V )",
+          "sec-proxy-object-internal-methods-and-internal-slots-setprototypeof-v"
+        ],
+        [
+          "10.5.3",
+          "[[IsExtensible]] ( )",
+          "sec-proxy-object-internal-methods-and-internal-slots-isextensible"
+        ],
+        [
+          "10.5.4",
+          "[[PreventExtensions]] ( )",
+          "sec-proxy-object-internal-methods-and-internal-slots-preventextensions"
+        ],
+        [
+          "10.5.5",
+          "[[GetOwnProperty]] ( P )",
+          "sec-proxy-object-internal-methods-and-internal-slots-getownproperty-p"
+        ],
+        [
+          "10.5.6",
+          "[[DefineOwnProperty]] ( P, Desc )",
+          "sec-proxy-object-internal-methods-and-internal-slots-defineownproperty-p-desc"
+        ],
+        [
+          "10.5.7",
+          "[[HasProperty]] ( P )",
+          "sec-proxy-object-internal-methods-and-internal-slots-hasproperty-p"
+        ],
+        [
+          "10.5.8",
+          "[[Get]] ( P, Receiver )",
+          "sec-proxy-object-internal-methods-and-internal-slots-get-p-receiver"
+        ],
+        [
+          "10.5.9",
+          "[[Set]] ( P, V, Receiver )",
+          "sec-proxy-object-internal-methods-and-internal-slots-set-p-v-receiver"
+        ],
+        [
+          "10.5.10",
+          "[[Delete]] ( P )",
+          "sec-proxy-object-internal-methods-and-internal-slots-delete-p"
+        ],
+        [
+          "10.5.11",
+          "[[OwnPropertyKeys]] ( )",
+          "sec-proxy-object-internal-methods-and-internal-slots-ownpropertykeys"
+        ],
+        [
+          "10.5.12",
+          "[[Call]] ( thisArgument, argumentsList )",
+          "sec-proxy-object-internal-methods-and-internal-slots-call-thisargument-argumentslist"
+        ],
+        [
+          "10.5.13",
+          "[[Construct]] ( argumentsList, newTarget )",
+          "sec-proxy-object-internal-methods-and-internal-slots-construct-argumentslist-newtarget"
+        ],
+        [
+          "10.5.14",
+          "ValidateNonRevokedProxy ( proxy )",
+          "sec-validatenonrevokedproxy"
+        ],
+        [
+          "10.5.15",
+          "ProxyCreate ( target, handler )",
+          "sec-proxycreate"
+        ]
+      ]
+    }
+  ]
+}

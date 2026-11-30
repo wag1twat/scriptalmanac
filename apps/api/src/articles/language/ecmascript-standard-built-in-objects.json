@@ -1,0 +1,15 @@
+{
+  "title": "Встроенные объекты и их свойства",
+  "summary": "Стандарт определяет набор встроенных объектов и общие соглашения об их свойствах.",
+  "details": "Дескриптор свойства задаёт, можно ли записывать в него, перечислять и переопределять его. Для многих методов прототипа запись и переопределение разрешены, а перечисление выключено. Атрибуты конкретного свойства нужно сверять с его пунктом.",
+  "example": {
+    "title": "Почему метод отсутствует в Object.keys",
+    "text": "Собственное свойство map существует у Array.prototype. Его атрибут enumerable равен false, поэтому Object.keys пропускает этот ключ.",
+    "code": "const desc = Object.getOwnPropertyDescriptor(Array.prototype, \"map\")\nconsole.log([desc.writable, desc.enumerable, desc.configurable])",
+    "output": "[true,false,true]"
+  },
+  "clause": "18",
+  "source": "https://tc39.es/ecma262/2025/multipage/ecmascript-standard-built-in-objects.html#sec-ecmascript-standard-built-in-objects",
+  "slug": "ecmascript-standard-built-in-objects",
+  "sections": []
+}

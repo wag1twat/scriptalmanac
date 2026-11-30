@@ -1,0 +1,523 @@
+{
+  "title": "Преобразования, сравнения и абстрактные операции",
+  "summary": "Разные конструкции языка используют одни и те же именованные операции для преобразования значений, работы со свойствами и обхода последовательностей.",
+  "details": "ToPrimitive получает примитив из объекта. ToNumber, ToString и ToBoolean отвечают за разные преобразования. Для сравнения стандарт различает, в частности, строгое равенство, SameValue и SameValueZero. Выбор операции виден на NaN и знаке нуля.",
+  "example": {
+    "title": "Что делает Object.is",
+    "text": "Object.is применяет SameValue. Оба нуля равны при строгом сравнении, а SameValue различает их знаки. Для двух значений NaN SameValue возвращает true.",
+    "code": "console.log([0 === -0, Object.is(0, -0), Object.is(NaN, NaN)])",
+    "output": "[true,false,true]"
+  },
+  "clause": "7",
+  "source": "https://tc39.es/ecma262/2025/multipage/abstract-operations.html#sec-abstract-operations",
+  "slug": "abstract-operations",
+  "sections": [
+    {
+      "clause": "7.1",
+      "title": "Приведение типов",
+      "text": "Оператор выбирает конкретную операцию преобразования. Поэтому, например, поведение унарного плюса и проверки в if определяется разными алгоритмами.",
+      "anchor": "sec-type-conversion",
+      "entries": [
+        [
+          "7.1.1",
+          "ToPrimitive ( input [ , preferredType ] )",
+          "sec-toprimitive"
+        ],
+        [
+          "7.1.1.1",
+          "OrdinaryToPrimitive ( O, hint )",
+          "sec-ordinarytoprimitive"
+        ],
+        [
+          "7.1.2",
+          "ToBoolean ( argument )",
+          "sec-toboolean"
+        ],
+        [
+          "7.1.3",
+          "ToNumeric ( value )",
+          "sec-tonumeric"
+        ],
+        [
+          "7.1.4",
+          "ToNumber ( argument )",
+          "sec-tonumber"
+        ],
+        [
+          "7.1.4.1",
+          "ToNumber Applied to the String Type",
+          "sec-tonumber-applied-to-the-string-type"
+        ],
+        [
+          "7.1.4.1.1",
+          "StringToNumber ( str )",
+          "sec-stringtonumber"
+        ],
+        [
+          "7.1.4.1.2",
+          "Runtime Semantics: StringNumericValue",
+          "sec-runtime-semantics-stringnumericvalue"
+        ],
+        [
+          "7.1.4.1.3",
+          "RoundMVResult ( n )",
+          "sec-roundmvresult"
+        ],
+        [
+          "7.1.5",
+          "ToIntegerOrInfinity ( argument )",
+          "sec-tointegerorinfinity"
+        ],
+        [
+          "7.1.6",
+          "ToInt32 ( argument )",
+          "sec-toint32"
+        ],
+        [
+          "7.1.7",
+          "ToUint32 ( argument )",
+          "sec-touint32"
+        ],
+        [
+          "7.1.8",
+          "ToInt16 ( argument )",
+          "sec-toint16"
+        ],
+        [
+          "7.1.9",
+          "ToUint16 ( argument )",
+          "sec-touint16"
+        ],
+        [
+          "7.1.10",
+          "ToInt8 ( argument )",
+          "sec-toint8"
+        ],
+        [
+          "7.1.11",
+          "ToUint8 ( argument )",
+          "sec-touint8"
+        ],
+        [
+          "7.1.12",
+          "ToUint8Clamp ( argument )",
+          "sec-touint8clamp"
+        ],
+        [
+          "7.1.13",
+          "ToBigInt ( argument )",
+          "sec-tobigint"
+        ],
+        [
+          "7.1.14",
+          "StringToBigInt ( str )",
+          "sec-stringtobigint"
+        ],
+        [
+          "7.1.14.1",
+          "StringIntegerLiteral Grammar",
+          "sec-stringintegerliteral-grammar"
+        ],
+        [
+          "7.1.14.2",
+          "Runtime Semantics: MV",
+          "sec-runtime-semantics-mv-for-stringintegerliteral"
+        ],
+        [
+          "7.1.15",
+          "ToBigInt64 ( argument )",
+          "sec-tobigint64"
+        ],
+        [
+          "7.1.16",
+          "ToBigUint64 ( argument )",
+          "sec-tobiguint64"
+        ],
+        [
+          "7.1.17",
+          "ToString ( argument )",
+          "sec-tostring"
+        ],
+        [
+          "7.1.18",
+          "ToObject ( argument )",
+          "sec-toobject"
+        ],
+        [
+          "7.1.19",
+          "ToPropertyKey ( argument )",
+          "sec-topropertykey"
+        ],
+        [
+          "7.1.20",
+          "ToLength ( argument )",
+          "sec-tolength"
+        ],
+        [
+          "7.1.21",
+          "CanonicalNumericIndexString ( argument )",
+          "sec-canonicalnumericindexstring"
+        ],
+        [
+          "7.1.22",
+          "ToIndex ( value )",
+          "sec-toindex"
+        ]
+      ]
+    },
+    {
+      "clause": "7.2",
+      "title": "Проверки и сравнения",
+      "text": "Разные отношения равенства по-разному обрабатывают NaN и знаки нуля. Проверки вызываемости и конструируемости выясняют наличие разных внутренних возможностей объекта.",
+      "anchor": "sec-testing-and-comparison-operations",
+      "entries": [
+        [
+          "7.2.1",
+          "RequireObjectCoercible ( argument )",
+          "sec-requireobjectcoercible"
+        ],
+        [
+          "7.2.2",
+          "IsArray ( argument )",
+          "sec-isarray"
+        ],
+        [
+          "7.2.3",
+          "IsCallable ( argument )",
+          "sec-iscallable"
+        ],
+        [
+          "7.2.4",
+          "IsConstructor ( argument )",
+          "sec-isconstructor"
+        ],
+        [
+          "7.2.5",
+          "IsExtensible ( O )",
+          "sec-isextensible-o"
+        ],
+        [
+          "7.2.6",
+          "IsRegExp ( argument )",
+          "sec-isregexp"
+        ],
+        [
+          "7.2.7",
+          "Static Semantics: IsStringWellFormedUnicode ( string )",
+          "sec-isstringwellformedunicode"
+        ],
+        [
+          "7.2.8",
+          "SameType ( x, y )",
+          "sec-sametype"
+        ],
+        [
+          "7.2.9",
+          "SameValue ( x, y )",
+          "sec-samevalue"
+        ],
+        [
+          "7.2.10",
+          "SameValueZero ( x, y )",
+          "sec-samevaluezero"
+        ],
+        [
+          "7.2.11",
+          "SameValueNonNumber ( x, y )",
+          "sec-samevaluenonnumber"
+        ],
+        [
+          "7.2.12",
+          "IsLessThan ( x, y, LeftFirst )",
+          "sec-islessthan"
+        ],
+        [
+          "7.2.13",
+          "IsLooselyEqual ( x, y )",
+          "sec-islooselyequal"
+        ],
+        [
+          "7.2.14",
+          "IsStrictlyEqual ( x, y )",
+          "sec-isstrictlyequal"
+        ]
+      ]
+    },
+    {
+      "clause": "7.3",
+      "title": "Действия над объектами",
+      "text": "Get, Set, HasProperty, Call и Construct выражают повторяющиеся действия. Через них в вычисление могут включаться геттеры, функции и ловушки Proxy.",
+      "anchor": "sec-operations-on-objects",
+      "entries": [
+        [
+          "7.3.1",
+          "MakeBasicObject ( internalSlotsList )",
+          "sec-makebasicobject"
+        ],
+        [
+          "7.3.2",
+          "Get ( O, P )",
+          "sec-get-o-p"
+        ],
+        [
+          "7.3.3",
+          "GetV ( V, P )",
+          "sec-getv"
+        ],
+        [
+          "7.3.4",
+          "Set ( O, P, V, Throw )",
+          "sec-set-o-p-v-throw"
+        ],
+        [
+          "7.3.5",
+          "CreateDataProperty ( O, P, V )",
+          "sec-createdataproperty"
+        ],
+        [
+          "7.3.6",
+          "CreateDataPropertyOrThrow ( O, P, V )",
+          "sec-createdatapropertyorthrow"
+        ],
+        [
+          "7.3.7",
+          "CreateNonEnumerableDataPropertyOrThrow ( O, P, V )",
+          "sec-createnonenumerabledatapropertyorthrow"
+        ],
+        [
+          "7.3.8",
+          "DefinePropertyOrThrow ( O, P, desc )",
+          "sec-definepropertyorthrow"
+        ],
+        [
+          "7.3.9",
+          "DeletePropertyOrThrow ( O, P )",
+          "sec-deletepropertyorthrow"
+        ],
+        [
+          "7.3.10",
+          "GetMethod ( V, P )",
+          "sec-getmethod"
+        ],
+        [
+          "7.3.11",
+          "HasProperty ( O, P )",
+          "sec-hasproperty"
+        ],
+        [
+          "7.3.12",
+          "HasOwnProperty ( O, P )",
+          "sec-hasownproperty"
+        ],
+        [
+          "7.3.13",
+          "Call ( F, V [ , argumentsList ] )",
+          "sec-call"
+        ],
+        [
+          "7.3.14",
+          "Construct ( F [ , argumentsList [ , newTarget ] ] )",
+          "sec-construct"
+        ],
+        [
+          "7.3.15",
+          "SetIntegrityLevel ( O, level )",
+          "sec-setintegritylevel"
+        ],
+        [
+          "7.3.16",
+          "TestIntegrityLevel ( O, level )",
+          "sec-testintegritylevel"
+        ],
+        [
+          "7.3.17",
+          "CreateArrayFromList ( elements )",
+          "sec-createarrayfromlist"
+        ],
+        [
+          "7.3.18",
+          "LengthOfArrayLike ( obj )",
+          "sec-lengthofarraylike"
+        ],
+        [
+          "7.3.19",
+          "CreateListFromArrayLike ( obj [ , validElementTypes ] )",
+          "sec-createlistfromarraylike"
+        ],
+        [
+          "7.3.20",
+          "Invoke ( V, P [ , argumentsList ] )",
+          "sec-invoke"
+        ],
+        [
+          "7.3.21",
+          "OrdinaryHasInstance ( C, O )",
+          "sec-ordinaryhasinstance"
+        ],
+        [
+          "7.3.22",
+          "SpeciesConstructor ( O, defaultConstructor )",
+          "sec-speciesconstructor"
+        ],
+        [
+          "7.3.23",
+          "EnumerableOwnProperties ( O, kind )",
+          "sec-enumerableownproperties"
+        ],
+        [
+          "7.3.24",
+          "GetFunctionRealm ( obj )",
+          "sec-getfunctionrealm"
+        ],
+        [
+          "7.3.25",
+          "CopyDataProperties ( target, source, excludedItems )",
+          "sec-copydataproperties"
+        ],
+        [
+          "7.3.26",
+          "PrivateElementFind ( O, P )",
+          "sec-privateelementfind"
+        ],
+        [
+          "7.3.27",
+          "PrivateFieldAdd ( O, P, value )",
+          "sec-privatefieldadd"
+        ],
+        [
+          "7.3.28",
+          "PrivateMethodOrAccessorAdd ( O, method )",
+          "sec-privatemethodoraccessoradd"
+        ],
+        [
+          "7.3.29",
+          "HostEnsureCanAddPrivateElement ( O )",
+          "sec-hostensurecanaddprivateelement"
+        ],
+        [
+          "7.3.30",
+          "PrivateGet ( O, P )",
+          "sec-privateget"
+        ],
+        [
+          "7.3.31",
+          "PrivateSet ( O, P, value )",
+          "sec-privateset"
+        ],
+        [
+          "7.3.32",
+          "DefineField ( receiver, fieldRecord )",
+          "sec-definefield"
+        ],
+        [
+          "7.3.33",
+          "InitializeInstanceElements ( O, constructor )",
+          "sec-initializeinstanceelements"
+        ],
+        [
+          "7.3.34",
+          "AddValueToKeyedGroup ( groups, key, value )",
+          "sec-add-value-to-keyed-group"
+        ],
+        [
+          "7.3.35",
+          "GroupBy ( items, callback, keyCoercion )",
+          "sec-groupby"
+        ],
+        [
+          "7.3.36",
+          "SetterThatIgnoresPrototypeProperties ( thisValue, home, p, v )",
+          "sec-SetterThatIgnoresPrototypeProperties"
+        ]
+      ]
+    },
+    {
+      "clause": "7.4",
+      "title": "Работа с итераторами",
+      "text": "Стандарт описывает получение итератора, продвижение на следующий шаг и закрытие через return, когда окружающая конструкция требует завершить обход.",
+      "anchor": "sec-operations-on-iterator-objects",
+      "entries": [
+        [
+          "7.4.1",
+          "Iterator Records",
+          "sec-iterator-records"
+        ],
+        [
+          "7.4.2",
+          "GetIteratorDirect ( obj )",
+          "sec-getiteratordirect"
+        ],
+        [
+          "7.4.3",
+          "GetIteratorFromMethod ( obj, method )",
+          "sec-getiteratorfrommethod"
+        ],
+        [
+          "7.4.4",
+          "GetIterator ( obj, kind )",
+          "sec-getiterator"
+        ],
+        [
+          "7.4.5",
+          "GetIteratorFlattenable ( obj, primitiveHandling )",
+          "sec-getiteratorflattenable"
+        ],
+        [
+          "7.4.6",
+          "IteratorNext ( iteratorRecord [ , value ] )",
+          "sec-iteratornext"
+        ],
+        [
+          "7.4.7",
+          "IteratorComplete ( iteratorResult )",
+          "sec-iteratorcomplete"
+        ],
+        [
+          "7.4.8",
+          "IteratorValue ( iteratorResult )",
+          "sec-iteratorvalue"
+        ],
+        [
+          "7.4.9",
+          "IteratorStep ( iteratorRecord )",
+          "sec-iteratorstep"
+        ],
+        [
+          "7.4.10",
+          "IteratorStepValue ( iteratorRecord )",
+          "sec-iteratorstepvalue"
+        ],
+        [
+          "7.4.11",
+          "IteratorClose ( iteratorRecord, completion )",
+          "sec-iteratorclose"
+        ],
+        [
+          "7.4.12",
+          "IfAbruptCloseIterator ( value, iteratorRecord )",
+          "sec-ifabruptcloseiterator"
+        ],
+        [
+          "7.4.13",
+          "AsyncIteratorClose ( iteratorRecord, completion )",
+          "sec-asynciteratorclose"
+        ],
+        [
+          "7.4.14",
+          "CreateIteratorResultObject ( value, done )",
+          "sec-createiterresultobject"
+        ],
+        [
+          "7.4.15",
+          "CreateListIteratorRecord ( list )",
+          "sec-createlistiteratorRecord"
+        ],
+        [
+          "7.4.16",
+          "IteratorToList ( iteratorRecord )",
+          "sec-iteratortolist"
+        ]
+      ]
+    }
+  ]
+}

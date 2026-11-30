@@ -11,5 +11,6 @@
   "close": "Закрыть меню",
   "environments": "Среды выполнения",
   "sections": "Разделы справочника",
-  "methods": "Каталог методов"
+  "methods": "Каталог методов",
+  "language": "Язык JavaScript"
 }

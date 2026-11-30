@@ -1,0 +1,146 @@
+{
+  "title": "Слабые ссылки и финализация",
+  "summary": "WeakRef позволяет попытаться получить объект через слабую ссылку. FinalizationRegistry связывает цель со значением для возможного последующего вызова очистки.",
+  "details": "Программа не может задать момент сборки мусора или полагаться на вызов финализатора к определённому сроку. Если deref возвращает объект, код может пользоваться полученной сильной ссылкой.",
+  "example": {
+    "title": "Доступ к цели слабой ссылки",
+    "text": "Ключ всё ещё доступен через переменную key. В этом вычислении deref возвращает именно этот объект, поэтому результат не зависит от момента сборки мусора.",
+    "code": "const key = { label: \"active\" }\nconst ref = new WeakRef(key)\nconsole.log(ref.deref() === key)",
+    "output": "true"
+  },
+  "clause": "26",
+  "source": "https://tc39.es/ecma262/2025/multipage/managing-memory.html#sec-managing-memory",
+  "slug": "managing-memory",
+  "sections": [
+    {
+      "clause": "26.1",
+      "title": "WeakRef",
+      "text": "deref возвращает цель, если она ещё доступна, иначе undefined. На конкретный момент освобождения памяти полагаться нельзя.",
+      "anchor": "sec-weak-ref-objects",
+      "entries": [
+        [
+          "26.1.1",
+          "The WeakRef Constructor",
+          "sec-weak-ref-constructor"
+        ],
+        [
+          "26.1.1.1",
+          "WeakRef ( target )",
+          "sec-weak-ref-target"
+        ],
+        [
+          "26.1.2",
+          "Properties of the WeakRef Constructor",
+          "sec-properties-of-the-weak-ref-constructor"
+        ],
+        [
+          "26.1.2.1",
+          "WeakRef.prototype",
+          "sec-weak-ref.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "26.1.3",
+          "Properties of the WeakRef Prototype Object",
+          "sec-properties-of-the-weak-ref-prototype-object"
+        ],
+        [
+          "26.1.3.1",
+          "WeakRef.prototype.constructor",
+          "sec-weak-ref.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "26.1.3.2",
+          "WeakRef.prototype.deref ( )",
+          "sec-weak-ref.prototype.deref",
+          "Возвращает доступную цель слабой ссылки либо undefined."
+        ],
+        [
+          "26.1.3.3",
+          "WeakRef.prototype [ %Symbol.toStringTag% ]",
+          "sec-weak-ref.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "26.1.4",
+          "WeakRef Abstract Operations",
+          "sec-weakref-abstract-operations"
+        ],
+        [
+          "26.1.4.1",
+          "WeakRefDeref ( weakRef )",
+          "sec-weakrefderef"
+        ],
+        [
+          "26.1.5",
+          "Properties of WeakRef Instances",
+          "sec-properties-of-weak-ref-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "26.2",
+      "title": "FinalizationRegistry",
+      "text": "Реестр связывает цель с удерживаемым значением для очистки. Между потерей сильных ссылок и возможным вызовом обработчика нет установленного срока.",
+      "anchor": "sec-finalization-registry-objects",
+      "entries": [
+        [
+          "26.2.1",
+          "The FinalizationRegistry Constructor",
+          "sec-finalization-registry-constructor"
+        ],
+        [
+          "26.2.1.1",
+          "FinalizationRegistry ( cleanupCallback )",
+          "sec-finalization-registry-cleanup-callback"
+        ],
+        [
+          "26.2.2",
+          "Properties of the FinalizationRegistry Constructor",
+          "sec-properties-of-the-finalization-registry-constructor"
+        ],
+        [
+          "26.2.2.1",
+          "FinalizationRegistry.prototype",
+          "sec-finalization-registry.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "26.2.3",
+          "Properties of the FinalizationRegistry Prototype Object",
+          "sec-properties-of-the-finalization-registry-prototype-object"
+        ],
+        [
+          "26.2.3.1",
+          "FinalizationRegistry.prototype.constructor",
+          "sec-finalization-registry.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "26.2.3.2",
+          "FinalizationRegistry.prototype.register ( target, heldValue [ , unregisterToken ] )",
+          "sec-finalization-registry.prototype.register",
+          "Регистрирует цель и удерживаемое значение для возможной очистки. Можно указать токен отмены регистрации."
+        ],
+        [
+          "26.2.3.3",
+          "FinalizationRegistry.prototype.unregister ( unregisterToken )",
+          "sec-finalization-registry.prototype.unregister",
+          "Отменяет регистрации с данным токеном и сообщает, найдены ли такие регистрации."
+        ],
+        [
+          "26.2.3.4",
+          "FinalizationRegistry.prototype [ %Symbol.toStringTag% ]",
+          "sec-finalization-registry.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "26.2.4",
+          "Properties of FinalizationRegistry Instances",
+          "sec-properties-of-finalization-registry-instances"
+        ]
+      ]
+    }
+  ]
+}

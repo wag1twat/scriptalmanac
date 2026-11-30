@@ -1,0 +1,150 @@
+{
+  "title": "Reflect, Proxy и пространство имён модуля",
+  "summary": "Reflect открывает операции над объектами, Proxy позволяет перехватывать часть таких операций, а пространство имён модуля представляет его экспорты.",
+  "details": "У ловушек прокси есть ограничения, сохраняющие инварианты объекта. В Reflect.get можно передать получателя отдельно: тогда геттер использует его как this. Объект пространства имён модуля предоставляет доступ к текущим значениям экспортируемых привязок.",
+  "example": {
+    "title": "Как передать this геттеру",
+    "text": "Свойство total найдено в первом аргументе Reflect.get. Но this внутри геттера берётся из третьего аргумента, поэтому результат равен 8.",
+    "code": "const model = { count: 1, get total() { return this.count * 2 } }\nconsole.log(Reflect.get(model, \"total\", { count: 4 }))",
+    "output": "8"
+  },
+  "clause": "28",
+  "source": "https://tc39.es/ecma262/2025/multipage/reflection.html#sec-reflection",
+  "slug": "reflection",
+  "sections": [
+    {
+      "clause": "28.1",
+      "title": "Reflect",
+      "text": "Методы Reflect дают именованный доступ к внутренним действиям. Например, Reflect.set сообщает логическим значением, удалось ли выполнить запись обычным способом.",
+      "anchor": "sec-reflect-object",
+      "entries": [
+        [
+          "28.1.1",
+          "Reflect.apply ( target, thisArgument, argumentsList )",
+          "sec-reflect.apply",
+          "Вызывает указанную функцию с переданными this и массивоподобным списком аргументов."
+        ],
+        [
+          "28.1.2",
+          "Reflect.construct ( target, argumentsList [ , newTarget ] )",
+          "sec-reflect.construct",
+          "Выполняет конструирование со списком аргументов и необязательным отдельным newTarget."
+        ],
+        [
+          "28.1.3",
+          "Reflect.defineProperty ( target, propertyKey, attributes )",
+          "sec-reflect.defineproperty",
+          "Определяет собственное свойство и возвращает логический результат внутренней операции."
+        ],
+        [
+          "28.1.4",
+          "Reflect.deleteProperty ( target, propertyKey )",
+          "sec-reflect.deleteproperty",
+          "Удаляет свойство и возвращает логический результат."
+        ],
+        [
+          "28.1.5",
+          "Reflect.get ( target, propertyKey [ , receiver ] )",
+          "sec-reflect.get",
+          "Читает свойство с возможностью задать отдельного получателя для геттера."
+        ],
+        [
+          "28.1.6",
+          "Reflect.getOwnPropertyDescriptor ( target, propertyKey )",
+          "sec-reflect.getownpropertydescriptor",
+          "Возвращает дескриптор собственного свойства объекта либо undefined."
+        ],
+        [
+          "28.1.7",
+          "Reflect.getPrototypeOf ( target )",
+          "sec-reflect.getprototypeof",
+          "Возвращает прототип объекта."
+        ],
+        [
+          "28.1.8",
+          "Reflect.has ( target, propertyKey )",
+          "sec-reflect.has",
+          "Проверяет наличие свойства, включая унаследованные."
+        ],
+        [
+          "28.1.9",
+          "Reflect.isExtensible ( target )",
+          "sec-reflect.isextensible",
+          "Проверяет, можно ли добавлять объекту собственные свойства."
+        ],
+        [
+          "28.1.10",
+          "Reflect.ownKeys ( target )",
+          "sec-reflect.ownkeys",
+          "Возвращает все собственные строковые и символьные ключи."
+        ],
+        [
+          "28.1.11",
+          "Reflect.preventExtensions ( target )",
+          "sec-reflect.preventextensions",
+          "Запрашивает запрет расширения и сообщает логический результат."
+        ],
+        [
+          "28.1.12",
+          "Reflect.set ( target, propertyKey, V [ , receiver ] )",
+          "sec-reflect.set",
+          "Записывает значение с необязательным получателем и сообщает логический результат внутренней операции."
+        ],
+        [
+          "28.1.13",
+          "Reflect.setPrototypeOf ( target, proto )",
+          "sec-reflect.setprototypeof",
+          "Запрашивает изменение прототипа и возвращает логический результат."
+        ],
+        [
+          "28.1.14",
+          "Reflect [ %Symbol.toStringTag% ]",
+          "sec-reflect-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    },
+    {
+      "clause": "28.2",
+      "title": "Proxy",
+      "text": "Прокси оборачивает цель и обработчик. Если соответствующей ловушки нет, операция обычно передаётся цели. Отозванный прокси больше не обслуживает такие операции.",
+      "anchor": "sec-proxy-objects",
+      "entries": [
+        [
+          "28.2.1",
+          "The Proxy Constructor",
+          "sec-proxy-constructor"
+        ],
+        [
+          "28.2.1.1",
+          "Proxy ( target, handler )",
+          "sec-proxy-target-handler"
+        ],
+        [
+          "28.2.2",
+          "Properties of the Proxy Constructor",
+          "sec-properties-of-the-proxy-constructor"
+        ],
+        [
+          "28.2.2.1",
+          "Proxy.revocable ( target, handler )",
+          "sec-proxy.revocable",
+          "Создаёт прокси и функцию отзыва. После отзыва дальнейшие внутренние обращения к прокси бросают TypeError."
+        ]
+      ]
+    },
+    {
+      "clause": "28.3",
+      "title": "Пространство имён модуля",
+      "text": "Этот экзотический объект предоставляет свойства для экспортов модуля. Чтение отражает текущее значение экспортированной привязки.",
+      "anchor": "sec-module-namespace-objects",
+      "entries": [
+        [
+          "28.3.1",
+          "%Symbol.toStringTag%",
+          "sec-%symbol.tostringtag%"
+        ]
+      ]
+    }
+  ]
+}

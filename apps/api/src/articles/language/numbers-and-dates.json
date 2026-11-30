@@ -1,0 +1,1097 @@
+{
+  "title": "Числа, математика и даты",
+  "summary": "Number и BigInt представляют разные числовые типы. Math содержит математические функции, а Date работает со временем в миллисекундах.",
+  "details": "Number использует двоичную арифметику конечной точности. BigInt поддерживает целые произвольной точности в пределах ресурсов реализации. Деление BigInt отбрасывает дробную часть в сторону нуля. Date хранит значение времени, а локальные методы учитывают часовой пояс.",
+  "example": {
+    "title": "Два вида деления",
+    "text": "Для двух операндов BigInt результат деления остаётся целым. Для Number в этом случае сохраняется дробная часть.",
+    "code": "console.log([String(-7n / 2n), -7 / 2, new Date(0).toISOString()])",
+    "output": "[\"-3\",-3.5,\"1970-01-01T00:00:00.000Z\"]"
+  },
+  "clause": "21",
+  "source": "https://tc39.es/ecma262/2025/multipage/numbers-and-dates.html#sec-numbers-and-dates",
+  "slug": "numbers-and-dates",
+  "sections": [
+    {
+      "clause": "21.1",
+      "title": "Number",
+      "text": "У Number ограниченная точность, два знака нуля, NaN и бесконечности. Методы форматирования возвращают строки с указанными правилами округления.",
+      "anchor": "sec-number-objects",
+      "entries": [
+        [
+          "21.1.1",
+          "The Number Constructor",
+          "sec-number-constructor"
+        ],
+        [
+          "21.1.1.1",
+          "Number ( value )",
+          "sec-number-constructor-number-value"
+        ],
+        [
+          "21.1.2",
+          "Properties of the Number Constructor",
+          "sec-properties-of-the-number-constructor"
+        ],
+        [
+          "21.1.2.1",
+          "Number.EPSILON",
+          "sec-number.epsilon",
+          "Расстояние от 1 до следующего большего представимого Number."
+        ],
+        [
+          "21.1.2.2",
+          "Number.isFinite ( number )",
+          "sec-number.isfinite",
+          "Проверяет, что аргумент имеет тип Number и конечен. Приведения строки к числу нет."
+        ],
+        [
+          "21.1.2.3",
+          "Number.isInteger ( number )",
+          "sec-number.isinteger",
+          "Проверяет, представляет ли переданный Number целое значение."
+        ],
+        [
+          "21.1.2.4",
+          "Number.isNaN ( number )",
+          "sec-number.isnan",
+          "Проверяет именно числовое значение NaN."
+        ],
+        [
+          "21.1.2.5",
+          "Number.isSafeInteger ( number )",
+          "sec-number.issafeinteger",
+          "Проверяет, что число целое и его модуль не превышает 2⁵³ − 1."
+        ],
+        [
+          "21.1.2.6",
+          "Number.MAX_SAFE_INTEGER",
+          "sec-number.max_safe_integer",
+          "Наибольшее безопасное целое типа Number."
+        ],
+        [
+          "21.1.2.7",
+          "Number.MAX_VALUE",
+          "sec-number.max_value",
+          "Наибольшее конечное положительное значение Number."
+        ],
+        [
+          "21.1.2.8",
+          "Number.MIN_SAFE_INTEGER",
+          "sec-number.min_safe_integer",
+          "Наименьшее безопасное целое типа Number."
+        ],
+        [
+          "21.1.2.9",
+          "Number.MIN_VALUE",
+          "sec-number.min_value",
+          "Наименьшее положительное ненулевое значение Number."
+        ],
+        [
+          "21.1.2.10",
+          "Number.NaN",
+          "sec-number.nan",
+          "Специальное значение типа Number, для которого строгое сравнение с самим собой ложно."
+        ],
+        [
+          "21.1.2.11",
+          "Number.NEGATIVE_INFINITY",
+          "sec-number.negative_infinity",
+          "Числовое значение минус бесконечность."
+        ],
+        [
+          "21.1.2.12",
+          "Number.parseFloat ( string )",
+          "sec-number.parsefloat",
+          "Читает начальную допустимую запись десятичного числа в строке. Соответствует глобальной parseFloat."
+        ],
+        [
+          "21.1.2.13",
+          "Number.parseInt ( string, radix )",
+          "sec-number.parseint",
+          "Читает целое по цифрам выбранного основания до первого недопустимого символа. Соответствует глобальной parseInt."
+        ],
+        [
+          "21.1.2.14",
+          "Number.POSITIVE_INFINITY",
+          "sec-number.positive_infinity",
+          "Числовое значение плюс бесконечность."
+        ],
+        [
+          "21.1.2.15",
+          "Number.prototype",
+          "sec-number.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "21.1.3",
+          "Properties of the Number Prototype Object",
+          "sec-properties-of-the-number-prototype-object"
+        ],
+        [
+          "21.1.3.1",
+          "Number.prototype.constructor",
+          "sec-number.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "21.1.3.2",
+          "Number.prototype.toExponential ( fractionDigits )",
+          "sec-number.prototype.toexponential",
+          "Форматирует число в экспоненциальной записи с указанным числом знаков после точки."
+        ],
+        [
+          "21.1.3.3",
+          "Number.prototype.toFixed ( fractionDigits )",
+          "sec-number.prototype.tofixed",
+          "Форматирует число с заданным количеством дробных знаков; для достаточно больших значений применяется обычная строковая запись."
+        ],
+        [
+          "21.1.3.4",
+          "Number.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-number.prototype.tolocalestring",
+          "Возвращает текстовое представление по правилам данного типа. Доступные средства локализации зависят от реализации."
+        ],
+        [
+          "21.1.3.5",
+          "Number.prototype.toPrecision ( precision )",
+          "sec-number.prototype.toprecision",
+          "Форматирует число с указанным количеством значащих цифр."
+        ],
+        [
+          "21.1.3.6",
+          "Number.prototype.toString ( [ radix ] )",
+          "sec-number.prototype.tostring",
+          "Представляет число в указанном основании от 2 до 36."
+        ],
+        [
+          "21.1.3.7",
+          "Number.prototype.valueOf ( )",
+          "sec-number.prototype.valueof",
+          "Извлекает соответствующее примитивное значение получателя."
+        ],
+        [
+          "21.1.3.7.1",
+          "ThisNumberValue ( value )",
+          "sec-thisnumbervalue"
+        ],
+        [
+          "21.1.4",
+          "Properties of Number Instances",
+          "sec-properties-of-number-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "21.2",
+      "title": "BigInt",
+      "text": "Целые BigInt поддерживают арифметику без округления до ближайшего представимого Number. Явные преобразования между числовыми типами могут терять информацию.",
+      "anchor": "sec-bigint-objects",
+      "entries": [
+        [
+          "21.2.1",
+          "The BigInt Constructor",
+          "sec-bigint-constructor"
+        ],
+        [
+          "21.2.1.1",
+          "BigInt ( value )",
+          "sec-bigint-constructor-number-value"
+        ],
+        [
+          "21.2.1.1.1",
+          "NumberToBigInt ( number )",
+          "sec-numbertobigint"
+        ],
+        [
+          "21.2.2",
+          "Properties of the BigInt Constructor",
+          "sec-properties-of-the-bigint-constructor"
+        ],
+        [
+          "21.2.2.1",
+          "BigInt.asIntN ( bits, bigint )",
+          "sec-bigint.asintn",
+          "Ограничивает значение указанным числом бит и интерпретирует результат как целое со знаком."
+        ],
+        [
+          "21.2.2.2",
+          "BigInt.asUintN ( bits, bigint )",
+          "sec-bigint.asuintn",
+          "Возвращает неотрицательный остаток по модулю 2 в степени указанной битовой ширины."
+        ],
+        [
+          "21.2.2.3",
+          "BigInt.prototype",
+          "sec-bigint.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "21.2.3",
+          "Properties of the BigInt Prototype Object",
+          "sec-properties-of-the-bigint-prototype-object"
+        ],
+        [
+          "21.2.3.1",
+          "BigInt.prototype.constructor",
+          "sec-bigint.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "21.2.3.2",
+          "BigInt.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-bigint.prototype.tolocalestring",
+          "Возвращает текстовое представление по правилам данного типа. Доступные средства локализации зависят от реализации."
+        ],
+        [
+          "21.2.3.3",
+          "BigInt.prototype.toString ( [ radix ] )",
+          "sec-bigint.prototype.tostring",
+          "Представляет целое в указанном основании от 2 до 36."
+        ],
+        [
+          "21.2.3.4",
+          "BigInt.prototype.valueOf ( )",
+          "sec-bigint.prototype.valueof",
+          "Извлекает соответствующее примитивное значение получателя."
+        ],
+        [
+          "21.2.3.4.1",
+          "ThisBigIntValue ( value )",
+          "sec-thisbigintvalue"
+        ],
+        [
+          "21.2.3.5",
+          "BigInt.prototype [ %Symbol.toStringTag% ]",
+          "sec-bigint.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "21.2.4",
+          "Properties of BigInt Instances",
+          "sec-properties-of-bigint-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "21.3",
+      "title": "Math",
+      "text": "Math объединяет константы и функции над Number. Для части трансцендентных функций разрешено приближение реализации.",
+      "anchor": "sec-math-object",
+      "entries": [
+        [
+          "21.3.1",
+          "Value Properties of the Math Object",
+          "sec-value-properties-of-the-math-object"
+        ],
+        [
+          "21.3.1.1",
+          "Math.E",
+          "sec-math.e",
+          "Числовое приближение числа e."
+        ],
+        [
+          "21.3.1.2",
+          "Math.LN10",
+          "sec-math.ln10",
+          "Числовое приближение натурального логарифма 10."
+        ],
+        [
+          "21.3.1.3",
+          "Math.LN2",
+          "sec-math.ln2",
+          "Числовое приближение натурального логарифма 2."
+        ],
+        [
+          "21.3.1.4",
+          "Math.LOG10E",
+          "sec-math.log10e",
+          "Числовое приближение десятичного логарифма e."
+        ],
+        [
+          "21.3.1.5",
+          "Math.LOG2E",
+          "sec-math.log2e",
+          "Числовое приближение двоичного логарифма e."
+        ],
+        [
+          "21.3.1.6",
+          "Math.PI",
+          "sec-math.pi",
+          "Числовое приближение π."
+        ],
+        [
+          "21.3.1.7",
+          "Math.SQRT1_2",
+          "sec-math.sqrt1_2",
+          "Числовое приближение квадратного корня из ½."
+        ],
+        [
+          "21.3.1.8",
+          "Math.SQRT2",
+          "sec-math.sqrt2",
+          "Числовое приближение квадратного корня из 2."
+        ],
+        [
+          "21.3.1.9",
+          "Math [ %Symbol.toStringTag% ]",
+          "sec-math-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "21.3.2",
+          "Function Properties of the Math Object",
+          "sec-function-properties-of-the-math-object"
+        ],
+        [
+          "21.3.2.1",
+          "Math.abs ( x )",
+          "sec-math.abs",
+          "Возвращает модуль числа."
+        ],
+        [
+          "21.3.2.2",
+          "Math.acos ( x )",
+          "sec-math.acos",
+          "Вычисляет арккосинус в радианах."
+        ],
+        [
+          "21.3.2.3",
+          "Math.acosh ( x )",
+          "sec-math.acosh",
+          "Вычисляет обратный гиперболический косинус."
+        ],
+        [
+          "21.3.2.4",
+          "Math.asin ( x )",
+          "sec-math.asin",
+          "Вычисляет арксинус в радианах."
+        ],
+        [
+          "21.3.2.5",
+          "Math.asinh ( x )",
+          "sec-math.asinh",
+          "Вычисляет обратный гиперболический синус."
+        ],
+        [
+          "21.3.2.6",
+          "Math.atan ( x )",
+          "sec-math.atan",
+          "Вычисляет арктангенс в радианах."
+        ],
+        [
+          "21.3.2.7",
+          "Math.atanh ( x )",
+          "sec-math.atanh",
+          "Вычисляет обратный гиперболический тангенс."
+        ],
+        [
+          "21.3.2.8",
+          "Math.atan2 ( y, x )",
+          "sec-math.atan2",
+          "Определяет угол по координатам y и x с учётом четверти."
+        ],
+        [
+          "21.3.2.9",
+          "Math.cbrt ( x )",
+          "sec-math.cbrt",
+          "Вычисляет действительный кубический корень."
+        ],
+        [
+          "21.3.2.10",
+          "Math.ceil ( x )",
+          "sec-math.ceil",
+          "Возвращает ближайшее целое в направлении плюс бесконечности."
+        ],
+        [
+          "21.3.2.11",
+          "Math.clz32 ( x )",
+          "sec-math.clz32",
+          "Считает ведущие нулевые биты после преобразования к беззнаковому 32-битному числу."
+        ],
+        [
+          "21.3.2.12",
+          "Math.cos ( x )",
+          "sec-math.cos",
+          "Вычисляет косинус угла в радианах."
+        ],
+        [
+          "21.3.2.13",
+          "Math.cosh ( x )",
+          "sec-math.cosh",
+          "Вычисляет гиперболический косинус."
+        ],
+        [
+          "21.3.2.14",
+          "Math.exp ( x )",
+          "sec-math.exp",
+          "Вычисляет e в заданной степени."
+        ],
+        [
+          "21.3.2.15",
+          "Math.expm1 ( x )",
+          "sec-math.expm1",
+          "Вычисляет e в заданной степени минус единица, в том числе для малых аргументов."
+        ],
+        [
+          "21.3.2.16",
+          "Math.floor ( x )",
+          "sec-math.floor",
+          "Возвращает ближайшее целое в направлении минус бесконечности."
+        ],
+        [
+          "21.3.2.17",
+          "Math.fround ( x )",
+          "sec-math.fround",
+          "Округляет число до значения двоичного формата одинарной точности."
+        ],
+        [
+          "21.3.2.18",
+          "Math.f16round ( x )",
+          "sec-math.f16round",
+          "Округляет число до значения двоичного 16-битного формата с плавающей точкой."
+        ],
+        [
+          "21.3.2.19",
+          "Math.hypot ( ...args )",
+          "sec-math.hypot",
+          "Вычисляет квадратный корень из суммы квадратов аргументов."
+        ],
+        [
+          "21.3.2.20",
+          "Math.imul ( x, y )",
+          "sec-math.imul",
+          "Умножает как 32-битные целые и возвращает знаковый 32-битный результат."
+        ],
+        [
+          "21.3.2.21",
+          "Math.log ( x )",
+          "sec-math.log",
+          "Вычисляет натуральный логарифм."
+        ],
+        [
+          "21.3.2.22",
+          "Math.log1p ( x )",
+          "sec-math.log1p",
+          "Вычисляет натуральный логарифм единицы плюс аргумент."
+        ],
+        [
+          "21.3.2.23",
+          "Math.log10 ( x )",
+          "sec-math.log10",
+          "Вычисляет десятичный логарифм."
+        ],
+        [
+          "21.3.2.24",
+          "Math.log2 ( x )",
+          "sec-math.log2",
+          "Вычисляет двоичный логарифм."
+        ],
+        [
+          "21.3.2.25",
+          "Math.max ( ...args )",
+          "sec-math.max",
+          "Выбирает наибольшее из числовых значений. Без аргументов возвращает минус бесконечность."
+        ],
+        [
+          "21.3.2.26",
+          "Math.min ( ...args )",
+          "sec-math.min",
+          "Выбирает наименьшее из числовых значений. Без аргументов возвращает плюс бесконечность."
+        ],
+        [
+          "21.3.2.27",
+          "Math.pow ( base, exponent )",
+          "sec-math.pow",
+          "Возводит числовое основание в степень."
+        ],
+        [
+          "21.3.2.28",
+          "Math.random ( )",
+          "sec-math.random",
+          "Возвращает псевдослучайное или случайное число от нуля включительно до единицы исключительно. Выбор алгоритма оставлен реализации."
+        ],
+        [
+          "21.3.2.29",
+          "Math.round ( x )",
+          "sec-math.round",
+          "Округляет до ближайшего целого, при равном расстоянии выбирая направление плюс бесконечности."
+        ],
+        [
+          "21.3.2.30",
+          "Math.sign ( x )",
+          "sec-math.sign",
+          "Возвращает знак числа, сохраняя NaN и знак нуля."
+        ],
+        [
+          "21.3.2.31",
+          "Math.sin ( x )",
+          "sec-math.sin",
+          "Вычисляет синус угла в радианах."
+        ],
+        [
+          "21.3.2.32",
+          "Math.sinh ( x )",
+          "sec-math.sinh",
+          "Вычисляет гиперболический синус."
+        ],
+        [
+          "21.3.2.33",
+          "Math.sqrt ( x )",
+          "sec-math.sqrt",
+          "Вычисляет неотрицательный квадратный корень положительного числа, сохраняя знак нуля для нулевого аргумента."
+        ],
+        [
+          "21.3.2.34",
+          "Math.tan ( x )",
+          "sec-math.tan",
+          "Вычисляет тангенс угла в радианах."
+        ],
+        [
+          "21.3.2.35",
+          "Math.tanh ( x )",
+          "sec-math.tanh",
+          "Вычисляет гиперболический тангенс."
+        ],
+        [
+          "21.3.2.36",
+          "Math.trunc ( x )",
+          "sec-math.trunc",
+          "Отбрасывает дробную часть в направлении нуля."
+        ]
+      ]
+    },
+    {
+      "clause": "21.4",
+      "title": "Date",
+      "text": "Дата хранит значение времени относительно эпохи UTC. Методы с UTC и методы локального времени могут получать разные календарные компоненты из одного значения.",
+      "anchor": "sec-date-objects",
+      "entries": [
+        [
+          "21.4.1",
+          "Overview of Date Objects and Definitions of Abstract Operations",
+          "sec-overview-of-date-objects-and-definitions-of-abstract-operations"
+        ],
+        [
+          "21.4.1.1",
+          "Time Values and Time Range",
+          "sec-time-values-and-time-range"
+        ],
+        [
+          "21.4.1.2",
+          "Time-related Constants",
+          "sec-time-related-constants"
+        ],
+        [
+          "21.4.1.3",
+          "Day ( t )",
+          "sec-day"
+        ],
+        [
+          "21.4.1.4",
+          "TimeWithinDay ( t )",
+          "sec-timewithinday"
+        ],
+        [
+          "21.4.1.5",
+          "DaysInYear ( y )",
+          "sec-daysinyear"
+        ],
+        [
+          "21.4.1.6",
+          "DayFromYear ( y )",
+          "sec-dayfromyear"
+        ],
+        [
+          "21.4.1.7",
+          "TimeFromYear ( y )",
+          "sec-timefromyear"
+        ],
+        [
+          "21.4.1.8",
+          "YearFromTime ( t )",
+          "sec-yearfromtime"
+        ],
+        [
+          "21.4.1.9",
+          "DayWithinYear ( t )",
+          "sec-daywithinyear"
+        ],
+        [
+          "21.4.1.10",
+          "InLeapYear ( t )",
+          "sec-inleapyear"
+        ],
+        [
+          "21.4.1.11",
+          "MonthFromTime ( t )",
+          "sec-monthfromtime"
+        ],
+        [
+          "21.4.1.12",
+          "DateFromTime ( t )",
+          "sec-datefromtime"
+        ],
+        [
+          "21.4.1.13",
+          "WeekDay ( t )",
+          "sec-weekday"
+        ],
+        [
+          "21.4.1.14",
+          "HourFromTime ( t )",
+          "sec-hourfromtime"
+        ],
+        [
+          "21.4.1.15",
+          "MinFromTime ( t )",
+          "sec-minfromtime"
+        ],
+        [
+          "21.4.1.16",
+          "SecFromTime ( t )",
+          "sec-secfromtime"
+        ],
+        [
+          "21.4.1.17",
+          "msFromTime ( t )",
+          "sec-msfromtime"
+        ],
+        [
+          "21.4.1.18",
+          "GetUTCEpochNanoseconds ( year, month, day, hour, minute, second, millisecond, microsecond, nanosecond )",
+          "sec-getutcepochnanoseconds"
+        ],
+        [
+          "21.4.1.19",
+          "Time Zone Identifiers",
+          "sec-time-zone-identifiers"
+        ],
+        [
+          "21.4.1.20",
+          "GetNamedTimeZoneEpochNanoseconds ( timeZoneIdentifier, year, month, day, hour, minute, second, millisecond, microsecond, nanosecond )",
+          "sec-getnamedtimezoneepochnanoseconds"
+        ],
+        [
+          "21.4.1.21",
+          "GetNamedTimeZoneOffsetNanoseconds ( timeZoneIdentifier, epochNanoseconds )",
+          "sec-getnamedtimezoneoffsetnanoseconds"
+        ],
+        [
+          "21.4.1.22",
+          "Time Zone Identifier Record",
+          "sec-time-zone-identifier-record"
+        ],
+        [
+          "21.4.1.23",
+          "AvailableNamedTimeZoneIdentifiers ( )",
+          "sec-availablenamedtimezoneidentifiers"
+        ],
+        [
+          "21.4.1.24",
+          "SystemTimeZoneIdentifier ( )",
+          "sec-systemtimezoneidentifier"
+        ],
+        [
+          "21.4.1.25",
+          "LocalTime ( t )",
+          "sec-localtime"
+        ],
+        [
+          "21.4.1.26",
+          "UTC ( t )",
+          "sec-utc-t"
+        ],
+        [
+          "21.4.1.27",
+          "MakeTime ( hour, min, sec, ms )",
+          "sec-maketime"
+        ],
+        [
+          "21.4.1.28",
+          "MakeDay ( year, month, date )",
+          "sec-makeday"
+        ],
+        [
+          "21.4.1.29",
+          "MakeDate ( day, time )",
+          "sec-makedate"
+        ],
+        [
+          "21.4.1.30",
+          "MakeFullYear ( year )",
+          "sec-makefullyear"
+        ],
+        [
+          "21.4.1.31",
+          "TimeClip ( time )",
+          "sec-timeclip"
+        ],
+        [
+          "21.4.1.32",
+          "Date Time String Format",
+          "sec-date-time-string-format"
+        ],
+        [
+          "21.4.1.32.1",
+          "Expanded Years",
+          "sec-expanded-years"
+        ],
+        [
+          "21.4.1.33",
+          "Time Zone Offset String Format",
+          "sec-time-zone-offset-strings"
+        ],
+        [
+          "21.4.1.33.1",
+          "IsTimeZoneOffsetString ( offsetString )",
+          "sec-istimezoneoffsetstring"
+        ],
+        [
+          "21.4.1.33.2",
+          "ParseTimeZoneOffsetString ( offsetString )",
+          "sec-parsetimezoneoffsetstring"
+        ],
+        [
+          "21.4.2",
+          "The Date Constructor",
+          "sec-date-constructor"
+        ],
+        [
+          "21.4.2.1",
+          "Date ( ...values )",
+          "sec-date"
+        ],
+        [
+          "21.4.3",
+          "Properties of the Date Constructor",
+          "sec-properties-of-the-date-constructor"
+        ],
+        [
+          "21.4.3.1",
+          "Date.now ( )",
+          "sec-date.now",
+          "Возвращает текущее значение времени в миллисекундах относительно эпохи UTC."
+        ],
+        [
+          "21.4.3.2",
+          "Date.parse ( string )",
+          "sec-date.parse",
+          "Разбирает строку представления даты и возвращает значение времени либо NaN. Для произвольных форматов результат может зависеть от реализации."
+        ],
+        [
+          "21.4.3.3",
+          "Date.prototype",
+          "sec-date.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "21.4.3.4",
+          "Date.UTC ( year [ , month [ , date [ , hours [ , minutes [ , seconds [ , ms ] ] ] ] ] ] )",
+          "sec-date.utc",
+          "Вычисляет значение времени по календарным компонентам UTC; месяц отсчитывается с нуля."
+        ],
+        [
+          "21.4.4",
+          "Properties of the Date Prototype Object",
+          "sec-properties-of-the-date-prototype-object"
+        ],
+        [
+          "21.4.4.1",
+          "Date.prototype.constructor",
+          "sec-date.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "21.4.4.2",
+          "Date.prototype.getDate ( )",
+          "sec-date.prototype.getdate",
+          "Читает число месяца по местному времени."
+        ],
+        [
+          "21.4.4.3",
+          "Date.prototype.getDay ( )",
+          "sec-date.prototype.getday",
+          "Читает номер дня недели от 0 (воскресенье) до 6 по местному времени."
+        ],
+        [
+          "21.4.4.4",
+          "Date.prototype.getFullYear ( )",
+          "sec-date.prototype.getfullyear",
+          "Читает год по местному времени."
+        ],
+        [
+          "21.4.4.5",
+          "Date.prototype.getHours ( )",
+          "sec-date.prototype.gethours",
+          "Читает часы по местному времени."
+        ],
+        [
+          "21.4.4.6",
+          "Date.prototype.getMilliseconds ( )",
+          "sec-date.prototype.getmilliseconds",
+          "Читает миллисекунды по местному времени."
+        ],
+        [
+          "21.4.4.7",
+          "Date.prototype.getMinutes ( )",
+          "sec-date.prototype.getminutes",
+          "Читает минуты по местному времени."
+        ],
+        [
+          "21.4.4.8",
+          "Date.prototype.getMonth ( )",
+          "sec-date.prototype.getmonth",
+          "Читает номер месяца от 0 до 11 по местному времени."
+        ],
+        [
+          "21.4.4.9",
+          "Date.prototype.getSeconds ( )",
+          "sec-date.prototype.getseconds",
+          "Читает секунды по местному времени."
+        ],
+        [
+          "21.4.4.10",
+          "Date.prototype.getTime ( )",
+          "sec-date.prototype.gettime",
+          "Возвращает внутреннее значение времени или NaN для недействительной даты."
+        ],
+        [
+          "21.4.4.11",
+          "Date.prototype.getTimezoneOffset ( )",
+          "sec-date.prototype.gettimezoneoffset",
+          "Возвращает разницу между UTC и местным временем в минутах для данного момента."
+        ],
+        [
+          "21.4.4.12",
+          "Date.prototype.getUTCDate ( )",
+          "sec-date.prototype.getutcdate",
+          "Читает число месяца по UTC."
+        ],
+        [
+          "21.4.4.13",
+          "Date.prototype.getUTCDay ( )",
+          "sec-date.prototype.getutcday",
+          "Читает номер дня недели от 0 (воскресенье) до 6 по UTC."
+        ],
+        [
+          "21.4.4.14",
+          "Date.prototype.getUTCFullYear ( )",
+          "sec-date.prototype.getutcfullyear",
+          "Читает год по UTC."
+        ],
+        [
+          "21.4.4.15",
+          "Date.prototype.getUTCHours ( )",
+          "sec-date.prototype.getutchours",
+          "Читает часы по UTC."
+        ],
+        [
+          "21.4.4.16",
+          "Date.prototype.getUTCMilliseconds ( )",
+          "sec-date.prototype.getutcmilliseconds",
+          "Читает миллисекунды по UTC."
+        ],
+        [
+          "21.4.4.17",
+          "Date.prototype.getUTCMinutes ( )",
+          "sec-date.prototype.getutcminutes",
+          "Читает минуты по UTC."
+        ],
+        [
+          "21.4.4.18",
+          "Date.prototype.getUTCMonth ( )",
+          "sec-date.prototype.getutcmonth",
+          "Читает номер месяца от 0 до 11 по UTC."
+        ],
+        [
+          "21.4.4.19",
+          "Date.prototype.getUTCSeconds ( )",
+          "sec-date.prototype.getutcseconds",
+          "Читает секунды по UTC."
+        ],
+        [
+          "21.4.4.20",
+          "Date.prototype.setDate ( date )",
+          "sec-date.prototype.setdate",
+          "Устанавливает число месяца по местному времени."
+        ],
+        [
+          "21.4.4.21",
+          "Date.prototype.setFullYear ( year [ , month [ , date ] ] )",
+          "sec-date.prototype.setfullyear",
+          "Устанавливает год по местному времени."
+        ],
+        [
+          "21.4.4.22",
+          "Date.prototype.setHours ( hour [ , min [ , sec [ , ms ] ] ] )",
+          "sec-date.prototype.sethours",
+          "Устанавливает часы по местному времени."
+        ],
+        [
+          "21.4.4.23",
+          "Date.prototype.setMilliseconds ( ms )",
+          "sec-date.prototype.setmilliseconds",
+          "Устанавливает миллисекунды по местному времени."
+        ],
+        [
+          "21.4.4.24",
+          "Date.prototype.setMinutes ( min [ , sec [ , ms ] ] )",
+          "sec-date.prototype.setminutes",
+          "Устанавливает минуты по местному времени."
+        ],
+        [
+          "21.4.4.25",
+          "Date.prototype.setMonth ( month [ , date ] )",
+          "sec-date.prototype.setmonth",
+          "Устанавливает номер месяца от 0 до 11 по местному времени."
+        ],
+        [
+          "21.4.4.26",
+          "Date.prototype.setSeconds ( sec [ , ms ] )",
+          "sec-date.prototype.setseconds",
+          "Устанавливает секунды по местному времени."
+        ],
+        [
+          "21.4.4.27",
+          "Date.prototype.setTime ( time )",
+          "sec-date.prototype.settime",
+          "Заменяет внутреннее значение времени числом миллисекунд и возвращает полученное значение."
+        ],
+        [
+          "21.4.4.28",
+          "Date.prototype.setUTCDate ( date )",
+          "sec-date.prototype.setutcdate",
+          "Устанавливает число месяца по UTC."
+        ],
+        [
+          "21.4.4.29",
+          "Date.prototype.setUTCFullYear ( year [ , month [ , date ] ] )",
+          "sec-date.prototype.setutcfullyear",
+          "Устанавливает год по UTC."
+        ],
+        [
+          "21.4.4.30",
+          "Date.prototype.setUTCHours ( hour [ , min [ , sec [ , ms ] ] ] )",
+          "sec-date.prototype.setutchours",
+          "Устанавливает часы по UTC."
+        ],
+        [
+          "21.4.4.31",
+          "Date.prototype.setUTCMilliseconds ( ms )",
+          "sec-date.prototype.setutcmilliseconds",
+          "Устанавливает миллисекунды по UTC."
+        ],
+        [
+          "21.4.4.32",
+          "Date.prototype.setUTCMinutes ( min [ , sec [ , ms ] ] )",
+          "sec-date.prototype.setutcminutes",
+          "Устанавливает минуты по UTC."
+        ],
+        [
+          "21.4.4.33",
+          "Date.prototype.setUTCMonth ( month [ , date ] )",
+          "sec-date.prototype.setutcmonth",
+          "Устанавливает номер месяца от 0 до 11 по UTC."
+        ],
+        [
+          "21.4.4.34",
+          "Date.prototype.setUTCSeconds ( sec [ , ms ] )",
+          "sec-date.prototype.setutcseconds",
+          "Устанавливает секунды по UTC."
+        ],
+        [
+          "21.4.4.35",
+          "Date.prototype.toDateString ( )",
+          "sec-date.prototype.todatestring",
+          "Возвращает строковое представление календарной даты в местном времени."
+        ],
+        [
+          "21.4.4.36",
+          "Date.prototype.toISOString ( )",
+          "sec-date.prototype.toisostring",
+          "Записывает момент в формате даты и времени UTC с суффиксом Z. Для недействительной даты бросает RangeError."
+        ],
+        [
+          "21.4.4.37",
+          "Date.prototype.toJSON ( key )",
+          "sec-date.prototype.tojson",
+          "Для обычной действительной даты вызывает toISOString. Для недействительной даты возвращает null."
+        ],
+        [
+          "21.4.4.38",
+          "Date.prototype.toLocaleDateString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-date.prototype.tolocaledatestring",
+          "Возвращает локализованное представление календарной даты."
+        ],
+        [
+          "21.4.4.39",
+          "Date.prototype.toLocaleString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-date.prototype.tolocalestring",
+          "Возвращает текстовое представление по правилам данного типа. Доступные средства локализации зависят от реализации."
+        ],
+        [
+          "21.4.4.40",
+          "Date.prototype.toLocaleTimeString ( [ reserved1 [ , reserved2 ] ] )",
+          "sec-date.prototype.tolocaletimestring",
+          "Возвращает локализованное представление времени суток."
+        ],
+        [
+          "21.4.4.41",
+          "Date.prototype.toString ( )",
+          "sec-date.prototype.tostring",
+          "Представляет дату и время строкой с учётом местного часового пояса."
+        ],
+        [
+          "21.4.4.41.1",
+          "TimeString ( tv )",
+          "sec-timestring"
+        ],
+        [
+          "21.4.4.41.2",
+          "DateString ( tv )",
+          "sec-datestring"
+        ],
+        [
+          "21.4.4.41.3",
+          "TimeZoneString ( tv )",
+          "sec-timezoneestring"
+        ],
+        [
+          "21.4.4.41.4",
+          "ToDateString ( tv )",
+          "sec-todatestring"
+        ],
+        [
+          "21.4.4.42",
+          "Date.prototype.toTimeString ( )",
+          "sec-date.prototype.totimestring",
+          "Возвращает строковое представление времени суток в местном времени."
+        ],
+        [
+          "21.4.4.43",
+          "Date.prototype.toUTCString ( )",
+          "sec-date.prototype.toutcstring",
+          "Возвращает строковое представление даты и времени в UTC."
+        ],
+        [
+          "21.4.4.44",
+          "Date.prototype.valueOf ( )",
+          "sec-date.prototype.valueof",
+          "Возвращает внутреннее значение времени или NaN для недействительной даты."
+        ],
+        [
+          "21.4.4.45",
+          "Date.prototype [ %Symbol.toPrimitive% ] ( hint )",
+          "sec-date.prototype-%symbol.toprimitive%",
+          "Преобразует дату к примитиву. При подсказке default или string сначала пробует строковое представление."
+        ],
+        [
+          "21.4.5",
+          "Properties of Date Instances",
+          "sec-properties-of-date-instances"
+        ]
+      ]
+    }
+  ]
+}

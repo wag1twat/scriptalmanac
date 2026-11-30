@@ -1,0 +1,82 @@
+{
+  "title": "Исходный текст программы",
+  "summary": "Исходная программа задаётся последовательностью кодовых точек Unicode. Один и тот же текст затем разбирается по правилам выбранного вида исходного кода.",
+  "details": "Для разбора важно, является ли текст скриптом или модулем. Символ в исходнике можно записать буквально или допустимой escape-последовательностью. Для имён экранирование само по себе не создаёт новую привязку.",
+  "example": {
+    "title": "Один идентификатор в двух записях",
+    "text": "Unicode-escape в идентификаторе обозначает ту же кодовую точку. Обе записи ниже обращаются к одной переменной.",
+    "code": "const café = 4\nconsole.log(caf\\u00e9)",
+    "output": "4"
+  },
+  "clause": "11",
+  "source": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-source-code.html#sec-ecmascript-language-source-code",
+  "slug": "source-code",
+  "sections": [
+    {
+      "clause": "11.1",
+      "title": "Кодовые точки исходного текста",
+      "text": "Исходник рассматривается как последовательность кодовых точек Unicode. Например, одну букву идентификатора можно записать допустимой escape-последовательностью.",
+      "anchor": "sec-source-text",
+      "entries": [
+        [
+          "11.1.1",
+          "Static Semantics: UTF16EncodeCodePoint ( cp )",
+          "sec-utf16encodecodepoint"
+        ],
+        [
+          "11.1.2",
+          "Static Semantics: CodePointsToString ( text )",
+          "sec-codepointstostring"
+        ],
+        [
+          "11.1.3",
+          "Static Semantics: UTF16SurrogatePairToCodePoint ( lead, trail )",
+          "sec-utf16decodesurrogatepair"
+        ],
+        [
+          "11.1.4",
+          "Static Semantics: CodePointAt ( string, position )",
+          "sec-codepointat"
+        ],
+        [
+          "11.1.5",
+          "Static Semantics: StringToCodePoints ( string )",
+          "sec-stringtocodepoints"
+        ],
+        [
+          "11.1.6",
+          "Static Semantics: ParseText ( sourceText, goalSymbol )",
+          "sec-parsetext"
+        ]
+      ]
+    },
+    {
+      "clause": "11.2",
+      "title": "Виды исходного кода",
+      "text": "Глобальный код, код eval, функции и модуля различаются контекстом появления. Это влияет на области видимости и применимые синтаксические правила.",
+      "anchor": "sec-types-of-source-code",
+      "entries": [
+        [
+          "11.2.1",
+          "Directive Prologues and the Use Strict Directive",
+          "sec-directive-prologues-and-the-use-strict-directive"
+        ],
+        [
+          "11.2.2",
+          "Strict Mode Code",
+          "sec-strict-mode-code"
+        ],
+        [
+          "11.2.2.1",
+          "Static Semantics: IsStrict ( node )",
+          "sec-isstrict"
+        ],
+        [
+          "11.2.3",
+          "Non-ECMAScript Functions",
+          "sec-non-ecmascript-functions"
+        ]
+      ]
+    }
+  ]
+}

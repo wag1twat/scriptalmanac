@@ -1,0 +1,863 @@
+{
+  "title": "Буферы, DataView, Atomics и JSON",
+  "summary": "Буферы хранят байты, представления определяют способ их чтения, а JSON задаёт текстовый формат обмена.",
+  "details": "ArrayBuffer может иметь несколько представлений. В DataView можно явно выбрать порядок байтов. SharedArrayBuffer позволяет разделять память между агентами, а Atomics предоставляет операции синхронизации. JSON.parse и JSON.stringify работают со своим набором текстовых представлений.",
+  "example": {
+    "title": "Как один буфер даёт два результата",
+    "text": "После записи числа 258 в порядке от старшего байта к младшему буфер содержит 1 и 2. Чтение этих же байтов в обратном порядке даёт 513.",
+    "code": "const view = new DataView(new ArrayBuffer(2))\nview.setUint16(0, 258, false)\nconsole.log([view.getUint16(0, false), view.getUint16(0, true)])",
+    "output": "[258,513]"
+  },
+  "clause": "25",
+  "source": "https://tc39.es/ecma262/2025/multipage/structured-data.html#sec-structured-data",
+  "slug": "structured-data",
+  "sections": [
+    {
+      "clause": "25.1",
+      "title": "ArrayBuffer",
+      "text": "Буфер представляет байты. Доступ к ним обеспечивает представление. Возможность изменения размера и состояние после отсоединения влияют на допустимые операции.",
+      "anchor": "sec-arraybuffer-objects",
+      "entries": [
+        [
+          "25.1.1",
+          "Notation",
+          "sec-arraybuffer-notation"
+        ],
+        [
+          "25.1.2",
+          "Fixed-length and Resizable ArrayBuffer Objects",
+          "sec-fixed-length-and-resizable-arraybuffer-objects"
+        ],
+        [
+          "25.1.3",
+          "Abstract Operations For ArrayBuffer Objects",
+          "sec-abstract-operations-for-arraybuffer-objects"
+        ],
+        [
+          "25.1.3.1",
+          "AllocateArrayBuffer ( constructor, byteLength [ , maxByteLength ] )",
+          "sec-allocatearraybuffer"
+        ],
+        [
+          "25.1.3.2",
+          "ArrayBufferByteLength ( arrayBuffer, order )",
+          "sec-arraybufferbytelength"
+        ],
+        [
+          "25.1.3.3",
+          "ArrayBufferCopyAndDetach ( arrayBuffer, newLength, preserveResizability )",
+          "sec-arraybuffercopyanddetach"
+        ],
+        [
+          "25.1.3.4",
+          "IsDetachedBuffer ( arrayBuffer )",
+          "sec-isdetachedbuffer"
+        ],
+        [
+          "25.1.3.5",
+          "DetachArrayBuffer ( arrayBuffer [ , key ] )",
+          "sec-detacharraybuffer"
+        ],
+        [
+          "25.1.3.6",
+          "CloneArrayBuffer ( srcBuffer, srcByteOffset, srcLength )",
+          "sec-clonearraybuffer"
+        ],
+        [
+          "25.1.3.7",
+          "GetArrayBufferMaxByteLengthOption ( options )",
+          "sec-getarraybuffermaxbytelengthoption"
+        ],
+        [
+          "25.1.3.8",
+          "HostResizeArrayBuffer ( buffer, newByteLength )",
+          "sec-hostresizearraybuffer"
+        ],
+        [
+          "25.1.3.9",
+          "IsFixedLengthArrayBuffer ( arrayBuffer )",
+          "sec-isfixedlengtharraybuffer"
+        ],
+        [
+          "25.1.3.10",
+          "IsUnsignedElementType ( type )",
+          "sec-isunsignedelementtype"
+        ],
+        [
+          "25.1.3.11",
+          "IsUnclampedIntegerElementType ( type )",
+          "sec-isunclampedintegerelementtype"
+        ],
+        [
+          "25.1.3.12",
+          "IsBigIntElementType ( type )",
+          "sec-isbigintelementtype"
+        ],
+        [
+          "25.1.3.13",
+          "IsNoTearConfiguration ( type, order )",
+          "sec-isnotearconfiguration"
+        ],
+        [
+          "25.1.3.14",
+          "RawBytesToNumeric ( type, rawBytes, isLittleEndian )",
+          "sec-rawbytestonumeric"
+        ],
+        [
+          "25.1.3.15",
+          "GetRawBytesFromSharedBlock ( block, byteIndex, type, isTypedArray, order )",
+          "sec-getrawbytesfromsharedblock"
+        ],
+        [
+          "25.1.3.16",
+          "GetValueFromBuffer ( arrayBuffer, byteIndex, type, isTypedArray, order [ , isLittleEndian ] )",
+          "sec-getvaluefrombuffer"
+        ],
+        [
+          "25.1.3.17",
+          "NumericToRawBytes ( type, value, isLittleEndian )",
+          "sec-numerictorawbytes"
+        ],
+        [
+          "25.1.3.18",
+          "SetValueInBuffer ( arrayBuffer, byteIndex, type, value, isTypedArray, order [ , isLittleEndian ] )",
+          "sec-setvalueinbuffer"
+        ],
+        [
+          "25.1.3.19",
+          "GetModifySetValueInBuffer ( arrayBuffer, byteIndex, type, value, op )",
+          "sec-getmodifysetvalueinbuffer"
+        ],
+        [
+          "25.1.4",
+          "The ArrayBuffer Constructor",
+          "sec-arraybuffer-constructor"
+        ],
+        [
+          "25.1.4.1",
+          "ArrayBuffer ( length [ , options ] )",
+          "sec-arraybuffer-length"
+        ],
+        [
+          "25.1.5",
+          "Properties of the ArrayBuffer Constructor",
+          "sec-properties-of-the-arraybuffer-constructor"
+        ],
+        [
+          "25.1.5.1",
+          "ArrayBuffer.isView ( arg )",
+          "sec-arraybuffer.isview",
+          "Распознаёт типизированные массивы и DataView как представления буфера."
+        ],
+        [
+          "25.1.5.2",
+          "ArrayBuffer.prototype",
+          "sec-arraybuffer.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "25.1.5.3",
+          "get ArrayBuffer [ %Symbol.species% ]",
+          "sec-get-arraybuffer-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "25.1.6",
+          "Properties of the ArrayBuffer Prototype Object",
+          "sec-properties-of-the-arraybuffer-prototype-object"
+        ],
+        [
+          "25.1.6.1",
+          "get ArrayBuffer.prototype.byteLength",
+          "sec-get-arraybuffer.prototype.bytelength",
+          "Возвращает текущую длину буфера в байтах."
+        ],
+        [
+          "25.1.6.2",
+          "ArrayBuffer.prototype.constructor",
+          "sec-arraybuffer.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "25.1.6.3",
+          "get ArrayBuffer.prototype.detached",
+          "sec-get-arraybuffer.prototype.detached",
+          "Показывает, был ли этот буфер отсоединён."
+        ],
+        [
+          "25.1.6.4",
+          "get ArrayBuffer.prototype.maxByteLength",
+          "sec-get-arraybuffer.prototype.maxbytelength",
+          "Сообщает верхний предел длины данного буфера."
+        ],
+        [
+          "25.1.6.5",
+          "get ArrayBuffer.prototype.resizable",
+          "sec-get-arraybuffer.prototype.resizable",
+          "Показывает, можно ли изменять размер данного буфера."
+        ],
+        [
+          "25.1.6.6",
+          "ArrayBuffer.prototype.resize ( newLength )",
+          "sec-arraybuffer.prototype.resize",
+          "Меняет длину изменяемого буфера в пределах максимума."
+        ],
+        [
+          "25.1.6.7",
+          "ArrayBuffer.prototype.slice ( start, end )",
+          "sec-arraybuffer.prototype.slice",
+          "Копирует выбранный диапазон байтов в отдельный буфер."
+        ],
+        [
+          "25.1.6.8",
+          "ArrayBuffer.prototype.transfer ( [ newLength ] )",
+          "sec-arraybuffer.prototype.transfer",
+          "Переносит данные в новый буфер, отсоединяя исходный. При необходимости меняет длину."
+        ],
+        [
+          "25.1.6.9",
+          "ArrayBuffer.prototype.transferToFixedLength ( [ newLength ] )",
+          "sec-arraybuffer.prototype.transfertofixedlength",
+          "Переносит данные в новый буфер фиксированной длины и отсоединяет исходный."
+        ],
+        [
+          "25.1.6.10",
+          "ArrayBuffer.prototype [ %Symbol.toStringTag% ]",
+          "sec-arraybuffer.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "25.1.7",
+          "Properties of ArrayBuffer Instances",
+          "sec-properties-of-the-arraybuffer-instances"
+        ],
+        [
+          "25.1.8",
+          "Resizable ArrayBuffer Guidelines",
+          "sec-resizable-arraybuffer-guidelines"
+        ]
+      ]
+    },
+    {
+      "clause": "25.2",
+      "title": "SharedArrayBuffer",
+      "text": "Общая область данных может быть доступна нескольким агентам. Правила наблюдения их чтений и записей определяет модель памяти.",
+      "anchor": "sec-sharedarraybuffer-objects",
+      "entries": [
+        [
+          "25.2.1",
+          "Fixed-length and Growable SharedArrayBuffer Objects",
+          "sec-fixed-length-and-growable-sharedarraybuffer-objects"
+        ],
+        [
+          "25.2.2",
+          "Abstract Operations for SharedArrayBuffer Objects",
+          "sec-abstract-operations-for-sharedarraybuffer-objects"
+        ],
+        [
+          "25.2.2.1",
+          "AllocateSharedArrayBuffer ( constructor, byteLength [ , maxByteLength ] )",
+          "sec-allocatesharedarraybuffer"
+        ],
+        [
+          "25.2.2.2",
+          "IsSharedArrayBuffer ( obj )",
+          "sec-issharedarraybuffer"
+        ],
+        [
+          "25.2.2.3",
+          "HostGrowSharedArrayBuffer ( buffer, newByteLength )",
+          "sec-hostgrowsharedarraybuffer"
+        ],
+        [
+          "25.2.3",
+          "The SharedArrayBuffer Constructor",
+          "sec-sharedarraybuffer-constructor"
+        ],
+        [
+          "25.2.3.1",
+          "SharedArrayBuffer ( length [ , options ] )",
+          "sec-sharedarraybuffer-length"
+        ],
+        [
+          "25.2.4",
+          "Properties of the SharedArrayBuffer Constructor",
+          "sec-properties-of-the-sharedarraybuffer-constructor"
+        ],
+        [
+          "25.2.4.1",
+          "SharedArrayBuffer.prototype",
+          "sec-sharedarraybuffer.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "25.2.4.2",
+          "get SharedArrayBuffer [ %Symbol.species% ]",
+          "sec-sharedarraybuffer-%symbol.species%",
+          "Стандартный геттер возвращает получателя; подкласс может определить собственный выбор конструктора."
+        ],
+        [
+          "25.2.5",
+          "Properties of the SharedArrayBuffer Prototype Object",
+          "sec-properties-of-the-sharedarraybuffer-prototype-object"
+        ],
+        [
+          "25.2.5.1",
+          "get SharedArrayBuffer.prototype.byteLength",
+          "sec-get-sharedarraybuffer.prototype.bytelength",
+          "Возвращает текущую длину буфера в байтах."
+        ],
+        [
+          "25.2.5.2",
+          "SharedArrayBuffer.prototype.constructor",
+          "sec-sharedarraybuffer.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "25.2.5.3",
+          "SharedArrayBuffer.prototype.grow ( newLength )",
+          "sec-sharedarraybuffer.prototype.grow",
+          "Увеличивает длину растущего общего буфера в пределах максимума."
+        ],
+        [
+          "25.2.5.4",
+          "get SharedArrayBuffer.prototype.growable",
+          "sec-get-sharedarraybuffer.prototype.growable",
+          "Проверяет, допускает ли общий буфер увеличение длины."
+        ],
+        [
+          "25.2.5.5",
+          "get SharedArrayBuffer.prototype.maxByteLength",
+          "sec-get-sharedarraybuffer.prototype.maxbytelength",
+          "Сообщает верхний предел длины данного буфера."
+        ],
+        [
+          "25.2.5.6",
+          "SharedArrayBuffer.prototype.slice ( start, end )",
+          "sec-sharedarraybuffer.prototype.slice",
+          "Копирует выбранный диапазон байтов в отдельный буфер."
+        ],
+        [
+          "25.2.5.7",
+          "SharedArrayBuffer.prototype [ %Symbol.toStringTag% ]",
+          "sec-sharedarraybuffer.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "25.2.6",
+          "Properties of SharedArrayBuffer Instances",
+          "sec-properties-of-the-sharedarraybuffer-instances"
+        ],
+        [
+          "25.2.7",
+          "Growable SharedArrayBuffer Guidelines",
+          "sec-growable-sharedarraybuffer-guidelines"
+        ]
+      ]
+    },
+    {
+      "clause": "25.3",
+      "title": "DataView",
+      "text": "Представление читает или записывает числа по смещению в байтах. Для многобайтовых значений можно выбрать порядок байтов.",
+      "anchor": "sec-dataview-objects",
+      "entries": [
+        [
+          "25.3.1",
+          "Abstract Operations For DataView Objects",
+          "sec-abstract-operations-for-dataview-objects"
+        ],
+        [
+          "25.3.1.1",
+          "DataView With Buffer Witness Records",
+          "sec-dataview-with-buffer-witness-records"
+        ],
+        [
+          "25.3.1.2",
+          "MakeDataViewWithBufferWitnessRecord ( obj, order )",
+          "sec-makedataviewwithbufferwitnessrecord"
+        ],
+        [
+          "25.3.1.3",
+          "GetViewByteLength ( viewRecord )",
+          "sec-getviewbytelength"
+        ],
+        [
+          "25.3.1.4",
+          "IsViewOutOfBounds ( viewRecord )",
+          "sec-isviewoutofbounds"
+        ],
+        [
+          "25.3.1.5",
+          "GetViewValue ( view, requestIndex, isLittleEndian, type )",
+          "sec-getviewvalue"
+        ],
+        [
+          "25.3.1.6",
+          "SetViewValue ( view, requestIndex, isLittleEndian, type, value )",
+          "sec-setviewvalue"
+        ],
+        [
+          "25.3.2",
+          "The DataView Constructor",
+          "sec-dataview-constructor"
+        ],
+        [
+          "25.3.2.1",
+          "DataView ( buffer [ , byteOffset [ , byteLength ] ] )",
+          "sec-dataview-buffer-byteoffset-bytelength"
+        ],
+        [
+          "25.3.3",
+          "Properties of the DataView Constructor",
+          "sec-properties-of-the-dataview-constructor"
+        ],
+        [
+          "25.3.3.1",
+          "DataView.prototype",
+          "sec-dataview.prototype",
+          "Прототип, используемый для объектов соответствующего семейства."
+        ],
+        [
+          "25.3.4",
+          "Properties of the DataView Prototype Object",
+          "sec-properties-of-the-dataview-prototype-object"
+        ],
+        [
+          "25.3.4.1",
+          "get DataView.prototype.buffer",
+          "sec-get-dataview.prototype.buffer",
+          "Возвращает буфер, байты которого видит DataView."
+        ],
+        [
+          "25.3.4.2",
+          "get DataView.prototype.byteLength",
+          "sec-get-dataview.prototype.bytelength",
+          "Возвращает длину доступного диапазона в байтах при допустимом состоянии представления."
+        ],
+        [
+          "25.3.4.3",
+          "get DataView.prototype.byteOffset",
+          "sec-get-dataview.prototype.byteoffset",
+          "Возвращает начальное смещение представления в буфере при допустимом состоянии представления."
+        ],
+        [
+          "25.3.4.4",
+          "DataView.prototype.constructor",
+          "sec-dataview.prototype.constructor",
+          "Первоначально ссылается на соответствующий конструктор. При допустимом изменении прототипа значение свойства может измениться."
+        ],
+        [
+          "25.3.4.5",
+          "DataView.prototype.getBigInt64 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getbigint64",
+          "Читает значение по смещению в байтах в формате 64-битного числа целого со знаком (BigInt). Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.6",
+          "DataView.prototype.getBigUint64 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getbiguint64",
+          "Читает значение по смещению в байтах в формате 64-битного числа целого без знака (BigInt). Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.7",
+          "DataView.prototype.getFloat16 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getfloat16",
+          "Читает значение по смещению в байтах в формате 16-битного числа с плавающей точкой. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.8",
+          "DataView.prototype.getFloat32 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getfloat32",
+          "Читает значение по смещению в байтах в формате 32-битного числа с плавающей точкой. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.9",
+          "DataView.prototype.getFloat64 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getfloat64",
+          "Читает значение по смещению в байтах в формате 64-битного числа с плавающей точкой. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.10",
+          "DataView.prototype.getInt8 ( byteOffset )",
+          "sec-dataview.prototype.getint8",
+          "Читает значение по смещению в байтах в формате 8-битного числа целого со знаком."
+        ],
+        [
+          "25.3.4.11",
+          "DataView.prototype.getInt16 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getint16",
+          "Читает значение по смещению в байтах в формате 16-битного числа целого со знаком. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.12",
+          "DataView.prototype.getInt32 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getint32",
+          "Читает значение по смещению в байтах в формате 32-битного числа целого со знаком. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.13",
+          "DataView.prototype.getUint8 ( byteOffset )",
+          "sec-dataview.prototype.getuint8",
+          "Читает значение по смещению в байтах в формате 8-битного числа целого без знака."
+        ],
+        [
+          "25.3.4.14",
+          "DataView.prototype.getUint16 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getuint16",
+          "Читает значение по смещению в байтах в формате 16-битного числа целого без знака. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.15",
+          "DataView.prototype.getUint32 ( byteOffset [ , littleEndian ] )",
+          "sec-dataview.prototype.getuint32",
+          "Читает значение по смещению в байтах в формате 32-битного числа целого без знака. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.16",
+          "DataView.prototype.setBigInt64 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setbigint64",
+          "Записывает значение по смещению в байтах в формате 64-битного числа целого со знаком (BigInt). Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.17",
+          "DataView.prototype.setBigUint64 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setbiguint64",
+          "Записывает значение по смещению в байтах в формате 64-битного числа целого без знака (BigInt). Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.18",
+          "DataView.prototype.setFloat16 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setfloat16",
+          "Записывает значение по смещению в байтах в формате 16-битного числа с плавающей точкой. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.19",
+          "DataView.prototype.setFloat32 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setfloat32",
+          "Записывает значение по смещению в байтах в формате 32-битного числа с плавающей точкой. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.20",
+          "DataView.prototype.setFloat64 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setfloat64",
+          "Записывает значение по смещению в байтах в формате 64-битного числа с плавающей точкой. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.21",
+          "DataView.prototype.setInt8 ( byteOffset, value )",
+          "sec-dataview.prototype.setint8",
+          "Записывает значение по смещению в байтах в формате 8-битного числа целого со знаком."
+        ],
+        [
+          "25.3.4.22",
+          "DataView.prototype.setInt16 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setint16",
+          "Записывает значение по смещению в байтах в формате 16-битного числа целого со знаком. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.23",
+          "DataView.prototype.setInt32 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setint32",
+          "Записывает значение по смещению в байтах в формате 32-битного числа целого со знаком. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.24",
+          "DataView.prototype.setUint8 ( byteOffset, value )",
+          "sec-dataview.prototype.setuint8",
+          "Записывает значение по смещению в байтах в формате 8-битного числа целого без знака."
+        ],
+        [
+          "25.3.4.25",
+          "DataView.prototype.setUint16 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setuint16",
+          "Записывает значение по смещению в байтах в формате 16-битного числа целого без знака. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.26",
+          "DataView.prototype.setUint32 ( byteOffset, value [ , littleEndian ] )",
+          "sec-dataview.prototype.setuint32",
+          "Записывает значение по смещению в байтах в формате 32-битного числа целого без знака. Порядок байтов задаётся аргументом littleEndian."
+        ],
+        [
+          "25.3.4.27",
+          "DataView.prototype [ %Symbol.toStringTag% ]",
+          "sec-dataview.prototype-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ],
+        [
+          "25.3.5",
+          "Properties of DataView Instances",
+          "sec-properties-of-dataview-instances"
+        ]
+      ]
+    },
+    {
+      "clause": "25.4",
+      "title": "Atomics",
+      "text": "Операции над подходящими типизированными массивами дают атомарные чтения, записи и изменения. Для ожидания и уведомления предусмотрены отдельные операции с ограничениями.",
+      "anchor": "sec-atomics-object",
+      "entries": [
+        [
+          "25.4.1",
+          "Waiter Record",
+          "sec-waiter-record"
+        ],
+        [
+          "25.4.2",
+          "WaiterList Records",
+          "sec-waiterlist-records"
+        ],
+        [
+          "25.4.3",
+          "Abstract Operations for Atomics",
+          "sec-abstract-operations-for-atomics"
+        ],
+        [
+          "25.4.3.1",
+          "ValidateIntegerTypedArray ( typedArray, waitable )",
+          "sec-validateintegertypedarray"
+        ],
+        [
+          "25.4.3.2",
+          "ValidateAtomicAccess ( taRecord, requestIndex )",
+          "sec-validateatomicaccess"
+        ],
+        [
+          "25.4.3.3",
+          "ValidateAtomicAccessOnIntegerTypedArray ( typedArray, requestIndex [ , waitable ] )",
+          "sec-validateatomicaccessonintegertypedarray"
+        ],
+        [
+          "25.4.3.4",
+          "RevalidateAtomicAccess ( typedArray, byteIndexInBuffer )",
+          "sec-revalidateatomicaccess"
+        ],
+        [
+          "25.4.3.5",
+          "GetWaiterList ( block, i )",
+          "sec-getwaiterlist"
+        ],
+        [
+          "25.4.3.6",
+          "EnterCriticalSection ( WL )",
+          "sec-entercriticalsection"
+        ],
+        [
+          "25.4.3.7",
+          "LeaveCriticalSection ( WL )",
+          "sec-leavecriticalsection"
+        ],
+        [
+          "25.4.3.8",
+          "AddWaiter ( WL, waiterRecord )",
+          "sec-addwaiter"
+        ],
+        [
+          "25.4.3.9",
+          "RemoveWaiter ( WL, waiterRecord )",
+          "sec-removewaiter"
+        ],
+        [
+          "25.4.3.10",
+          "RemoveWaiters ( WL, c )",
+          "sec-removewaiters"
+        ],
+        [
+          "25.4.3.11",
+          "SuspendThisAgent ( WL, waiterRecord )",
+          "sec-suspendthisagent"
+        ],
+        [
+          "25.4.3.12",
+          "NotifyWaiter ( WL, waiterRecord )",
+          "sec-notifywaiter"
+        ],
+        [
+          "25.4.3.13",
+          "EnqueueResolveInAgentJob ( agentSignifier, promiseCapability, resolution )",
+          "sec-enqueueresolveinagentjob"
+        ],
+        [
+          "25.4.3.14",
+          "DoWait ( mode, typedArray, index, value, timeout )",
+          "sec-dowait"
+        ],
+        [
+          "25.4.3.15",
+          "EnqueueAtomicsWaitAsyncTimeoutJob ( WL, waiterRecord )",
+          "sec-enqueueatomicswaitasynctimeoutjob"
+        ],
+        [
+          "25.4.3.16",
+          "AtomicCompareExchangeInSharedBlock ( block, byteIndexInBuffer, elementSize, expectedBytes, replacementBytes )",
+          "sec-atomiccompareexchangeinsharedblock"
+        ],
+        [
+          "25.4.3.17",
+          "AtomicReadModifyWrite ( typedArray, index, value, op )",
+          "sec-atomicreadmodifywrite"
+        ],
+        [
+          "25.4.3.18",
+          "ByteListBitwiseOp ( op, xBytes, yBytes )",
+          "sec-bytelistbitwiseop"
+        ],
+        [
+          "25.4.3.19",
+          "ByteListEqual ( xBytes, yBytes )",
+          "sec-bytelistequal"
+        ],
+        [
+          "25.4.4",
+          "Atomics.add ( typedArray, index, value )",
+          "sec-atomics.add",
+          "Атомарно прибавляет к элементу указанное значение и возвращает прежнее."
+        ],
+        [
+          "25.4.5",
+          "Atomics.and ( typedArray, index, value )",
+          "sec-atomics.and",
+          "Атомарно применяет побитовое И и возвращает прежнее значение."
+        ],
+        [
+          "25.4.6",
+          "Atomics.compareExchange ( typedArray, index, expectedValue, replacementValue )",
+          "sec-atomics.compareexchange",
+          "Заменяет значение только при совпадении с ожидаемым; возвращает прежнее значение независимо от совпадения."
+        ],
+        [
+          "25.4.7",
+          "Atomics.exchange ( typedArray, index, value )",
+          "sec-atomics.exchange",
+          "Атомарно заменяет элемент и возвращает прежнее значение."
+        ],
+        [
+          "25.4.8",
+          "Atomics.isLockFree ( size )",
+          "sec-atomics.islockfree",
+          "Проверяет, гарантирует ли реализация выполнение атомарных операций данного размера без блокировки."
+        ],
+        [
+          "25.4.9",
+          "Atomics.load ( typedArray, index )",
+          "sec-atomics.load",
+          "Атомарно читает элемент."
+        ],
+        [
+          "25.4.10",
+          "Atomics.or ( typedArray, index, value )",
+          "sec-atomics.or",
+          "Атомарно применяет побитовое ИЛИ и возвращает прежнее значение."
+        ],
+        [
+          "25.4.11",
+          "Atomics.store ( typedArray, index, value )",
+          "sec-atomics.store",
+          "Атомарно записывает значение и возвращает числовой результат преобразования входного значения по правилам операции."
+        ],
+        [
+          "25.4.12",
+          "Atomics.sub ( typedArray, index, value )",
+          "sec-atomics.sub",
+          "Атомарно вычитает из элемента указанное значение и возвращает прежнее."
+        ],
+        [
+          "25.4.13",
+          "Atomics.wait ( typedArray, index, value, timeout )",
+          "sec-atomics.wait",
+          "Проверяет ожидаемое значение и при допустимых условиях блокирует агента до уведомления или тайм-аута."
+        ],
+        [
+          "25.4.14",
+          "Atomics.waitAsync ( typedArray, index, value, timeout )",
+          "sec-atomics.waitasync",
+          "Начинает ожидание и сообщает, получен ли немедленный результат или потребуется Promise."
+        ],
+        [
+          "25.4.15",
+          "Atomics.notify ( typedArray, index, count )",
+          "sec-atomics.notify",
+          "Пробуждает до указанного количества ожидающих агентов и возвращает число отобранных для пробуждения."
+        ],
+        [
+          "25.4.16",
+          "Atomics.xor ( typedArray, index, value )",
+          "sec-atomics.xor",
+          "Атомарно применяет побитовое исключающее ИЛИ и возвращает прежнее значение."
+        ],
+        [
+          "25.4.17",
+          "Atomics [ %Symbol.toStringTag% ]",
+          "sec-atomics-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    },
+    {
+      "clause": "25.5",
+      "title": "JSON",
+      "text": "parse разбирает текст JSON и допускает преобразование reviver. stringify сериализует поддерживаемые значения и может делегировать преобразование методу toJSON.",
+      "anchor": "sec-json-object",
+      "entries": [
+        [
+          "25.5.1",
+          "JSON.parse ( text [ , reviver ] )",
+          "sec-json.parse",
+          "Разбирает строку JSON, затем при наличии reviver обходит полученное значение и применяет преобразование."
+        ],
+        [
+          "25.5.1.1",
+          "ParseJSON ( text )",
+          "sec-ParseJSON"
+        ],
+        [
+          "25.5.1.2",
+          "InternalizeJSONProperty ( holder, name, reviver )",
+          "sec-internalizejsonproperty"
+        ],
+        [
+          "25.5.2",
+          "JSON.stringify ( value [ , replacer [ , space ] ] )",
+          "sec-json.stringify",
+          "Формирует текст JSON с учётом toJSON, replacer и отступов. Некоторые значения пропускаются или обрабатываются особо."
+        ],
+        [
+          "25.5.2.1",
+          "JSON Serialization Record",
+          "sec-json-serialization-record"
+        ],
+        [
+          "25.5.2.2",
+          "SerializeJSONProperty ( state, key, holder )",
+          "sec-serializejsonproperty"
+        ],
+        [
+          "25.5.2.3",
+          "QuoteJSONString ( value )",
+          "sec-quotejsonstring"
+        ],
+        [
+          "25.5.2.4",
+          "UnicodeEscape ( C )",
+          "sec-unicodeescape"
+        ],
+        [
+          "25.5.2.5",
+          "SerializeJSONObject ( state, value )",
+          "sec-serializejsonobject"
+        ],
+        [
+          "25.5.2.6",
+          "SerializeJSONArray ( state, value )",
+          "sec-serializejsonarray"
+        ],
+        [
+          "25.5.3",
+          "JSON [ %Symbol.toStringTag% ]",
+          "sec-json-%symbol.tostringtag%",
+          "Свойство участвует в выборе текстовой метки для Object.prototype.toString."
+        ]
+      ]
+    }
+  ]
+}

@@ -23,7 +23,7 @@
         </RouterLink>
         <details
           v-else
-          :open="preferences[section.label] ?? section.openOn(route)"
+          :open="preferences[section.label] ?? section.openOn(route, currentKind)"
         >
           <summary
             @click.prevent="toggleSection(section.label, $event)"
@@ -54,12 +54,15 @@
 
 <script setup lang="ts">
   import { useLocalStorage } from '@vueuse/core'
-  import { nextTick } from 'vue'
+  import { computed, nextTick } from 'vue'
   import { useRoute } from 'vue-router'
+  import { useCatalog } from '@infrastructure/repositories/articles/composables'
   import { useTranslation } from '@process/i18next/useTranslation'
   import { navigationSections } from './sections'
   const { t } = useTranslation('shared_locales_shell')
   const route = useRoute()
+  const catalog = useCatalog()
+  const currentKind = computed(() => catalog.data.value?.find((entry) => entry.slug === route.params.slug)?.kind)
   const emit = defineEmits<{ select: [] }>()
   const preferences = useLocalStorage<Record<string, boolean>>('almanac:menu-sections', {}, { initOnMounted: true })
   function toggleSection(label: string, event: MouseEvent) {

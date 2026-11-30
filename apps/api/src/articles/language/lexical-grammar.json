@@ -1,0 +1,224 @@
+{
+  "title": "Токены, литералы и переносы строк",
+  "summary": "Лексическая грамматика выделяет имена, числовые и строковые литералы, знаки операций, комментарии и разделители.",
+  "details": "Для некоторых конструкций перенос строки меняет разбор. Автоматическая вставка точки с запятой подчиняется определённым правилам. Особенно заметен перенос между return и предполагаемым возвращаемым выражением.",
+  "example": {
+    "title": "Почему return вернул undefined",
+    "text": "После return перед выражением перенос запрещён соответствующим правилом грамматики. В примере получается return без значения, а следующая строка не выполняется.",
+    "code": "function value() {\n  return\n  42\n}\nconsole.log(value() === undefined)",
+    "output": "true"
+  },
+  "clause": "12",
+  "source": "https://tc39.es/ecma262/2025/multipage/ecmascript-language-lexical-grammar.html#sec-ecmascript-language-lexical-grammar",
+  "slug": "lexical-grammar",
+  "sections": [
+    {
+      "clause": "12.1",
+      "title": "Управляющие символы Unicode",
+      "text": "Некоторые невидимые символы имеют особые роли, например допускаются внутри имён или считаются пробельными.",
+      "anchor": "sec-unicode-format-control-characters",
+      "entries": []
+    },
+    {
+      "clause": "12.2",
+      "title": "Пробельные символы",
+      "text": "Пробелы могут разделять токены, не меняя значения программы. Значение пробельного символа внутри строкового литерала определяется правилами самой строки.",
+      "anchor": "sec-white-space",
+      "entries": []
+    },
+    {
+      "clause": "12.3",
+      "title": "Переводы строк",
+      "text": "Грамматика отличает переводы строк от прочих пробелов. Это различие существенно, например, после return и throw.",
+      "anchor": "sec-line-terminators",
+      "entries": []
+    },
+    {
+      "clause": "12.4",
+      "title": "Комментарии",
+      "text": "Однострочный комментарий завершается перед переводом строки. Многострочный комментарий с переводом строки может иметь значение для разбора соседних токенов.",
+      "anchor": "sec-comments",
+      "entries": []
+    },
+    {
+      "clause": "12.5",
+      "title": "Начальная строка hashbang",
+      "text": "Последовательность #! может открывать исходный текст. Язык распознаёт такую строку как комментарий; запуск файла выбирает окружение.",
+      "anchor": "sec-hashbang",
+      "entries": []
+    },
+    {
+      "clause": "12.6",
+      "title": "Токены",
+      "text": "Лексический анализ выделяет имена, литералы и знаки. Контекст разбора помогает различить, например, начало регулярного выражения и деление.",
+      "anchor": "sec-tokens",
+      "entries": []
+    },
+    {
+      "clause": "12.7",
+      "title": "Имена и ключевые слова",
+      "text": "IdentifierName и Identifier различаются допустимым употреблением ключевых слов. Например, имя свойства после точки может совпасть с зарезервированным словом.",
+      "anchor": "sec-names-and-keywords",
+      "entries": [
+        [
+          "12.7.1",
+          "Identifier Names",
+          "sec-identifier-names"
+        ],
+        [
+          "12.7.1.1",
+          "Static Semantics: Early Errors",
+          "sec-identifier-names-static-semantics-early-errors"
+        ],
+        [
+          "12.7.1.2",
+          "Static Semantics: IdentifierCodePoints",
+          "sec-identifiercodepoints"
+        ],
+        [
+          "12.7.1.3",
+          "Static Semantics: IdentifierCodePoint",
+          "sec-identifiercodepoint"
+        ],
+        [
+          "12.7.2",
+          "Keywords and Reserved Words",
+          "sec-keywords-and-reserved-words"
+        ]
+      ]
+    },
+    {
+      "clause": "12.8",
+      "title": "Знаки операций и разделители",
+      "text": "Сочетания символов могут быть одним токеном. Правильное распознавание ?. или многоточия важно для дальнейшего синтаксического разбора.",
+      "anchor": "sec-punctuators",
+      "entries": []
+    },
+    {
+      "clause": "12.9",
+      "title": "Литералы",
+      "text": "Числа, строки, шаблоны и регулярные выражения имеют отдельные правила записи. Вид литерала определяет обработку escape-последовательностей.",
+      "anchor": "sec-ecmascript-language-lexical-grammar-literals",
+      "entries": [
+        [
+          "12.9.1",
+          "Null Literals",
+          "sec-null-literals"
+        ],
+        [
+          "12.9.2",
+          "Boolean Literals",
+          "sec-boolean-literals"
+        ],
+        [
+          "12.9.3",
+          "Numeric Literals",
+          "sec-literals-numeric-literals"
+        ],
+        [
+          "12.9.3.1",
+          "Static Semantics: Early Errors",
+          "sec-numeric-literals-early-errors"
+        ],
+        [
+          "12.9.3.2",
+          "Static Semantics: MV",
+          "sec-static-semantics-mv"
+        ],
+        [
+          "12.9.3.3",
+          "Static Semantics: NumericValue",
+          "sec-numericvalue"
+        ],
+        [
+          "12.9.4",
+          "String Literals",
+          "sec-literals-string-literals"
+        ],
+        [
+          "12.9.4.1",
+          "Static Semantics: Early Errors",
+          "sec-string-literals-early-errors"
+        ],
+        [
+          "12.9.4.2",
+          "Static Semantics: SV",
+          "sec-static-semantics-sv"
+        ],
+        [
+          "12.9.4.3",
+          "Static Semantics: MV",
+          "sec-string-literals-static-semantics-mv"
+        ],
+        [
+          "12.9.5",
+          "Regular Expression Literals",
+          "sec-literals-regular-expression-literals"
+        ],
+        [
+          "12.9.5.1",
+          "Static Semantics: BodyText",
+          "sec-static-semantics-bodytext"
+        ],
+        [
+          "12.9.5.2",
+          "Static Semantics: FlagText",
+          "sec-static-semantics-flagtext"
+        ],
+        [
+          "12.9.6",
+          "Template Literal Lexical Components",
+          "sec-template-literal-lexical-components"
+        ],
+        [
+          "12.9.6.1",
+          "Static Semantics: TV",
+          "sec-static-semantics-tv"
+        ],
+        [
+          "12.9.6.2",
+          "Static Semantics: TRV",
+          "sec-static-semantics-trv"
+        ]
+      ]
+    },
+    {
+      "clause": "12.10",
+      "title": "Автоматическая вставка точки с запятой",
+      "text": "Вставка возможна при заданных грамматикой условиях. Перевод строки сам по себе не всегда разделяет две инструкции.",
+      "anchor": "sec-automatic-semicolon-insertion",
+      "entries": [
+        [
+          "12.10.1",
+          "Rules of Automatic Semicolon Insertion",
+          "sec-rules-of-automatic-semicolon-insertion"
+        ],
+        [
+          "12.10.2",
+          "Examples of Automatic Semicolon Insertion",
+          "sec-examples-of-automatic-semicolon-insertion"
+        ],
+        [
+          "12.10.3",
+          "Interesting Cases of Automatic Semicolon Insertion",
+          "sec-interesting-cases-of-automatic-semicolon-insertion"
+        ],
+        [
+          "12.10.3.1",
+          "Interesting Cases of Automatic Semicolon Insertion in Statement Lists",
+          "sec-asi-interesting-cases-in-statement-lists"
+        ],
+        [
+          "12.10.3.2",
+          "Cases of Automatic Semicolon Insertion and “[no LineTerminator here]”",
+          "sec-asi-cases-with-no-lineterminator-here"
+        ],
+        [
+          "12.10.3.2.1",
+          "List of Grammar Productions with Optional Operands and “[no LineTerminator here]”",
+          "sec-no-lineterminator-here-automatic-semicolon-insertion-list"
+        ]
+      ]
+    }
+  ]
+}

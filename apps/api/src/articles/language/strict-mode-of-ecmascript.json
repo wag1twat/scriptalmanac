@@ -1,0 +1,15 @@
+{
+  "title": "Строгий режим",
+  "summary": "В приложении сведены последствия строгого режима, которые нормативно определены в основных главах.",
+  "details": "Строгий режим изменяет правила для части присваиваний, вызовов и синтаксических конструкций. Он может задаваться директивой, а для модулей и тел классов действует автоматически.",
+  "example": {
+    "title": "Запись в неизменяемое свойство",
+    "text": "Неуспешное присваивание в строгом коде приводит к TypeError. В примере объект заморожен, поэтому значение x сохраняется.",
+    "code": "\"use strict\"\nconst obj = Object.freeze({ x: 1 })\ntry { obj.x = 2 } catch (error) { console.log(error.name) }",
+    "output": "\"TypeError\""
+  },
+  "clause": "C",
+  "source": "https://tc39.es/ecma262/2025/multipage/strict-mode-of-ecmascript.html#sec-strict-mode-of-ecmascript",
+  "slug": "strict-mode-of-ecmascript",
+  "sections": []
+}
