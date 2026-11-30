@@ -1,13 +1,5 @@
 <template>
   <div class="article-shell">
-    <RouterLink
-      class="back tw:flex tw:items-center"
-      to="/"
-      ><i
-        aria-hidden="true"
-        class="pi pi-arrow-left"
-      />{{ t('catalog') }}</RouterLink
-    >
     <p
       v-if="isPending"
       role="status"

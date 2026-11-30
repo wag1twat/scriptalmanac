@@ -13,6 +13,7 @@ export {}
 declare module 'vue' {
   export interface GlobalComponents {
     InputText: typeof import('primevue/inputtext')['default']
+    MethodCatalog: typeof import('./features/Widgets/MethodCatalog/MethodCatalog.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
   }
@@ -21,6 +22,7 @@ declare module 'vue' {
 // For TSX support
 declare global {
   const InputText: typeof import('primevue/inputtext')['default']
+  const MethodCatalog: typeof import('./features/Widgets/MethodCatalog/MethodCatalog.vue')['default']
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
 }

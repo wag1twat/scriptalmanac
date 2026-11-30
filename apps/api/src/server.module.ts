@@ -9,7 +9,7 @@ import { ArticlesModule, ArticlesRepository } from './articles/articles.module'
 const origin = new URL(process.env.SITE_URL || 'https://scriptalmanac.dev').origin
 const escape = (value: string) =>
   value.replace(/[<>&"']/g, (char) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' })[char]!)
-type Render = (path: string, content: Article | ArticleSummary[]) => Promise<{ html: string; state: string }>
+type Render = (path: string, catalog: ArticleSummary[], article?: Article) => Promise<{ html: string; state: string }>
 
 @Controller()
 class PagesController {
@@ -19,8 +19,15 @@ class PagesController {
 
   constructor(private readonly articles: ArticlesRepository) {}
 
-  private async page(url: string, path: string, data: Article | ArticleSummary[], title: string, description: string) {
-    const { html, state } = await this.render(url, data)
+  private async page(
+    url: string,
+    path: string,
+    catalog: ArticleSummary[],
+    title: string,
+    description: string,
+    article?: Article,
+  ) {
+    const { html, state } = await this.render(url, catalog, article)
     return this.template
       .replace(/<title>.*?<\/title>/s, () => '<title>' + escape(title) + '</title>')
       .replace(
@@ -52,13 +59,14 @@ class PagesController {
 
   @Get('articles/:slug')
   async article(@Param('slug') slug: string, @Req() req: { originalUrl: string }) {
-    const data = await this.articles.find(slug)
+    const [data, catalog] = await Promise.all([this.articles.find(slug), this.articles.list()])
     return this.page(
       req.originalUrl,
       '/articles/' + encodeURIComponent(slug),
-      data,
+      catalog,
       data.title + ' — Script Almanac',
       data.summary,
+      data,
     )
   }
 

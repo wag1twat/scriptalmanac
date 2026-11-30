@@ -1,0 +1,12 @@
+{
+  "library": "Method catalog",
+  "all": "All methods",
+  "search": "Search methods",
+  "placeholder": "Name or description…",
+  "empty": "No matching methods.",
+  "reset": "Reset filters",
+  "group": "Catalog category",
+  "loading": "Loading catalog…",
+  "error": "Could not load the catalog.",
+  "retry": "Retry"
+}

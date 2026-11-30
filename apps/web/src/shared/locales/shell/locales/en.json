@@ -7,5 +7,7 @@
   "contents": "Main navigation",
   "brand": "Script Almanac",
   "mark": "JS",
-  "standardName": "ECMA-262 ↗"
+  "standardName": "ECMA-262 ↗",
+  "menu": "Method catalog",
+  "close": "Close menu"
 }

@@ -17,14 +17,7 @@
         :aria-label="t('contents')"
         class="top-nav"
       >
-        <RouterLink
-          class="nav-current"
-          to="/"
-          ><i
-            aria-hidden="true"
-            class="pi pi-book"
-          />{{ t('catalog') }}</RouterLink
-        ><a
+        <a
           :href="spec"
           rel="noreferrer"
           target="_blank"
@@ -35,25 +28,53 @@
         /></a>
       </nav>
       <button
-        @click="search"
-        :aria-label="t('search')"
+        @click="openCatalog()"
+        :aria-expanded="compact ? menuOpen : undefined"
+        :aria-label="compact ? t('menu') : t('search')"
+        aria-controls="method-menu"
         class="top-search tw:flex tw:items-center"
+        type="button"
       >
         <i
+          :class="compact ? 'pi pi-bars' : 'pi pi-search'"
           aria-hidden="true"
-          class="pi pi-search"
-        /><span>{{ t('search') }}</span
-        ><kbd>⌘ K</kbd>
+        />
+        <span>{{ compact ? t('menu') : t('search') }}</span
+        ><kbd v-if="!compact">⌘ K</kbd>
       </button>
     </div>
   </header>
-  <main
-    class="wrap"
-    tabindex="-1"
-    id="main"
-  >
-    <RouterView />
-  </main>
+  <div class="wrap docs-layout tw:grid">
+    <component
+      :is="compact ? 'dialog' : 'aside'"
+      @click="dismissBackdrop"
+      @close="menuOpen = false"
+      ref="panel"
+      :aria-label="compact ? t('menu') : undefined"
+      class="method-panel"
+      id="method-menu"
+    >
+      <button
+        v-if="compact"
+        @click="closeCatalog"
+        :aria-label="t('close')"
+        class="menu-close"
+        type="button"
+      >
+        <i
+          aria-hidden="true"
+          class="pi pi-times"
+        />
+      </button>
+      <MethodCatalog @select="selectMethod" />
+    </component>
+    <main
+      tabindex="-1"
+      id="main"
+    >
+      <RouterView />
+    </main>
+  </div>
   <footer class="wrap">
     <span class="footer-mark">{{ t('brand') }}</span
     ><span>{{ t('footer') }}</span
@@ -62,24 +83,57 @@
 </template>
 
 <script setup lang="ts">
-  import { useEventListener } from '@vueuse/core'
-  import { nextTick } from 'vue'
-  import { useRouter } from 'vue-router'
+  import { useEventListener, useMediaQuery } from '@vueuse/core'
+  import { nextTick, onMounted, ref, useTemplateRef, watch } from 'vue'
+  import { useRoute } from 'vue-router'
+  import { MethodCatalog } from '@features/Widgets/MethodCatalog'
   import { useTranslation } from '@process/i18next/useTranslation'
   import { spec } from '@shared/catalog'
 
   const { t } = useTranslation('shared_locales_shell')
-  const router = useRouter()
-  async function search() {
-    await router.push({ name: 'catalog', hash: '#search' })
-    await nextTick()
-    document.getElementById('search')?.focus()
+  const compact = useMediaQuery('(max-width: 800px)', { ssrWidth: 1280 })
+  const panel = useTemplateRef<HTMLElement>('panel')
+  const menuOpen = ref(false)
+  const route = useRoute()
+
+  function openCatalog(focusSearch = false) {
+    if (panel.value instanceof HTMLDialogElement && !panel.value.open) {
+      panel.value.showModal()
+      menuOpen.value = true
+    }
+    if (!compact.value || focusSearch) document.getElementById('search')?.focus()
   }
-  function shortcut(event: KeyboardEvent) {
-    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
-      event.preventDefault()
-      void search()
+  function closeCatalog() {
+    if (panel.value instanceof HTMLDialogElement && panel.value.open) panel.value.close()
+    menuOpen.value = false
+  }
+  function selectMethod() {
+    if (menuOpen.value) {
+      closeCatalog()
+      document.getElementById('main')?.focus({ preventScroll: true })
     }
   }
-  useEventListener('keydown', shortcut)
+  function dismissBackdrop(event: MouseEvent) {
+    if (!menuOpen.value || event.target !== panel.value || !panel.value) return
+    const rect = panel.value.getBoundingClientRect()
+    if (
+      event.clientX < rect.left ||
+      event.clientX >= rect.right ||
+      event.clientY < rect.top ||
+      event.clientY >= rect.bottom
+    )
+      closeCatalog()
+  }
+  watch(compact, closeCatalog)
+  watch(() => route.path, closeCatalog)
+  onMounted(async () => {
+    await nextTick()
+    if (route.hash === '#search') openCatalog(true)
+  })
+  useEventListener('keydown', (event: KeyboardEvent) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') {
+      event.preventDefault()
+      openCatalog(true)
+    }
+  })
 </script>

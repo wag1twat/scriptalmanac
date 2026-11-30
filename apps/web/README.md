@@ -4,7 +4,7 @@ Vue 3, Vue Router и TanStack Query используют одни компоне
 
 | Модуль                                                            | Ответственность                     |
 | ----------------------------------------------------------------- | ----------------------------------- |
-| [Каталог](src/pages/Catalog/README.md)                            | Список методов и фильтры в URL      |
+| [Каталог](src/features/Widgets/MethodCatalog/README.md)           | Список методов и фильтры в URL      |
 | [Статья](src/pages/Article/README.md)                             | Синтаксис, примеры и копирование    |
 | [Репозиторий](src/infrastructure/repositories/articles/README.md) | HTTP-контракт, запросы и кеш        |
 | [Маршруты](src/process/router/catalog.routes.ts)                  | Имена, пути и ленивые импорты       |

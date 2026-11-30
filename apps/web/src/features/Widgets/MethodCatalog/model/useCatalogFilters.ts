@@ -11,13 +11,7 @@ export function useCatalogFilters() {
   const params = computed(() => catalogQuerySchema.parse(route.query))
   const group = computed(() => params.value.group)
   const query = computed(() => params.value.q)
-  const groups = computed(() => {
-    const byName = new Map<string, string>()
-    for (const item of catalog.data.value ?? []) {
-      if (!byName.has(item.group)) byName.set(item.group, item.slug)
-    }
-    return [...byName].map(([name, slug]) => ({ name, slug }))
-  })
+  const groups = computed(() => [...new Set(catalog.data.value?.map((item) => item.group))])
   const filtered = computed(() =>
     (catalog.data.value ?? []).filter(
       (item) =>
@@ -28,8 +22,19 @@ export function useCatalogFilters() {
           .includes(query.value.trim().toLowerCase()),
     ),
   )
+  const sections = computed(() =>
+    groups.value
+      .map((name) => ({ name, items: filtered.value.filter((item) => item.group === name) }))
+      .filter(({ items }) => items.length),
+  )
+  function reset() {
+    const params = { ...route.query }
+    delete params.q
+    delete params.group
+    return router.replace({ query: params })
+  }
   function filter(key: 'group' | 'q', value: string) {
     return router.replace({ query: { ...route.query, [key]: value || undefined } })
   }
-  return { ...catalog, group, query, groups, filtered, filter }
+  return { ...catalog, group, query, groups, sections, filter, reset }
 }

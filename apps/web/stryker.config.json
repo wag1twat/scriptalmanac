@@ -6,7 +6,7 @@
   },
   "mutate": [
     "src/infrastructure/repositories/articles/contract-service.ts",
-    "src/pages/Catalog/model/catalogQuerySchema.ts"
+    "src/features/Widgets/MethodCatalog/model/catalogQuerySchema.ts"
   ],
   "coverageAnalysis": "perTest",
   "reporters": ["clear-text", "html"],

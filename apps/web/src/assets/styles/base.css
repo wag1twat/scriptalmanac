@@ -100,10 +100,6 @@ input:focus-visible {
   font-weight: 520;
   color: var(--muted);
 }
-.top-nav .nav-current {
-  color: var(--ink);
-  box-shadow: inset 0 -3px var(--selected-line);
-}
 .top-search {
   gap: 9px;
   border: 1px solid var(--line);
@@ -122,6 +118,65 @@ input:focus-visible {
   border: 1px solid var(--line);
   padding: 2px 4px;
   border-radius: 4px;
+}
+.docs-layout {
+  grid-template-columns: clamp(15.5rem, 22vw, 18rem) minmax(0, 1fr);
+  gap: clamp(1.5rem, 3vw, 3rem);
+  min-height: calc(100vh - var(--topbar-inner-height) - 6rem);
+}
+.docs-layout main {
+  min-width: 0;
+}
+.method-panel {
+  align-self: start;
+  position: sticky;
+  top: var(--topbar-offset);
+  max-height: calc(100dvh - var(--topbar-offset));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 1.6rem 1rem 2rem 0.25rem;
+  border-inline-end: 1px solid var(--line);
+}
+dialog.method-panel {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0 auto 0 0;
+  width: min(21rem, 90vw);
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  margin: 0;
+  padding: 1.4rem;
+  border: 0;
+  background: var(--canvas);
+  color: var(--ink);
+}
+.method-panel::backdrop {
+  background: rgb(20 28 22 / 42%);
+}
+html:has(.method-panel:modal) {
+  overflow: hidden;
+}
+.menu-close {
+  position: absolute;
+  top: 0.85rem;
+  right: 0.65rem;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: transparent;
+  color: var(--muted);
+  border: 0;
+}
+@media (max-width: 800px) {
+  .docs-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .docs-layout > aside.method-panel {
+    display: none;
+  }
+  .top-search span {
+    display: inline;
+  }
 }
 .article-shell h2 {
   margin: 0;
@@ -203,9 +258,7 @@ footer a {
   .top-inner {
     gap: 25px;
   }
-  .top-search span {
-    display: none;
-  }
+
   .top-search kbd {
     margin-left: 0;
   }
@@ -248,5 +301,11 @@ footer a {
 @media (prefers-reduced-motion: reduce) {
   * {
     transition: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .top-search span {
+    display: none;
   }
 }
