@@ -3,6 +3,7 @@ export interface Namespaces {
   features_widgets_method_catalog: typeof import('../../features/Widgets/MethodCatalog/locales/ru.json')
   pages_article: typeof import('../../pages/Article/locales/ru.json')
   pages_catalog: typeof import('../../pages/Catalog/locales/ru.json')
+  pages_environments: typeof import('../../pages/Environments/locales/ru.json')
   pages_missing: typeof import('../../pages/Missing/locales/ru.json')
   shared_locales_shell: typeof import('../../shared/locales/shell/locales/ru.json')
 }

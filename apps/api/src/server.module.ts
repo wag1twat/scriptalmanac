@@ -57,6 +57,17 @@ class PagesController {
       )
   }
 
+  @Get('environments')
+  async environments(@Req() req: { originalUrl: string }) {
+    return this.page(
+      req.originalUrl,
+      '/environments',
+      await this.articles.list(),
+      'Среды выполнения JavaScript — Script Almanac',
+      'Что определяет ECMA-262 и чем различаются браузер, Node.js и оболочка V8 d8.',
+    )
+  }
+
   @Get('articles/:slug')
   async article(@Param('slug') slug: string, @Req() req: { originalUrl: string }) {
     const [data, catalog] = await Promise.all([this.articles.find(slug), this.articles.list()])
@@ -86,7 +97,7 @@ class PagesController {
   @Header('Content-Type', 'application/xml')
   async sitemap() {
     const articles = await this.articles.list()
-    const paths = ['/', ...articles.map((article) => '/articles/' + encodeURIComponent(article.slug))]
+    const paths = ['/', '/environments', ...articles.map((article) => '/articles/' + encodeURIComponent(article.slug))]
     return (
       '<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' +
       paths.map((path) => '<url><loc>' + escape(origin + path) + '</loc></url>').join('') +

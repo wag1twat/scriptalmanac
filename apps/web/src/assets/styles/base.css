@@ -160,6 +160,17 @@ dialog.method-panel {
   background: var(--canvas);
   color: var(--ink);
 }
+.drawer-section {
+  display: block;
+  margin-block-start: 1.25rem;
+  padding: 0.8rem 0;
+  border-block-start: 1px solid var(--line);
+}
+.drawer-section[aria-current='page'],
+.top-nav a[aria-current='page'] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
 .method-panel::backdrop {
   background: rgb(20 28 22 / 42%);
 }

@@ -2,14 +2,15 @@
 
 Vue 3, Vue Router и TanStack Query используют одни компоненты для серверного ответа и клиентской навигации. Правила слоёв описаны в [AGENTS.md](../../AGENTS.md).
 
-| Модуль                                                            | Ответственность                     |
-| ----------------------------------------------------------------- | ----------------------------------- |
-| [Каталог](src/features/Widgets/MethodCatalog/README.md)           | Список методов и фильтры в URL      |
-| [Статья](src/pages/Article/README.md)                             | Синтаксис, примеры и копирование    |
-| [Репозиторий](src/infrastructure/repositories/articles/README.md) | HTTP-контракт, запросы и кеш        |
-| [Маршруты](src/process/router/catalog.routes.ts)                  | Имена, пути и ленивые импорты       |
-| [Тема](src/assets/styles/theme.css)                               | Семантические цвета                 |
-| [ESLint](eslint.config.js)                                        | Границы слоёв и переводимые подписи |
+| Модуль                                                            | Ответственность                        |
+| ----------------------------------------------------------------- | -------------------------------------- |
+| [Каталог](src/features/Widgets/MethodCatalog/README.md)           | Список методов и фильтры в URL         |
+| [Статья](src/pages/Article/README.md)                             | Синтаксис, примеры и копирование       |
+| [Среды выполнения](src/pages/Environments/README.md)              | ECMAScript, движок и возможности хоста |
+| [Репозиторий](src/infrastructure/repositories/articles/README.md) | HTTP-контракт, запросы и кеш           |
+| [Маршруты](src/process/router/catalog.routes.ts)                  | Имена, пути и ленивые импорты          |
+| [Тема](src/assets/styles/theme.css)                               | Семантические цвета                    |
+| [ESLint](eslint.config.js)                                        | Границы слоёв и переводимые подписи    |
 
 ## Новая страница
 

@@ -9,5 +9,6 @@
   "mark": "JS",
   "standardName": "ECMA-262 ↗",
   "menu": "Method catalog",
-  "close": "Close menu"
+  "close": "Close menu",
+  "environments": "Runtime environments"
 }

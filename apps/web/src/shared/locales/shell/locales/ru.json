@@ -9,5 +9,6 @@
   "mark": "JS",
   "standardName": "ECMA-262 ↗",
   "menu": "Каталог методов",
-  "close": "Закрыть меню"
+  "close": "Закрыть меню",
+  "environments": "Среды выполнения"
 }

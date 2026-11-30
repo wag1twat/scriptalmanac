@@ -17,6 +17,7 @@
         :aria-label="t('contents')"
         class="top-nav"
       >
+        <RouterLink to="/environments">{{ t('environments') }}</RouterLink>
         <a
           :href="spec"
           rel="noreferrer"
@@ -69,6 +70,13 @@
         />
       </Button>
       <MethodCatalog @select="selectMethod" />
+      <RouterLink
+        v-if="compact"
+        @click="selectMethod"
+        class="drawer-section"
+        to="/environments"
+        >{{ t('environments') }}</RouterLink
+      >
     </component>
     <main
       tabindex="-1"
