@@ -4,8 +4,8 @@
     class="method-catalog"
   >
     <h2 id="method-menu-title">{{ t('library') }}</h2>
-    <label class="menu-search tw:flex tw:items-center">
-      <i
+    <IconField class="menu-search">
+      <InputIcon
         aria-hidden="true"
         class="pi pi-search"
       />
@@ -15,45 +15,52 @@
         :model-value="query"
         :placeholder="t('placeholder')"
         data-testid="catalog-search"
+        size="small"
         type="search"
         id="search"
-        unstyled
+        fluid
       />
-    </label>
-    <p
+    </IconField>
+    <div
       v-if="isPending"
+      class="menu-loading"
       role="status"
     >
-      {{ t('loading') }}
-    </p>
+      <span class="sr-only">{{ t('loading') }}</span>
+      <Skeleton height="2.25rem" />
+      <Skeleton
+        v-for="width in ['48%', '90%', '78%', '85%']"
+        :key="width"
+        :width="width"
+      />
+    </div>
     <div
       v-else-if="isError"
       role="alert"
     >
       {{ t('error') }}
-      <button
+      <Button
         @click="refetch()"
+        severity="secondary"
+        size="small"
         type="button"
       >
         {{ t('retry') }}
-      </button>
+      </Button>
     </div>
     <template v-else>
-      <select
-        @change="filter('group', ($event.target as HTMLSelectElement).value)"
+      <Select
+        @update:model-value="filter('group', $event)"
         :aria-label="t('group')"
-        :value="group"
+        :model-value="group"
+        :options="groupOptions"
+        append-to="self"
         class="menu-group"
-      >
-        <option value="">{{ t('all') }}</option>
-        <option
-          v-for="name in groups"
-          :key="name"
-          :value="name"
-        >
-          {{ name }}
-        </option>
-      </select>
+        option-label="label"
+        option-value="value"
+        size="small"
+        fluid
+      />
       <section
         v-for="section in sections"
         :key="section.name"
@@ -80,22 +87,29 @@
         role="status"
       >
         <p>{{ t('empty') }}</p>
-        <button
+        <Button
           @click="reset"
+          severity="secondary"
+          size="small"
           type="button"
         >
           {{ t('reset') }}
-        </button>
+        </Button>
       </div>
     </template>
   </nav>
 </template>
 
 <script setup lang="ts">
+  import { computed } from 'vue'
   import { useTranslation } from '@process/i18next/useTranslation'
   import { useCatalogFilters } from './model/useCatalogFilters'
   const { t } = useTranslation('features_widgets_method_catalog')
   const { isPending, isError, refetch, group, query, groups, sections, filter, reset } = useCatalogFilters()
+  const groupOptions = computed(() => [
+    { label: t('all'), value: '' },
+    ...groups.value.map((name) => ({ label: name, value: name })),
+  ])
   const emit = defineEmits<{ select: [] }>()
   function selectMethod(event: MouseEvent) {
     if (event.button === 0 && !event.ctrlKey && !event.metaKey && !event.shiftKey && !event.altKey) emit('select')
@@ -135,35 +149,12 @@
     color: var(--ink);
     font-weight: 700;
   }
-  .menu-search,
-  .menu-group {
-    width: 100%;
-    border: 1px solid var(--line);
-    border-radius: 0.45rem;
-    background: var(--surface);
-    color: var(--muted);
-    padding: 0.45rem 0.6rem;
-    font: inherit;
-    font-size: 0.84rem;
+  .menu-group,
+  .menu-loading {
+    margin-block-start: 0.5rem;
   }
-  .menu-search {
-    gap: 0.45rem;
-  }
-  .menu-search:focus-within,
-  .menu-group:focus-visible {
-    outline: 2px solid var(--focus);
-    outline-offset: 2px;
-  }
-  .menu-search input {
-    background: transparent;
-    color: var(--ink);
-    width: 100%;
-    min-width: 0;
-    border: 0;
-    padding: 0;
-    outline: none;
-  }
-  .menu-group {
-    margin-top: 0.5rem;
+  .menu-loading {
+    display: grid;
+    gap: 0.8rem;
   }
 </style>

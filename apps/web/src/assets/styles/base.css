@@ -5,6 +5,7 @@
 :root {
   --topbar-inner-height: 76px;
   --topbar-offset: calc(var(--topbar-inner-height) + 1px + 0.5rem);
+  scrollbar-gutter: stable;
   scroll-padding-top: var(--topbar-offset);
   font:
     16px/1.55 'Inter Variable',
@@ -39,8 +40,16 @@ input:focus-visible {
   outline-offset: 4px;
 }
 .wrap {
-  width: min(calc(100% - 7rem), 1232px);
+  width: calc(100% - clamp(2rem, 4vw, 5rem));
   margin-inline: auto;
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 .skip {
   position: absolute;
@@ -120,8 +129,8 @@ input:focus-visible {
   border-radius: 4px;
 }
 .docs-layout {
-  grid-template-columns: clamp(15.5rem, 22vw, 18rem) minmax(0, 1fr);
-  gap: clamp(1.5rem, 3vw, 3rem);
+  grid-template-columns: clamp(15rem, 17vw, 19rem) minmax(0, 1fr);
+  gap: clamp(1.25rem, 2vw, 2.75rem);
   min-height: calc(100vh - var(--topbar-inner-height) - 6rem);
 }
 .docs-layout main {
@@ -223,7 +232,6 @@ html:has(.method-panel:modal) {
 }
 .article-shell {
   margin: 40px auto 70px;
-  max-width: 1070px;
   min-height: 54vh;
 }
 .article-shell h1 {
@@ -299,6 +307,9 @@ footer a {
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .p-skeleton::after {
+    animation: none !important;
+  }
   * {
     transition: none !important;
   }

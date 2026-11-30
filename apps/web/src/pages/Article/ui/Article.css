@@ -9,8 +9,8 @@
   letter-spacing: 0.035em;
 }
 .article-grid {
-  grid-template-columns: minmax(0, 1fr) 220px;
-  gap: 60px;
+  grid-template-columns: minmax(0, 1fr) clamp(10.25rem, 13vw, 15rem);
+  gap: clamp(1.25rem, 2vw, 2.75rem);
 }
 .article-meta {
   color: var(--muted);
@@ -88,7 +88,7 @@
 }
 .article-grid aside {
   border-left: 1px solid var(--line);
-  padding: 12px 0 16px 23px;
+  padding: 12px 0 16px 1rem;
   align-self: start;
   position: sticky;
   top: var(--topbar-offset);
@@ -114,12 +114,15 @@
   font: 12px var(--mono);
   color: var(--subtle);
 }
-@media (max-width: 950px) {
-  .article-grid {
-    gap: 24px;
-  }
+.heading-loading,
+.body-loading {
+  display: grid;
+  gap: 0.75rem;
 }
-@media (min-width: 801px) and (max-width: 1100px), (max-width: 650px) {
+.article-grid article {
+  min-inline-size: 0;
+}
+@media (max-width: 1100px) {
   .article-grid {
     grid-template-columns: minmax(0, 1fr);
   }

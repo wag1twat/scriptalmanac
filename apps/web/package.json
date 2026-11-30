@@ -73,7 +73,7 @@
     "preview": "vite preview",
     "type-check": "vue-tsc -b",
     "lint": "eslint . --fix && node scripts/locales.mjs --check && node scripts/check-structure.mjs",
-    "build-only": "vite build && vite build --ssr src/entry-server.ts --outDir dist/ssr",
+    "build-only": "vite build && vite build --ssr src/entry-server.ts --outDir dist/ssr && node scripts/primevue-ssr.mjs",
     "format": "prettier --write .",
     "test:unit": "vitest run -c tests/unit/vitest.config.ts",
     "test:unit:ui": "vitest -c tests/unit/vitest.config.ts --ui",

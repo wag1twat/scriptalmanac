@@ -27,13 +27,14 @@
             class="pi pi-arrow-up-right"
         /></a>
       </nav>
-      <button
+      <Button
         @click="openCatalog()"
         :aria-expanded="compact ? menuOpen : undefined"
         :aria-label="compact ? t('menu') : t('search')"
         aria-controls="method-menu"
         class="top-search tw:flex tw:items-center"
         type="button"
+        unstyled
       >
         <i
           :class="compact ? 'pi pi-bars' : 'pi pi-search'"
@@ -41,7 +42,7 @@
         />
         <span>{{ compact ? t('menu') : t('search') }}</span
         ><kbd v-if="!compact">⌘ K</kbd>
-      </button>
+      </Button>
     </div>
   </header>
   <div class="wrap docs-layout tw:grid">
@@ -54,18 +55,19 @@
       class="method-panel"
       id="method-menu"
     >
-      <button
+      <Button
         v-if="compact"
         @click="closeCatalog"
         :aria-label="t('close')"
         class="menu-close"
         type="button"
+        unstyled
       >
         <i
           aria-hidden="true"
           class="pi pi-times"
         />
-      </button>
+      </Button>
       <MethodCatalog @select="selectMethod" />
     </component>
     <main

@@ -2,15 +2,18 @@ import { computed, ref, watch, type Ref } from 'vue'
 import { useTranslation } from '@process/i18next/useTranslation'
 import type { Article } from '@scriptalmanac/contracts'
 
-export function useArticleExample(data: Ref<Article | undefined>, slug: Ref<string>) {
+export function useArticleExample(data: Ref<Article | undefined>) {
   const { t } = useTranslation('pages_article')
   const copyState = ref('')
   const exampleId = ref(0)
   const example = computed(() => data.value?.examples[exampleId.value])
-  watch(slug, () => {
-    exampleId.value = 0
-    copyState.value = ''
-  })
+  watch(
+    () => data.value?.slug,
+    () => {
+      exampleId.value = 0
+      copyState.value = ''
+    },
+  )
   watch(exampleId, () => {
     copyState.value = ''
   })

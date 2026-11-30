@@ -12,17 +12,27 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    Button: typeof import('primevue/button')['default']
+    IconField: typeof import('primevue/iconfield')['default']
+    InputIcon: typeof import('primevue/inputicon')['default']
     InputText: typeof import('primevue/inputtext')['default']
     MethodCatalog: typeof import('./features/Widgets/MethodCatalog/MethodCatalog.vue')['default']
     RouterLink: typeof import('vue-router')['RouterLink']
     RouterView: typeof import('vue-router')['RouterView']
+    Select: typeof import('primevue/select')['default']
+    Skeleton: typeof import('primevue/skeleton')['default']
   }
 }
 
 // For TSX support
 declare global {
+  const Button: typeof import('primevue/button')['default']
+  const IconField: typeof import('primevue/iconfield')['default']
+  const InputIcon: typeof import('primevue/inputicon')['default']
   const InputText: typeof import('primevue/inputtext')['default']
   const MethodCatalog: typeof import('./features/Widgets/MethodCatalog/MethodCatalog.vue')['default']
   const RouterLink: typeof import('vue-router')['RouterLink']
   const RouterView: typeof import('vue-router')['RouterView']
+  const Select: typeof import('primevue/select')['default']
+  const Skeleton: typeof import('primevue/skeleton')['default']
 }
