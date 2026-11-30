@@ -43,20 +43,10 @@
     <h3>{{ t('solutionTitle') }}</h3>
     <p>
       {{ t('aboutMethod') }}
-      <a href="https://tc39.es/ecma262/2025/multipage/indexed-collections.html#sec-array.prototype.map">{{
+      <a href="https://tc39.es/ecma262/2025/multipage/notational-conventions.html#sec-algorithm-conventions">{{
         t('aboutSource')
       }}</a>
     </p>
-    <ul>
-      <li>
-        <RouterLink to="/articles/array-filter#behavior">{{ t('filterQuestion') }}</RouterLink>
-        {{ t('filterAnswer') }}
-      </li>
-      <li>
-        <RouterLink to="/articles/map-get#behavior">{{ t('mapKeyQuestion') }}</RouterLink>
-        {{ t('mapKeyAnswer') }}
-      </li>
-    </ul>
     <p>{{ t('aboutTerms') }}</p>
   </section>
 </template>
