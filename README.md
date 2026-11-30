@@ -18,9 +18,9 @@ npm run dev
 
 ## Разработка
 
-В Nx-монорепозитории находятся Vue-приложение с серверным рендерингом (`apps/web`), NestJS API с PostgreSQL (`apps/api`) и общие TypeScript-контракты (`packages/contracts`).
+В Nx-монорепозитории находятся Vue-приложение с серверным рендерингом (`apps/web`), NestJS API с TypeORM и PostgreSQL (`apps/api`) и общие TypeScript-контракты (`packages/contracts`).
 
-Чтобы добавить статью, внесите её в [каталог](apps/api/src/articles/content.ts), укажите пункт стандарта и ожидаемый вывод примера. Затем выполните `npm run db:setup`, чтобы обновить локальную базу.
+Чтобы добавить статью, внесите её в [каталог](apps/api/src/articles/content.ts), укажите пункт стандарта и ожидаемый вывод примера. Затем выполните `npm run db:setup`, чтобы применить миграции TypeORM и обновить статьи по slug.
 
 - `npm run check` проверяет типы, ограничения импортов и результаты примеров.
 - `npm run build` собирает клиент и сервер.

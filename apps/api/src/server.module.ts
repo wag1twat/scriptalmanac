@@ -2,6 +2,8 @@ import { Controller, Get, Header, Module, Param, Req, StreamableFile } from '@ne
 import type { Article, ArticleSummary } from '@scriptalmanac/contracts'
 import { readFileSync, createReadStream } from 'node:fs'
 import { join } from 'node:path'
+import { TypeOrmModule } from '@nestjs/typeorm'
+import { databaseOptions } from './database/options'
 import { ArticlesModule, ArticlesRepository } from './articles/articles.module'
 
 const origin = new URL(process.env.SITE_URL || 'https://scriptalmanac.dev').origin
@@ -85,5 +87,8 @@ class PagesController {
   }
 }
 
-@Module({ imports: [ArticlesModule], controllers: process.env.WEB_DIST ? [PagesController] : [] })
+@Module({
+  imports: [TypeOrmModule.forRootAsync({ useFactory: databaseOptions }), ArticlesModule],
+  controllers: process.env.WEB_DIST ? [PagesController] : [],
+})
 export class ServerModule {}

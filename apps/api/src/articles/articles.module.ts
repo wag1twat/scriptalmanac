@@ -1,28 +1,30 @@
-import { Controller, Get, Injectable, Module, NotFoundException, OnApplicationShutdown, Param } from '@nestjs/common'
+import { Controller, Get, Injectable, Module, NotFoundException, Param } from '@nestjs/common'
+import { InjectRepository, TypeOrmModule } from '@nestjs/typeorm'
+import { Repository } from 'typeorm'
 import type { Article, ArticleSummary } from '@scriptalmanac/contracts'
-import { createPool } from '../database/pool'
+import { ArticleEntity } from './article.entity'
 
 @Injectable()
-export class ArticlesRepository implements OnApplicationShutdown {
-  private readonly pool = createPool()
+export class ArticlesRepository {
+  constructor(@InjectRepository(ArticleEntity) private readonly articles: Repository<ArticleEntity>) {}
 
-  async list(): Promise<ArticleSummary[]> {
-    const { rows } = await this.pool.query<ArticleSummary>(
-      `SELECT slug, body->>'title' AS title, body->>'group' AS "group",
-              body->>'summary' AS summary, body->>'clause' AS clause
-       FROM articles ORDER BY position, slug`,
-    )
-    return rows
+  list(): Promise<ArticleSummary[]> {
+    return this.articles
+      .createQueryBuilder('article')
+      .select('article.slug', 'slug')
+      .addSelect("article.body->>'title'", 'title')
+      .addSelect("article.body->>'group'", 'group')
+      .addSelect("article.body->>'summary'", 'summary')
+      .addSelect("article.body->>'clause'", 'clause')
+      .orderBy('article.position', 'ASC')
+      .addOrderBy('article.slug', 'ASC')
+      .getRawMany<ArticleSummary>()
   }
 
   async find(slug: string): Promise<Article> {
-    const { rows } = await this.pool.query<{ body: Article }>('SELECT body FROM articles WHERE slug = $1', [slug])
-    if (!rows.length) throw new NotFoundException()
-    return rows[0].body
-  }
-
-  async onApplicationShutdown() {
-    await this.pool.end()
+    const row = await this.articles.findOne({ where: { slug }, select: { body: true } })
+    if (!row) throw new NotFoundException()
+    return row.body
   }
 }
 
@@ -39,5 +41,10 @@ class ArticlesController {
   }
 }
 
-@Module({ controllers: [ArticlesController], providers: [ArticlesRepository], exports: [ArticlesRepository] })
+@Module({
+  imports: [TypeOrmModule.forFeature([ArticleEntity])],
+  controllers: [ArticlesController],
+  providers: [ArticlesRepository],
+  exports: [ArticlesRepository],
+})
 export class ArticlesModule {}

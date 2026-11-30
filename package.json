@@ -6,7 +6,7 @@
     "packages/*"
   ],
   "engines": {
-    "node": ">=22.12"
+    "node": "^22.13.0 || >=24.11.0"
   },
   "scripts": {
     "dev": "nx run-many -t dev -p web api --parallel=2 --outputStyle=stream",
@@ -16,9 +16,9 @@
     "db:setup": "nx run api:db-setup"
   },
   "devDependencies": {
-    "nx": "^22.0.0",
-    "typescript": "~5.9.3",
     "@types/node": "^22.0.0",
-    "prettier": "^3.6.0"
+    "nx": "^22.0.0",
+    "prettier": "^3.6.0",
+    "typescript": "~5.9.3"
   }
 }

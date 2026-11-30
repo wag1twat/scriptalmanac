@@ -1,32 +1,25 @@
-import { createPool } from './pool'
+import 'reflect-metadata'
+import { DataSource, MigrationExecutor } from 'typeorm'
+import { ArticleEntity } from '../articles/article.entity'
 import { articles } from '../articles/content'
+import { databaseOptions } from './options'
 
 async function setup() {
-  const pool = createPool()
-  const client = await pool.connect()
+  const source = await new DataSource(databaseOptions()).initialize()
   try {
-    await client.query('BEGIN')
-    await client.query('SELECT pg_advisory_xact_lock(428501)')
-    await client.query(`CREATE TABLE IF NOT EXISTS articles (
-      slug text PRIMARY KEY,
-      position integer NOT NULL,
-      body jsonb NOT NULL
-    )`)
-    for (const [position, article] of articles.entries()) {
-      await client.query(
-        `INSERT INTO articles (slug, position, body) VALUES ($1, $2, $3)
-         ON CONFLICT (slug) DO UPDATE SET position = EXCLUDED.position, body = EXCLUDED.body`,
-        [article.slug, position, article],
-      )
-    }
-    await client.query('COMMIT')
+    await source.transaction(async (manager) => {
+      // Этот же ключ использовали предыдущие версии db:setup.
+      await manager.query('SELECT pg_advisory_xact_lock(428501)')
+      await new MigrationExecutor(source, manager.queryRunner).executePendingMigrations()
+      const rows = articles.map((body, position) => ({ slug: body.slug, position, body }))
+      await manager.getRepository(ArticleEntity).upsert(rows, {
+        conflictPaths: ['slug'],
+        skipUpdateIfNoValuesChanged: true,
+      })
+    })
     console.log(`Статей загружено: ${articles.length}`)
-  } catch (error) {
-    await client.query('ROLLBACK')
-    throw error
   } finally {
-    client.release()
-    await pool.end()
+    await source.destroy()
   }
 }
 setup().catch((error: Error) => {
