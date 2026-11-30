@@ -11,5 +11,9 @@
   "aboutMethod": "We take a specification-first approach. Each article starts with a specific clause in ECMA-262, explains the algorithm in plain language, and includes an example you can edit and run. The map algorithm records the length of the array before the first callback. An element appended beyond that initial range is skipped.",
   "problemTitle": "The problem",
   "solutionTitle": "Our approach",
-  "aboutTerms": "We want you to feel at home with the language of the specification. We introduce each term alongside an operation you can observe in code. In a technical interview, that helps you name the mechanism precisely, explain it in your own words, and use an example to show why a program gives a particular result."
+  "aboutTerms": "We want you to feel at home with the language of the specification. We introduce each term alongside an operation you can observe in code. In a technical interview, that helps you name the mechanism precisely, explain it in your own words, and use an example to show why a program gives a particular result.",
+  "filterQuestion": "Why does filter keep every element with async () => false?",
+  "filterAnswer": "The async function returns a Promise object. The method immediately applies ToBoolean to that object and gets true.",
+  "mapKeyQuestion": "Why does Map.prototype.get return undefined for an object with the same fields?",
+  "mapKeyAnswer": "If the key was an object, looking it up takes that same object. A new object has its own identity even when all its property values match."
 }

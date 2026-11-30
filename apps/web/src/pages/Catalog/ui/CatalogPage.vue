@@ -47,6 +47,16 @@
         t('aboutSource')
       }}</a>
     </p>
+    <ul>
+      <li>
+        <RouterLink to="/articles/array-filter#behavior">{{ t('filterQuestion') }}</RouterLink>
+        {{ t('filterAnswer') }}
+      </li>
+      <li>
+        <RouterLink to="/articles/map-get#behavior">{{ t('mapKeyQuestion') }}</RouterLink>
+        {{ t('mapKeyAnswer') }}
+      </li>
+    </ul>
     <p>{{ t('aboutTerms') }}</p>
   </section>
 </template>
