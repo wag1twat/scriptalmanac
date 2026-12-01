@@ -1,16 +1,15 @@
 <template>
   <article class="article-shell language">
     <h1>{{ t('title') }}</h1>
-    <p>{{ t('intro') }}</p>
+    <p class="lead">{{ t('intro') }}</p>
     <label for="clause-search">{{ t('search') }}</label>
-    <InputText
-      @update:model-value="search($event ?? '')"
+    <CatalogSearch
+      @search="search"
+      :label="t('search')"
       :maxlength="160"
-      :model-value="term"
       :placeholder="t('placeholder')"
-      type="search"
+      :query="term"
       id="clause-search"
-      fluid
     />
     <template v-if="term.trim()">
       <p
@@ -27,12 +26,14 @@
       </p>
       <template v-else>
         <p role="status">{{ matches.data.value?.length || matchingChapters.length ? t('results') : t('empty') }}</p>
-        <ul class="matches">
+        <ul class="catalog-menu matches">
           <li
             v-for="match in matches.data.value"
             :key="match.clause"
           >
-            <RouterLink :to="{ name: 'article', params: { slug: match.slug }, hash: '#clause-' + match.clause }"
+            <RouterLink
+              :to="{ name: 'article', params: { slug: match.slug }, hash: '#clause-' + match.clause }"
+              class="catalog-link"
               >§&nbsp;{{ match.clause }} · {{ match.title }}</RouterLink
             >
           </li>
@@ -40,7 +41,9 @@
             v-for="chapter in matchingChapters"
             :key="chapter.slug"
           >
-            <RouterLink :to="{ name: 'article', params: { slug: chapter.slug } }"
+            <RouterLink
+              :to="{ name: 'article', params: { slug: chapter.slug } }"
+              class="catalog-link"
               >§&nbsp;{{ chapter.clause }} · {{ chapter.title }}</RouterLink
             >
           </li>
@@ -67,6 +70,7 @@
   import { LanguageTree } from '@features/Widgets/LanguageTree'
   import { useCatalog, useClauseSearch } from '@infrastructure/repositories/articles/composables'
   import { useTranslation } from '@process/i18next/useTranslation'
+  import CatalogSearch from '@shared/ui/CatalogSearch.vue'
   import notice from '../ecma262-notice.txt?url&no-inline'
   const { t } = useTranslation('pages_language')
   const { data } = useCatalog()
@@ -98,7 +102,7 @@
     font-weight: 600;
     margin-block: 1.5rem 0.4rem;
   }
-  input {
+  .language > :deep(.p-iconfield) {
     max-width: 42rem;
   }
   .matches {
@@ -118,11 +122,5 @@
   .language-tree {
     max-width: 72ch;
     margin-block: 1rem;
-  }
-  .matches a {
-    display: inline-block;
-    overflow-wrap: anywhere;
-    padding-block: 0.4rem;
-    text-decoration: underline;
   }
 </style>

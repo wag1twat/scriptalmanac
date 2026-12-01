@@ -360,9 +360,15 @@ footer a {
 .catalog-menu .catalog-link:hover {
   background: var(--surface);
 }
-.catalog-menu .catalog-link[aria-current] {
+.catalog-menu .catalog-link:is([aria-current='page'], [aria-current='location']) {
   border-color: var(--selected-line);
   background: var(--collection-bg);
   color: var(--ink);
   font-weight: 700;
+}
+
+.article-shell .lead {
+  max-inline-size: 82ch;
+  font-size: 20px;
+  color: var(--muted);
 }

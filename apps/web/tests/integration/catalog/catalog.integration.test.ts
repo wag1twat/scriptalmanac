@@ -1,5 +1,5 @@
 import AxeBuilder from '@axe-core/playwright'
-import { expect, test } from '@playwright/test'
+import { expect, type Page, test } from '@playwright/test'
 
 test('catalog handles an unavailable article after client navigation', async ({ page }) => {
   await page.goto('/')
@@ -131,3 +131,56 @@ test('переход к теме учитывает раскрытое огла�
     .toBe(true)
   await expect(item).toBeInViewport()
 })
+
+for (const { width, openMenu } of [
+  { width: 390, openMenu: (page: Page) => page.getByRole('button', { name: 'Меню', exact: true }).click() },
+  { width: 1280, openMenu: () => Promise.resolve() },
+]) {
+  test(`каталог и статьи используют оформление методов при ширине ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 900 })
+    async function readAppearance(slug: string, group: string) {
+      await page.goto('/articles/' + slug)
+      const article = page.getByRole('article')
+      await expect(article).toHaveAttribute('aria-busy', 'false')
+      const blocks = await Promise.all(
+        ['h1', '.lead', 'pre.syntax', '.spec-note h3'].map((selector) =>
+          article
+            .locator(selector)
+            .first()
+            .evaluate((element) => {
+              const css = getComputedStyle(element)
+              return [css.font, css.color, css.padding, css.backgroundColor, css.borderRadius]
+            }),
+        ),
+      )
+      await openMenu(page)
+      const menu = page.getByRole('navigation', { name: 'Разделы справочника' })
+      const toggle = menu.getByRole('button', { name: group, exact: true })
+      const current = menu.locator('a[aria-current="page"]')
+      await expect(current).toBeVisible()
+      await toggle.press('Enter')
+      await expect(current).toBeHidden()
+      await toggle.press('Space')
+      await expect(current).toBeVisible()
+      const rows = await Promise.all(
+        [toggle, current].map((item) =>
+          item.evaluate((element) => {
+            const css = getComputedStyle(element)
+            return [
+              css.font,
+              css.padding,
+              css.color,
+              css.backgroundColor,
+              css.borderInlineStart,
+              css.minHeight,
+              element.getBoundingClientRect().x,
+            ]
+          }),
+        ),
+      )
+      return { blocks, rows }
+    }
+    const method = await readAppearance('array-map', 'Массивы')
+    expect(await readAppearance('expressions', 'Синтаксис и выполнение')).toEqual(method)
+  })
+}

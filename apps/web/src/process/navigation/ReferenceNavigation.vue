@@ -154,7 +154,8 @@
     }
   }
   @media (max-width: 800px) {
-    .reference-nav > ul > li:first-child {
+    .reference-nav > ul > li:first-child > .nav-item,
+    .reference-nav > ul > li:first-child > details > summary {
       margin-inline-end: 2rem;
     }
   }

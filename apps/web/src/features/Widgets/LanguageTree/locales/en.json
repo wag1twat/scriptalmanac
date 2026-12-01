@@ -6,5 +6,6 @@
   "retry": "Try again",
   "search": "Find a language topic",
   "placeholder": "Search topics",
-  "empty": "No matching topics."
+  "empty": "No matching topics.",
+  "reset": "Clear search"
 }

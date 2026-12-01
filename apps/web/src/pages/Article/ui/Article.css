@@ -15,27 +15,8 @@
 .article-meta span {
   margin: 0 10px;
 }
-.lead {
-  font-size: 20px;
-  color: var(--muted);
-}
-.spec-note {
-  color: var(--muted);
-  font-style: italic;
-}
-.spec-note ul {
-  margin: 1rem 0 0.75rem;
-  padding-inline-start: 1.25rem;
-}
-.spec-note strong {
-  display: block;
-}
-.spec-note li + li {
-  margin-block-start: 0.65rem;
-}
-.spec-note a {
+.article-meta a:hover {
   text-decoration: underline;
-  text-underline-offset: 0.15em;
 }
 .syntax {
   overflow: auto;
@@ -69,8 +50,7 @@
 .compact-contents {
   display: none;
 }
-.article-grid article > p,
-.article-grid .spec-note {
+.article-grid article > p {
   max-inline-size: 82ch;
 }
 .article-grid aside hr {

@@ -12,7 +12,10 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
+    ArticleNotes: typeof import('./shared/ui/ArticleNotes.vue')['default']
     Button: typeof import('primevue/button')['default']
+    CatalogSearch: typeof import('./shared/ui/CatalogSearch.vue')['default']
+    CatalogTree: typeof import('./shared/ui/CatalogTree.vue')['default']
     IconField: typeof import('primevue/iconfield')['default']
     InputIcon: typeof import('primevue/inputicon')['default']
     InputText: typeof import('primevue/inputtext')['default']
@@ -28,7 +31,10 @@ declare module 'vue' {
 
 // For TSX support
 declare global {
+  const ArticleNotes: typeof import('./shared/ui/ArticleNotes.vue')['default']
   const Button: typeof import('primevue/button')['default']
+  const CatalogSearch: typeof import('./shared/ui/CatalogSearch.vue')['default']
+  const CatalogTree: typeof import('./shared/ui/CatalogTree.vue')['default']
   const IconField: typeof import('primevue/iconfield')['default']
   const InputIcon: typeof import('primevue/inputicon')['default']
   const InputText: typeof import('primevue/inputtext')['default']

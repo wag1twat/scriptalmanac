@@ -31,13 +31,14 @@
         :aria-busy="isPending"
       >
         <template v-if="summary">
-          <div class="article-meta">{{ summary.group }} <span>/</span> §&nbsp;{{ summary.clause }}</div>
-          <RouterLink
-            v-if="isChapter"
-            :to="{ name: 'language' }"
-            class="chapter-link"
-            >{{ t('language') }}</RouterLink
-          >
+          <div class="article-meta">
+            <RouterLink
+              v-if="isChapter"
+              :title="t('language')"
+              :to="{ name: 'language' }"
+              >{{ summary.group }}</RouterLink
+            ><template v-else>{{ summary.group }}</template> <span>/</span> §&nbsp;{{ summary.clause }}
+          </div>
           <h1 data-testid="article-title">
             <template v-if="isChapter">{{ summary.title }}</template
             ><MethodName
@@ -85,10 +86,9 @@
         >
           {{ t(labels.syntax) }}
         </h2>
-        <p v-if="data && isChapter">{{ data.details }}</p>
         <pre
-          v-else-if="data"
-          :aria-label="t('syntax')"
+          v-if="data"
+          :aria-label="t(labels.syntax)"
           class="syntax"
           role="region"
           tabindex="0"
@@ -103,11 +103,7 @@
         >
           {{ t(labels.behavior) }}
         </h2>
-        <ChapterSections
-          v-if="isChapter && data"
-          :sections="data.sections ?? []"
-        />
-        <p v-else-if="data">{{ data.details }}</p>
+        <p v-if="data">{{ data.details }}</p>
         <div
           v-else
           class="body-loading"
@@ -118,30 +114,19 @@
             :width="width"
           />
         </div>
-        <div
-          v-if="data && (data.specNotes?.length || data.specNote)"
-          class="spec-note"
+        <ArticleNotes
+          v-if="data && (notes.length || data.specNote)"
+          :active-hash="route.hash"
+          :entries-label="t('clauses')"
+          :notes="notes"
         >
-          <ul v-if="data.specNotes?.length">
-            <li
-              v-for="note in data.specNotes"
-              :key="note.title"
-            >
-              <strong>{{ note.title }}</strong> {{ note.text }}
-              <a
-                v-if="note.reference"
-                :href="note.reference.url"
-                >{{ note.reference.label }}</a
-              >
-            </li>
-          </ul>
-          <p v-else>{{ data.specNote }}</p>
+          <p v-if="!data.specNotes?.length && data.specNote">{{ data.specNote }}</p>
           <a
             :href="data.source"
             class="spec-citation"
             >{{ t('edition') }} · §&nbsp;{{ data.clause }}</a
           >
-        </div>
+        </ArticleNotes>
         <h2
           tabindex="-1"
           id="examples"
@@ -212,9 +197,9 @@
   import { useRoute } from 'vue-router'
   import { useArticle, useCatalog } from '@infrastructure/repositories/articles/composables'
   import { useTranslation } from '@process/i18next/useTranslation'
+  import ArticleNotes from '@shared/ui/ArticleNotes.vue'
   import MethodName from '@shared/ui/MethodName.vue'
   import ArticleContents from './ArticleContents.vue'
-  import ChapterSections from './ChapterSections.vue'
   import ExamplePlayground from './ExamplePlayground.vue'
   import { useArticleContents } from '../model/useArticleContents'
   const { t } = useTranslation('pages_article')
@@ -226,6 +211,16 @@
   const data = computed<typeof response.value>(
     (previous) => response.value ?? (isPending.value && slug.value !== settledSlug.value ? previous : undefined),
   )
+  const notes = computed(() => [
+    ...(data.value?.sections ?? []).map((section) => ({
+      id: 'clause-' + section.clause,
+      title: section.title,
+      text: section.text,
+      reference: { label: '§ ' + section.clause, url: section.url },
+      entries: section.entries,
+    })),
+    ...(data.value?.specNotes ?? []),
+  ])
   const compactContents = useTemplateRef<HTMLDetailsElement>('compactContents')
   function syncContentsHeight() {
     const height = compactContents.value?.offsetHeight ?? 0
